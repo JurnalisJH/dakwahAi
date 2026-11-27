@@ -2,20 +2,30 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Dakwah AI — Studio Konten & Kurasi Rujukan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
+      overflow-x: hidden;
     }
     .arabic-text {
       font-family: 'Amiri', serif;
       direction: rtl;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #059669;
+      outline-offset: 2px;
+      border-radius: 6px;
+      background-color: #f0fdf4;
     }
     @media print {
       .no-print { display: none !important; }
@@ -26,42 +36,45 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation / Taskbar -->
   <header class="bg-emerald-900 text-white shadow-md no-print sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center text-lg shadow">
-          DA
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center shadow shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+            <path d="M12 7v10M8.5 11h7"/>
+          </svg>
         </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight tracking-tight">Dakwah AI</h1>
-          <p class="text-xs text-emerald-200">Riset Dalil Al-Qur'an, Hadis & Komik Dakwah Berbasis Naskah</p>
+        <div class="min-w-0">
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight truncate">Dakwah AI</h1>
+          <p class="text-[11px] sm:text-xs text-emerald-200 leading-snug">Riset Dakwah AI berdasarkan Al Quran, Hadist dan Kitab</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="btn-mode-studio" type="button"
-          class="px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer">
+          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer whitespace-nowrap">
           Studio Dakwah
         </button>
         <button id="btn-mode-admin" type="button"
-          class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer">
-          <span>Dashboard Admin</span>
-          <span id="admin-kitab-badge" class="px-1.5 py-0.5 text-xs rounded-full bg-emerald-950 text-amber-300">0</span>
+          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <span>Admin</span>
+          <span id="admin-kitab-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-950 text-amber-300">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- ==================== STUDIO DAKWAH MODE ==================== -->
-  <main id="view-studio" class="max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+  <main id="view-studio" class="max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 flex-1">
 
     <!-- Left Panel: Input Form -->
-    <section class="lg:col-span-5 space-y-5 no-print">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 class="font-bold text-base text-slate-800">1. Identitas & Bahasan Dakwah</h2>
-          <span id="engine-status-pill" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
+    <section class="lg:col-span-5 space-y-4 sm:space-y-5 no-print min-w-0">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 class="font-bold text-sm sm:text-base text-slate-800">1. Identitas & Bahasan Dakwah</h2>
+          <span id="engine-status-pill" class="text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
             Menunggu Konfigurasi
           </span>
         </div>
@@ -70,7 +83,7 @@
         <div id="api-missing-banner" class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-2">
           <p class="font-bold text-amber-900">Hubungkan Google Gemini API Key terlebih dahulu</p>
           <p class="leading-relaxed">
-            Agar sistem dapat mencari dalil, menyusun naskah, serta membuat mindmap & komik infografis sesuai topik, isi API Key Gemini di Dashboard Admin atau atur <code>GEMINI_API_KEY</code> di Vercel.
+            Isi API Key Gemini di Dashboard Admin atau atur <code>GEMINI_API_KEY</code> di Environment Variable Vercel agar sistem dapat memproses riset dan materi dakwah.
           </p>
           <button type="button" id="btn-quick-open-admin"
             class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition cursor-pointer">
@@ -97,7 +110,7 @@
           <label for="input-topic" class="block text-xs font-semibold text-slate-600 mb-1">
             Topik atau Masalah Umat yang Ingin Dibahas
           </label>
-          <textarea id="input-topic" rows="4"
+          <textarea id="input-topic" rows="3"
             placeholder="Ketik topik apa saja. Contoh: Pembagian harta warisan dalam Islam beserta contoh kasus, atau keutamaan berbakti kepada orang tua..."
             class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
           <p id="topic-error-msg" class="hidden text-xs font-semibold text-red-600 mt-1">
@@ -113,19 +126,19 @@
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="audience-group">
             <button type="button" data-val="Anak muda"
-              class="aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-emerald-600 text-white border-emerald-600 transition cursor-pointer">
+              class="aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-emerald-600 text-white border-emerald-600 transition cursor-pointer">
               Anak muda
             </button>
             <button type="button" data-val="Bapak-bapak"
-              class="aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+              class="aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
               Bapak-bapak
             </button>
             <button type="button" data-val="Ibu-ibu"
-              class="aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+              class="aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
               Ibu-ibu
             </button>
             <button type="button" data-val="Campur"
-              class="aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+              class="aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer">
               Campur
             </button>
           </div>
@@ -137,10 +150,10 @@
             <label for="input-tone" class="block text-xs font-semibold text-slate-600 mb-1">Gaya Penyampaian</label>
             <select id="input-tone"
               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <option value="Santai, hangat & membumi">Santai, hangat & membumi</option>
-              <option value="Tegas, lugas & menggugah">Tegas, lugas & menggugah</option>
-              <option value="Mendalam, reflektif & menyentuh hati">Mendalam, reflektif & menyentuh hati</option>
-              <option value="Ilmiah, sistematis & komparatif">Ilmiah, sistematis & komparatif</option>
+              <option value="Santai dan Hangat">Santai dan Hangat</option>
+              <option value="Tegas dan Lugas">Tegas dan Lugas</option>
+              <option value="Mendalam dan Reflektif">Mendalam dan Reflektif</option>
+              <option value="Ilmiah dan Sistematis">Ilmiah dan Sistematis</option>
             </select>
           </div>
           <div>
@@ -157,13 +170,13 @@
 
         <!-- Sumber Rujukan -->
         <div class="pt-2 border-t border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-1">
             <label class="text-xs font-bold text-slate-700">2. Rujukan Dalil & Kitab</label>
-            <span class="text-[11px] text-emerald-700 font-medium">Web Search + Komik Naskah</span>
+            <span class="text-[11px] text-emerald-700 font-medium">Al-Qur'an, Hadis & Kitab</span>
           </div>
 
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
-            Mindmap & Infografis Komik 8 kotak diturunkan langsung dari <strong>naskah ceramah</strong> dan dilengkapi ilustrasi kartun tematik via API Key Gemini.
+            Rujukan dalil dan kitab disusun selaras dengan topik bahasan serta dilengkapi visualisasi Infografis.
           </div>
 
           <!-- Daftar Kitab dari Admin -->
@@ -172,87 +185,93 @@
 
         <button id="btn-generate" type="button"
           class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-          <span>Cari Dalil & Susun Materi Dakwah</span>
+          <span>Riset dan Susun Materi Dakwah</span>
         </button>
       </div>
     </section>
 
     <!-- Right Panel: Output Preview -->
-    <section class="lg:col-span-7 space-y-4">
+    <section class="lg:col-span-7 space-y-3 sm:space-y-4 min-w-0">
       <!-- Output Tabs & Actions -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex items-center gap-1.5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
+        <div class="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto">
           <button type="button" data-tab="naskah" id="tab-naskah"
-            class="out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition cursor-pointer">
-            Naskah & Poin
+            class="out-tab px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition cursor-pointer text-center">
+            Naskah
           </button>
           <button type="button" data-tab="mindmap" id="tab-mindmap"
-            class="out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            Mindmap Visual
+            class="out-tab px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer text-center">
+            Mindmap
           </button>
           <button type="button" data-tab="infografis" id="tab-infografis"
-            class="out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            Infografis Komik
+            class="out-tab px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer text-center">
+            Infografis
           </button>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
           <button type="button" id="btn-regen-cartoon"
-            class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition cursor-pointer">
+            class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition cursor-pointer flex-1 sm:flex-initial">
             Buat Ulang Kartun AI
           </button>
           <button type="button" id="btn-download-png"
-            class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-emerald-950 transition cursor-pointer">
+            class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-emerald-950 transition cursor-pointer flex-1 sm:flex-initial">
             Unduh Gambar (PNG)
           </button>
           <button type="button" id="btn-print"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer">
-            Cetak / Simpan PDF
+            class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer flex-1 sm:flex-initial">
+            Cetak / PDF
           </button>
         </div>
       </div>
 
       <!-- Empty / Initial Placeholder -->
-      <div id="output-empty" class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
+      <div id="output-empty" class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 sm:p-10 text-center space-y-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl sm:text-2xl font-bold">
           ✦
         </div>
-        <h3 class="font-bold text-slate-800 text-base">Naskah, Mindmap & Infografis Komik 8 Kotak</h3>
-        <p class="text-sm text-slate-500 max-w-md mx-auto">
-          Ketik topik dakwah di kiri. AI akan menyusun naskah ceramah terlebih dahulu, lalu menurunkan peta mindmap dan komik 8 kotak berpercakapan yang selaras dengan isi ceramah.
+        <h3 class="font-bold text-slate-800 text-sm sm:text-base">Naskah, Mindmap & Infografis</h3>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+          Ketik topik dakwah di panel kiri lalu klik <strong>Riset dan Susun Materi Dakwah</strong> untuk menyiapkan naskah, peta mindmap, dan Infografis.
         </p>
       </div>
 
       <!-- Error Box -->
-      <div id="output-error" class="hidden bg-red-50 rounded-2xl border border-red-200 p-6 space-y-3">
+      <div id="output-error" class="hidden bg-red-50 rounded-2xl border border-red-200 p-4 sm:p-6 space-y-3">
         <div class="flex items-center gap-2 text-red-800 font-bold text-sm">
-          <span>Gagal Mengambil Data dari AI / Internet</span>
+          <span>Gagal Mengambil Data</span>
         </div>
         <p id="output-error-detail" class="text-xs text-red-700 leading-relaxed break-all"></p>
         <button type="button" id="btn-error-open-admin"
           class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold transition cursor-pointer">
-          Periksa API Key & Model di Dashboard Admin
+          Periksa API Key di Dashboard Admin
         </button>
       </div>
 
       <!-- Loading Indicator -->
-      <div id="output-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+      <div id="output-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center space-y-3">
         <div class="w-10 h-10 mx-auto border-4 border-emerald-200 border-t-emerald-700 rounded-full animate-spin"></div>
-        <p class="font-semibold text-sm text-slate-700" id="loading-text">Menelusuri ayat Al-Qur'an, Hadis & menyusun naskah...</p>
+        <p class="font-semibold text-xs sm:text-sm text-slate-700 break-words" id="loading-text">Menyiapkan Konten</p>
       </div>
 
       <!-- Output Container -->
       <div id="printable-area" class="hidden space-y-4">
 
-        <!-- TAB 1: NASKAH & POIN -->
-        <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
-          <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah & Kerangka Dakwah</span>
-              <h2 id="res-title" class="text-xl font-extrabold text-slate-900 mt-0.5">Judul Bahasan</h2>
-              <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium"></div>
+        <!-- TAB 1: NASKAH (BISA DIEDIT LANGSUNG) -->
+        <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah & Kerangka Dakwah</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 no-print">
+                  Klik teks untuk mengedit
+                </span>
+              </div>
+              <h2 id="res-title" contenteditable="true"
+                class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 break-words">Judul Bahasan</h2>
+              <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium break-words"></div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="flex flex-wrap gap-1.5 shrink-0">
               <span id="res-badge-aud" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold"></span>
               <span id="res-badge-dur" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold"></span>
             </div>
@@ -262,8 +281,8 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="res-dalil-grid"></div>
 
           <!-- Rujukan Kitab -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Rujukan Kitab & Penjelasan</h3>
               <span id="res-kitab-source-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"></span>
             </div>
@@ -277,42 +296,42 @@
           </div>
 
           <!-- Catatan Perbandingan Pendapat / Fiqh -->
-          <div id="res-khilafiyah-box" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-1">
+          <div id="res-khilafiyah-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 sm:p-4 text-xs text-amber-950 space-y-1">
             <div class="font-bold text-amber-900">Catatan Konteks & Perbandingan Pendapat Ulama:</div>
-            <p id="res-khilafiyah-text" class="leading-relaxed"></p>
+            <p id="res-khilafiyah-text" contenteditable="true" class="leading-relaxed"></p>
           </div>
 
           <!-- Sumber Penelusuran Internet -->
-          <div id="res-web-sources-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1.5">
-            <div class="font-bold text-slate-700">Referensi Tautan Penelusuran Web:</div>
-            <ul id="res-web-sources-list" class="list-disc list-inside text-emerald-700 space-y-1"></ul>
+          <div id="res-web-sources-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 text-xs space-y-1.5">
+            <div class="font-bold text-slate-700">Referensi Tautan:</div>
+            <ul id="res-web-sources-list" class="list-disc list-inside text-emerald-700 space-y-1 break-all"></ul>
           </div>
         </div>
 
-        <!-- TAB 2: MINDMAP VISUAL -->
-        <div id="panel-mindmap" class="hidden">
-          <div id="capture-mindmap" class="rounded-3xl overflow-hidden shadow-xl border border-teal-900/20 bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-6 space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/15 pb-3.5">
-              <div>
+        <!-- TAB 2: MINDMAP -->
+        <div id="panel-mindmap" class="hidden overflow-x-auto">
+          <div id="capture-mindmap" class="rounded-3xl overflow-hidden shadow-xl border border-teal-900/20 bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-4 sm:p-6 space-y-4 min-w-[300px]">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-white/15 pb-3.5">
+              <div class="min-w-0 flex-1">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
                   </svg>
-                  Peta Konsep Alur Ceramah
+                  Mindmap Dakwah
                 </span>
-                <h2 id="mm-title" class="text-xl font-extrabold mt-2 leading-snug"></h2>
+                <h2 id="mm-title" class="text-lg sm:text-xl font-extrabold mt-2 leading-snug break-words"></h2>
                 <p id="mm-subtitle" class="text-xs text-emerald-200 mt-0.5"></p>
               </div>
-              <div id="mm-watermark" class="text-right text-xs text-amber-300 font-semibold"></div>
+              <div id="mm-watermark" class="text-left sm:text-right text-xs text-amber-300 font-semibold"></div>
             </div>
 
             <div class="flex flex-col items-center">
-              <div class="relative px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-emerald-950 font-extrabold text-sm sm:text-base text-center shadow-lg max-w-md border-2 border-white">
-                <span class="block text-[10px] uppercase tracking-widest opacity-80">Gagasan Inti Naskah</span>
+              <div class="relative px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-emerald-950 font-extrabold text-xs sm:text-base text-center shadow-lg max-w-md border-2 border-white">
+                <span class="block text-[10px] uppercase tracking-widest opacity-80">Topik Inti</span>
                 <span id="mm-center"></span>
               </div>
 
-              <svg class="w-full max-w-xl h-10 text-amber-300/85" viewBox="0 0 520 40" fill="none" preserveAspectRatio="none">
+              <svg class="w-full max-w-xl h-8 sm:h-10 text-amber-300/85" viewBox="0 0 520 40" fill="none" preserveAspectRatio="none">
                 <path d="M260 0 C260 18, 130 14, 130 38" stroke="currentColor" stroke-width="2.2" fill="none"/>
                 <path d="M260 0 C260 18, 390 14, 390 38" stroke="currentColor" stroke-width="2.2" fill="none"/>
                 <path d="M260 0 L260 38" stroke="currentColor" stroke-width="2.2" fill="none"/>
@@ -322,26 +341,26 @@
               </svg>
             </div>
 
-            <div id="mm-branches" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="mm-branches" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
 
-            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-xs flex flex-wrap items-center justify-between gap-2 border border-white/15">
-              <div id="mm-refs" class="text-emerald-100"></div>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-bold">Selaras Naskah Ceramah</span>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3 sm:p-3.5 text-xs flex flex-wrap items-center justify-between gap-2 border border-white/15">
+              <div id="mm-refs" class="text-emerald-100 break-words"></div>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-bold">Mindmap</span>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: INFOGRAFIS KOMIK 8 KOTAK -->
+        <!-- TAB 3: INFOGRAFIS -->
         <div id="panel-infografis" class="hidden">
           <div id="capture-infografis" class="max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-gradient-to-b from-amber-50/80 via-white to-emerald-50/80 text-slate-900">
 
-            <!-- Header Komik + Dalil Singkat -->
-            <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white px-6 py-5 space-y-2">
+            <!-- Header Infografis + Dalil -->
+            <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white px-4 sm:px-6 py-4 sm:py-5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
                 <span id="ig-aud-tag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950"></span>
                 <span id="ig-dur-tag" class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100"></span>
               </div>
-              <h2 id="ig-title" class="text-2xl sm:text-3xl font-extrabold leading-tight"></h2>
+              <h2 id="ig-title" class="text-xl sm:text-3xl font-extrabold leading-tight break-words"></h2>
               <p id="ig-hook" class="text-xs text-amber-200 font-semibold"></p>
               <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-xs space-y-0.5">
                 <div id="ig-dalil-ref" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300"></div>
@@ -349,26 +368,26 @@
               </div>
             </div>
 
-            <div class="p-5 space-y-4">
-              <!-- Ilustrasi Kartun Utama via API Key Gemini (Opsional/Otomatis) -->
+            <div class="p-3.5 sm:p-5 space-y-4">
+              <!-- Ilustrasi Kartun Utama via API Key Gemini -->
               <div id="ig-ai-banner" class="hidden rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50/60 shadow-sm">
                 <img id="ig-cartoon-img" alt="Ilustrasi Kartun Dakwah" class="w-full max-h-56 object-cover" />
               </div>
 
-              <!-- 8 Kotak Komik Berpercakapan -->
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Cerita Komik 8 Panel (Mengacu Naskah)</span>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                  8 Kotak Percakapan
+              <!-- 8 Kotak Percakapan Infografis -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Infografis Percakapan</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
+                  8 Kotak
                 </span>
               </div>
 
-              <div id="ig-comic-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+              <div id="ig-comic-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5"></div>
             </div>
 
             <!-- Footer Rujukan & Pemateri -->
-            <div class="bg-emerald-950 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="text-emerald-200">
+            <div class="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-emerald-200 break-words">
                 <span class="font-bold text-amber-300">Rujukan:</span>
                 <span id="ig-kitab-ref"></span>
               </div>
@@ -382,40 +401,40 @@
   </main>
 
   <!-- ==================== ADMIN DASHBOARD MODE ==================== -->
-  <main id="view-admin" class="hidden max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+  <main id="view-admin" class="hidden max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5 sm:space-y-6 flex-1">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
       <div>
-        <h2 class="text-lg font-extrabold text-slate-900">Dashboard Admin & Kurasi Rujukan</h2>
-        <p class="text-xs text-slate-500">Pilih model Gemini & simpan API Key (atau gunakan <code>GEMINI_API_KEY</code> di Environment Variable Vercel).</p>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard Admin & Kurasi Rujukan</h2>
+        <p class="text-xs text-slate-500">Pengaturan API Key, rujukan kitab, dan kelola materi.</p>
       </div>
-      <button id="btn-back-studio" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition cursor-pointer">
+      <button id="btn-back-studio" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition cursor-pointer self-start sm:self-auto">
         ← Kembali ke Studio Dakwah
       </button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
       <!-- Konfigurasi API Token LLM -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 h-fit">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 h-fit">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-sm text-slate-800">Konfigurasi API Token LLM</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Dipakai untuk riset naskah, mindmap/komik berbasis naskah, & ilustrasi kartun di <code>/api/generate</code>.</p>
+          <h3 class="font-bold text-sm text-slate-800">Konfigurasi API Token</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Terhubung ke endpoint <code>/api/generate</code>.</p>
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Provider & Model</label>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="gemini-3.8-flash">Google Gemini 3.8 Flash (Disarankan)</option>
-            <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash Lite</option>
-            <option value="gemini-4-hydrogen">Google Gemini 4 Hydrogen</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
           </select>
         </div>
 
         <div>
-          <label for="admin-api-key" class="block text-xs font-semibold text-slate-600 mb-1">Google Gemini API Key (Opsional jika pakai Env Vercel)</label>
+          <label for="admin-api-key" class="block text-xs font-semibold text-slate-600 mb-1">Google Gemini API Key</label>
           <input id="admin-api-key" type="password" placeholder="AIzaSy..."
             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           <p class="text-[11px] text-slate-500 mt-1">
-            Dapatkan di <strong>aistudio.google.com</strong> atau set <code>GEMINI_API_KEY</code> di Vercel.
+            Atau atur <code>GEMINI_API_KEY</code> pada Environment Variable di Vercel.
           </p>
         </div>
 
@@ -426,15 +445,15 @@
       </div>
 
       <!-- Upload & Daftar Kitab PDF -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-sm text-slate-800">Manajemen Kitab Referensi (Opsional)</h3>
+          <h3 class="font-bold text-sm text-slate-800">Manajemen Kitab Referensi</h3>
           <p class="text-xs text-slate-500 mt-0.5">
-            Jika daftar kitab kosong, AI otomatis mencari rujukan kitab mu'tabar dari internet sesuai topik yang dimasukkan.
+            Tambahkan kitab rujukan atau biarkan kosong agar rujukan dicari otomatis sesuai topik.
           </p>
         </div>
 
-        <form id="form-add-kitab" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <form id="form-add-kitab" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
               <label for="kitab-name" class="block text-xs font-semibold text-slate-600 mb-1">Nama Kitab *</label>
@@ -461,9 +480,9 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
             <span class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md">
-              Pastikan PDF berisi teks agar terbaca LLM.
+              Pastikan PDF berisi teks agar mudah dibaca.
             </span>
             <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shrink-0 cursor-pointer">
               + Tambahkan Kitab
@@ -481,6 +500,36 @@
       </div>
     </div>
   </main>
+
+  <!-- Footer Prototyping & Logo Kota Banda Aceh -->
+  <footer class="bg-white border-t border-slate-200 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col items-center justify-center text-center gap-3">
+      <p class="text-xs sm:text-sm font-semibold text-slate-700 max-w-2xl leading-relaxed">
+        Prototyping Platform Dakwah berbasis AI untuk Dinas Syariat Islam Kota Banda Aceh
+      </p>
+
+      <!-- Lambang Kota Banda Aceh -->
+      <div class="flex flex-col items-center gap-1">
+        <svg class="w-12 h-14 sm:w-14 sm:h-16 drop-shadow-sm" viewBox="0 0 96 112" fill="none" role="img" aria-label="Logo Kota Banda Aceh">
+          <!-- Perisai / Tameng Utama -->
+          <path d="M48 6 L84 20 V54 C84 80 68 97 48 106 C28 97 12 80 12 54 V20 L48 6 Z"
+            fill="#065f46" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Bingkai Dalam Emas -->
+          <path d="M48 13 L77 24.5 V53.5 C77 75.5 63.5 90 48 98 C32.5 90 19 75.5 19 53.5 V24.5 L48 13 Z"
+            fill="#047857" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Kubah & Menara Siluet -->
+          <path d="M30 62 C30 48 38 40 48 40 C58 40 66 48 66 62 V72 H30 V62 Z"
+            fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M48 26 L51 34 H45 L48 26 Z" fill="#fbbf24"/>
+          <circle cx="48" cy="24" r="2.5" fill="#fbbf24"/>
+          <!-- Pita / Garis Ornamen Bawah -->
+          <path d="M26 78 Q48 88 70 78" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <text x="48" y="66" text-anchor="middle" fill="#064e3b" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">BNA</text>
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide text-emerald-900">Kota Banda Aceh</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- JavaScript utama diletakkan tepat sebelum penutup </body> -->
   <script>
@@ -549,7 +598,7 @@
         ][idx % 4];
 
         return (
-          '<svg class="w-24 h-20 shrink-0 rounded-xl" viewBox="0 0 120 96" fill="none">' +
+          '<svg class="w-20 h-16 sm:w-24 sm:h-20 shrink-0 rounded-xl" viewBox="0 0 120 96" fill="none">' +
             '<rect x="2" y="2" width="116" height="92" rx="12" fill="' + palette.bg + '" stroke="' + palette.stroke + '" stroke-width="1.5"/>' +
             (isWaris && idx % 2 === 1
               ? '<rect x="14" y="14" width="22" height="16" rx="4" fill="#fde68a" stroke="' + palette.stroke + '" stroke-width="1.5"/>' +
@@ -570,20 +619,20 @@
         var btnStudio = document.getElementById('btn-mode-studio');
         var btnAdmin = document.getElementById('btn-mode-admin');
         if (mode === 'studio') {
-          btnStudio.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer';
-          btnAdmin.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer';
+          btnStudio.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer whitespace-nowrap';
+          btnAdmin.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap';
         } else {
-          btnAdmin.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition flex items-center gap-1.5 cursor-pointer';
-          btnStudio.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition cursor-pointer';
+          btnAdmin.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap';
+          btnStudio.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition cursor-pointer whitespace-nowrap';
         }
       }
 
       function selectAudience(btn) {
         var buttons = document.querySelectorAll('.aud-btn');
         for (var i = 0; i < buttons.length; i++) {
-          buttons[i].className = 'aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer';
+          buttons[i].className = 'aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition cursor-pointer';
         }
-        btn.className = 'aud-btn px-3 py-2 rounded-xl border text-xs font-semibold bg-emerald-600 text-white border-emerald-600 transition cursor-pointer';
+        btn.className = 'aud-btn px-2.5 py-2 rounded-xl border text-xs font-semibold bg-emerald-600 text-white border-emerald-600 transition cursor-pointer';
         state.audience = btn.getAttribute('data-val');
         var lbl = document.getElementById('audience-selected-label');
         if (lbl) lbl.textContent = 'Terpilih: ' + state.audience;
@@ -595,12 +644,12 @@
         var hasKey = state.apiKey && state.apiKey.trim().length > 10;
 
         if (hasKey) {
-          pill.textContent = state.model + ' • /api/generate';
-          pill.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pill.textContent = 'API Key Terhubung';
+          pill.className = 'text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
           banner.classList.add('hidden');
         } else {
-          pill.textContent = 'Key Lokal Kosong (Cek Env Vercel)';
-          pill.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300';
+          pill.textContent = 'Menunggu Konfigurasi';
+          pill.className = 'text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300';
           banner.classList.remove('hidden');
         }
       }
@@ -614,8 +663,8 @@
 
         var msg = document.getElementById('api-save-msg');
         msg.textContent = state.apiKey
-          ? 'Konfigurasi & API Key (' + state.model + ') tersimpan di browser dan akan diteruskan ke /api/generate.'
-          : 'API Key lokal kosong; sistem akan memakai GEMINI_API_KEY dari Environment Variable Vercel jika tersedia.';
+          ? 'Konfigurasi API Key tersimpan.'
+          : 'API Key lokal kosong; sistem akan memakai GEMINI_API_KEY di Vercel jika tersedia.';
         msg.classList.remove('hidden');
         setTimeout(function () {
           msg.classList.add('hidden');
@@ -665,12 +714,12 @@
             '</div>';
         } else {
           adminList.innerHTML = state.kitabList.map(function (k) {
-            return '<div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50/70">' +
-              '<div>' +
-                '<div class="font-bold text-xs text-slate-800">' + escapeHtml(k.name) + ' <span class="text-slate-400 font-normal">(' + escapeHtml(k.year) + ')</span></div>' +
-                '<div class="text-[11px] text-slate-600">Pengarang: ' + escapeHtml(k.author) + ' • File: ' + escapeHtml(k.fileName) + '</div>' +
+            return '<div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70">' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-xs text-slate-800 truncate">' + escapeHtml(k.name) + ' <span class="text-slate-400 font-normal">(' + escapeHtml(k.year) + ')</span></div>' +
+                '<div class="text-[11px] text-slate-600 truncate">Pengarang: ' + escapeHtml(k.author) + ' • File: ' + escapeHtml(k.fileName) + '</div>' +
               '</div>' +
-              '<button type="button" data-remove-id="' + escapeHtml(k.id) + '" class="btn-remove-kitab px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">' +
+              '<button type="button" data-remove-id="' + escapeHtml(k.id) + '" class="btn-remove-kitab px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer shrink-0">' +
                 'Hapus' +
               '</button>' +
             '</div>';
@@ -690,7 +739,7 @@
         if (count === 0) {
           studioContainer.innerHTML =
             '<div class="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500">' +
-            'Tidak ada kitab kurasi admin. AI akan menelusuri rujukan kitab yang relevan langsung dari internet.' +
+            'Rujukan kitab akan disesuaikan otomatis dengan topik yang dimasukkan.' +
             '</div>';
         } else {
           studioContainer.innerHTML =
@@ -699,7 +748,7 @@
             state.kitabList.map(function (k) {
               return '<label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">' +
                 '<input type="checkbox" value="' + escapeHtml(k.id) + '" class="kitab-checkbox mt-0.5 rounded text-emerald-600 focus:ring-emerald-600" />' +
-                '<div class="text-xs">' +
+                '<div class="text-xs min-w-0">' +
                   '<div class="font-bold text-slate-800">' + escapeHtml(k.name) + ' <span class="font-normal text-slate-500">(' + escapeHtml(k.year) + ')</span></div>' +
                   '<div class="text-[11px] text-slate-500">Karya ' + escapeHtml(k.author) + '</div>' +
                 '</div>' +
@@ -717,10 +766,10 @@
           var btn = document.getElementById('tab-' + t);
           var panel = document.getElementById('panel-' + t);
           if (t === tab) {
-            btn.className = 'out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition cursor-pointer';
+            btn.className = 'out-tab px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition cursor-pointer text-center';
             panel.classList.remove('hidden');
           } else {
-            btn.className = 'out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            btn.className = 'out-tab px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer text-center';
             panel.classList.add('hidden');
           }
         }
@@ -858,8 +907,7 @@
         document.getElementById('output-error').classList.add('hidden');
         document.getElementById('printable-area').classList.add('hidden');
         document.getElementById('output-loading').classList.remove('hidden');
-        document.getElementById('loading-text').textContent =
-          'Menelusuri dalil, menyusun naskah ceramah & komik 8 kotak untuk: "' + topic.slice(0, 50) + '"...';
+        document.getElementById('loading-text').textContent = 'Menyiapkan Konten tentang ' + topic;
 
         try {
           var apiResponse = await callGeminiWithSearch({
@@ -877,8 +925,7 @@
             audience: state.audience,
             duration: duration,
             selectedKitabs: selectedKitabs,
-            webSources: apiResponse.webSources,
-            activeModel: apiResponse.usedModel || state.model
+            webSources: apiResponse.webSources
           };
 
           state.lastData = apiResponse.data;
@@ -895,13 +942,12 @@
           var rawErrMsg = err && err.message ? err.message : String(err);
           var isNetworkFail = !navigator.onLine || /failed to fetch/i.test(rawErrMsg);
           var hint = isNetworkFail
-            ? ' — Cek koneksi internet dan pastikan deployment Vercel aktif dengan file api/generate.js.'
+            ? ' — Cek koneksi internet dan pastikan deployment Vercel aktif.'
             : '';
 
           document.getElementById('output-loading').classList.add('hidden');
           document.getElementById('output-error').classList.remove('hidden');
-          document.getElementById('output-error-detail').textContent =
-            'Gagal menghubungi Gemini API / Web Search: ' + rawErrMsg + hint;
+          document.getElementById('output-error-detail').textContent = rawErrMsg + hint;
         }
       }
 
@@ -917,7 +963,7 @@
           .join('; ');
 
         var imagePrompt =
-          'Friendly modern flat cartoon vector scene for an Islamic dakwah comic strip about "' +
+          'Friendly modern flat cartoon vector scene for an Islamic dakwah infographic about "' +
           (data.title || meta.topic) +
           '" for ' +
           (meta.audience || 'general audience') +
@@ -981,7 +1027,7 @@
         }
 
         if (!json || !json.rawText) {
-          throw new Error('Respons dari server /api/generate kosong [' + endpoint + '].');
+          throw new Error('Respons dari server kosong [' + endpoint + '].');
         }
 
         return {
@@ -1001,68 +1047,65 @@
         var kitabInstruction = selectedKitabs.length > 0
           ? 'Gunakan kitab berikut sebagai rujukan utama dan cari bab/pasal yang paling spesifik membahas topik ini: ' +
             selectedKitabs.map(function (k) { return k.name + ' karya ' + k.author + ' (' + k.year + ')'; }).join('; ') + '.'
-          : "Cari melalui Google Search 2 rujukan kitab mu'tabar (tafsir, syarah hadis, fikih, atau tazkiyatun nafs) yang benar-benar membahas secara spesifik topik ini lengkap dengan nama kitab, pengarang, dan bab/pasalnya.";
+          : "Cari 2 rujukan kitab mu'tabar (tafsir, syarah hadis, fikih, atau tazkiyatun nafs) yang benar-benar membahas secara spesifik topik ini lengkap dengan nama kitab, pengarang, dan bab/pasalnya.";
 
         var prompt = [
-          'Anda adalah asisten riset dakwah Islam & penulis komik edukasi yang akurat dan amanah.',
-          'ATURAN UTAMA KETERKAITAN:',
-          '1) Susun dahulu dalil Al-Qur\'an, Hadis, rujukan kitab, dan "segments" (naskah ceramah lengkap).',
-          '2) "mindmap" dan "comicPanels" (tepat 8 panel berurutan dari panel 1 sampai 8) WAJIB diturunkan langsung dari isi "segments" dan dalil naskah ceramah tersebut.',
-          '3) Setiap panel komik berisi percakapan singkat, natural, dan jelas (maksimal 14 kata per dialog) agar mudah dibaca & dibagikan.',
+          'Anda adalah asisten riset dakwah Islam berdasarkan Al-Quran, Hadist dan Kitab.',
+          'Susun dalil Al-Quran, Hadis, rujukan kitab, dan "segments" (naskah ceramah lengkap), lalu turunkan "mindmap" dan "comicPanels" (8 kotak percakapan singkat & jelas) yang selaras dengan naskah.',
           '',
-          'TOPIK PENGGUNA: "' + topic + '"',
+          'TOPIK: "' + topic + '"',
           'TARGET AUDIENS: ' + audience,
           'GAYA PENYAMPAIAN: ' + tone,
-          'DURASI DAKWAH: ' + duration,
-          'INSTRUKSI KITAB: ' + kitabInstruction,
+          'DURASI: ' + duration,
+          'RUJUKAN KITAB: ' + kitabInstruction,
           '',
-          'Kembalikan HANYA objek JSON murni (tanpa teks pengantar, tanpa blok markdown ```json) dengan struktur persis berikut:',
+          'Kembalikan HANYA objek JSON murni (tanpa blok markdown ```json) dengan struktur berikut:',
           '{',
           '  "title": "Judul dakwah singkat & jelas",',
-          '  "hook": "Kalimat pembuka 1 kalimat yang relevan dengan topik dan audiens",',
+          '  "hook": "Kalimat pembuka 1 kalimat yang relevan",',
           '  "quran": {',
-          '    "ref": "Nama Surat & Ayat yang spesifik membahas topik",',
-          '    "arabic": "Teks Arab ayat tersebut",',
-          '    "translation": "Terjemahan Bahasa Indonesia ayat tersebut"',
+          '    "ref": "Nama Surat & Ayat",',
+          '    "arabic": "Teks Arab ayat",',
+          '    "translation": "Terjemahan Bahasa Indonesia"',
           '  },',
           '  "hadith": {',
-          '    "ref": "Perawi & Nomor/Kitab Hadis yang spesifik membahas topik",',
-          '    "text": "Teks terjemahan hadis yang relevan langsung dengan topik"',
+          '    "ref": "Perawi & Kitab/Nomor Hadis",',
+          '    "text": "Terjemahan hadis"',
           '  },',
           '  "kitabRefs": [',
           '    {',
           '      "kitab": "Nama Kitab & Pengarang",',
-          '      "location": "Bab / Pasal / Juz / Halaman yang spesifik membahas topik",',
-          '      "insight": "Penjelasan rinci isi kitab tersebut terkait topik pengguna"',
+          '      "location": "Bab / Pasal / Juz",',
+          '      "insight": "Penjelasan isi kitab terkait topik"',
           '    }',
           '  ],',
           '  "segments": [',
           '    {',
-          '      "time": "Alokasi waktu sesuai durasi total",',
-          '      "heading": "Judul bagian pembahasan ceramah",',
-          '      "points": ["Poin spesifik 1", "Poin spesifik 2"],',
-          '      "script": "Naskah lisan siap baca yang mendalam dan sesuai gaya bahasa audiens"',
+          '      "time": "Alokasi waktu",',
+          '      "heading": "Judul bagian pembahasan",',
+          '      "points": ["Poin 1", "Poin 2"],',
+          '      "script": "Naskah lisan siap baca sesuai gaya penyampaian"',
           '    }',
           '  ],',
-          '  "khilafiyahNote": "Penjelasan perbandingan pendapat ulama/mazhab yang spesifik terkait topik ini atau catatan kehati-hatian berdalil.",',
+          '  "khilafiyahNote": "Catatan konteks atau perbandingan pendapat ulama.",',
           '  "mindmap": {',
-          '    "center": "Frasa inti ceramah (maks 5 kata)",',
+          '    "center": "Frasa inti topik (maks 5 kata)",',
           '    "branches": [',
-          '      { "title": "Mengacu Segmen/Poin 1 Ceramah", "items": ["Ringkasan poin dari segmen 1", "Sub-poin dari segmen 1"] },',
-          '      { "title": "Mengacu Segmen/Poin 2 Ceramah", "items": ["Ringkasan poin dari segmen 2", "Sub-poin dari segmen 2"] },',
-          '      { "title": "Mengacu Segmen/Poin 3 Ceramah", "items": ["Ringkasan poin dari segmen 3", "Sub-poin dari segmen 3"] },',
-          '      { "title": "Mengacu Segmen/Poin 4 Ceramah", "items": ["Ringkasan poin dari segmen 4", "Sub-poin dari segmen 4"] }',
+          '      { "title": "Cabang 1", "items": ["Sub-poin 1", "Sub-poin 2"] },',
+          '      { "title": "Cabang 2", "items": ["Sub-poin 1", "Sub-poin 2"] },',
+          '      { "title": "Cabang 3", "items": ["Sub-poin 1", "Sub-poin 2"] },',
+          '      { "title": "Cabang 4", "items": ["Sub-poin 1", "Sub-poin 2"] }',
           '    ]',
           '  },',
           '  "comicPanels": [',
-          '    { "panel": 1, "sceneTitle": "Adegan 1", "speaker": "Tokoh A", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 2, "sceneTitle": "Adegan 2", "speaker": "Tokoh B", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 3, "sceneTitle": "Adegan 3", "speaker": "Tokoh A", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 4, "sceneTitle": "Adegan 4", "speaker": "Tokoh B", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 5, "sceneTitle": "Adegan 5", "speaker": "Tokoh A", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 6, "sceneTitle": "Adegan 6", "speaker": "Tokoh B", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 7, "sceneTitle": "Adegan 7", "speaker": "Tokoh A", "dialogue": "Dialog singkat mengacu naskah", "narration": "Catatan poin naskah" },',
-          '    { "panel": 8, "sceneTitle": "Penutup", "speaker": "Tokoh B", "dialogue": "Kesimpulan singkat mengacu naskah", "narration": "Pesan penutup" }',
+          '    { "panel": 1, "sceneTitle": "Bagian 1", "speaker": "Tokoh A", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 2, "sceneTitle": "Bagian 2", "speaker": "Tokoh B", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 3, "sceneTitle": "Bagian 3", "speaker": "Tokoh A", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 4, "sceneTitle": "Bagian 4", "speaker": "Tokoh B", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 5, "sceneTitle": "Bagian 5", "speaker": "Tokoh A", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 6, "sceneTitle": "Bagian 6", "speaker": "Tokoh B", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 7, "sceneTitle": "Bagian 7", "speaker": "Tokoh A", "dialogue": "Percakapan singkat", "narration": "Catatan singkat" },',
+          '    { "panel": 8, "sceneTitle": "Penutup", "speaker": "Tokoh B", "dialogue": "Kesimpulan singkat", "narration": "Pesan penutup" }',
           '  ]',
           '}'
         ].join('\n');
@@ -1078,7 +1121,6 @@
         var speakerParts = [];
         if (meta.speaker) speakerParts.push('Pemateri: ' + meta.speaker);
         if (meta.org) speakerParts.push('Instansi: ' + meta.org);
-        if (meta.activeModel) speakerParts.push('Model: ' + meta.activeModel);
         var speakerLine = speakerParts.join(' • ');
         var speakerEl = document.getElementById('res-speaker-meta');
         speakerEl.textContent = speakerLine;
@@ -1088,45 +1130,45 @@
         var hadith = data.hadith || {};
 
         document.getElementById('res-dalil-grid').innerHTML =
-          '<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">' +
-            '<div class="text-[11px] font-extrabold uppercase text-emerald-800">Rujukan Al-Qur\'an • ' + escapeHtml(quran.ref || '-') + '</div>' +
-            (quran.arabic ? '<p class="arabic-text text-lg text-emerald-950 leading-loose">' + escapeHtml(quran.arabic) + '</p>' : '') +
-            '<p class="text-xs text-slate-700 italic leading-relaxed">"' + escapeHtml(quran.translation || '-') + '"</p>' +
+          '<div class="p-3.5 sm:p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">' +
+            '<div contenteditable="true" class="text-[11px] font-extrabold uppercase text-emerald-800">Rujukan Al-Qur\'an • ' + escapeHtml(quran.ref || '-') + '</div>' +
+            (quran.arabic ? '<p contenteditable="true" class="arabic-text text-lg text-emerald-950 leading-loose">' + escapeHtml(quran.arabic) + '</p>' : '') +
+            '<p contenteditable="true" class="text-xs text-slate-700 italic leading-relaxed">"' + escapeHtml(quran.translation || '-') + '"</p>' +
           '</div>' +
-          '<div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">' +
-            '<div class="text-[11px] font-extrabold uppercase text-teal-800">Rujukan Hadis • ' + escapeHtml(hadith.ref || '-') + '</div>' +
-            '<p class="text-xs text-slate-700 italic leading-relaxed pt-1">"' + escapeHtml(hadith.text || '-') + '"</p>' +
+          '<div class="p-3.5 sm:p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">' +
+            '<div contenteditable="true" class="text-[11px] font-extrabold uppercase text-teal-800">Rujukan Hadis • ' + escapeHtml(hadith.ref || '-') + '</div>' +
+            '<p contenteditable="true" class="text-xs text-slate-700 italic leading-relaxed pt-1">"' + escapeHtml(hadith.text || '-') + '"</p>' +
           '</div>';
 
         var sourceTag = document.getElementById('res-kitab-source-tag');
         if (meta.selectedKitabs.length > 0) {
-          sourceTag.textContent = 'Sumber: Kitab Kurasi Admin';
+          sourceTag.textContent = 'Kitab Terpilih';
           sourceTag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
         } else {
-          sourceTag.textContent = 'Sumber: Google Web Search';
+          sourceTag.textContent = 'Rujukan Kitab';
           sourceTag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900';
         }
 
         document.getElementById('res-kitab-list').innerHTML = (data.kitabRefs || []).map(function (k) {
-          return '<div class="p-3 rounded-lg bg-white border border-slate-200">' +
-            '<div class="font-bold text-slate-900">' + escapeHtml(k.kitab) + '</div>' +
-            '<div class="text-[11px] text-emerald-700 font-semibold">' + escapeHtml(k.location) + '</div>' +
-            '<p class="text-slate-600 mt-1 leading-relaxed">' + escapeHtml(k.insight) + '</p>' +
+          return '<div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">' +
+            '<div contenteditable="true" class="font-bold text-slate-900">' + escapeHtml(k.kitab) + '</div>' +
+            '<div contenteditable="true" class="text-[11px] text-emerald-700 font-semibold">' + escapeHtml(k.location) + '</div>' +
+            '<p contenteditable="true" class="text-slate-600 leading-relaxed">' + escapeHtml(k.insight) + '</p>' +
           '</div>';
         }).join('');
 
         document.getElementById('res-segments').innerHTML = (data.segments || []).map(function (seg) {
-          return '<div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">' +
+          return '<div class="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white space-y-2">' +
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<span class="font-bold text-sm text-slate-900">' + escapeHtml(seg.heading) + '</span>' +
+              '<span contenteditable="true" class="font-bold text-sm text-slate-900">' + escapeHtml(seg.heading) + '</span>' +
               '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">' + escapeHtml(seg.time) + '</span>' +
             '</div>' +
             '<ul class="list-disc list-inside text-xs text-slate-700 space-y-1">' +
-              (seg.points || []).map(function (p) { return '<li>' + escapeHtml(p) + '</li>'; }).join('') +
+              (seg.points || []).map(function (p) { return '<li contenteditable="true">' + escapeHtml(p) + '</li>'; }).join('') +
             '</ul>' +
             '<div class="p-3 rounded-lg bg-slate-50 border-l-4 border-emerald-600 text-xs text-slate-700 leading-relaxed">' +
               '<span class="font-bold text-emerald-800 block mb-0.5">Narasi Penyampaian:</span>' +
-              '"' + escapeHtml(seg.script) + '"' +
+              '<div contenteditable="true">"' + escapeHtml(seg.script) + '"</div>' +
             '</div>' +
           '</div>';
         }).join('');
@@ -1145,9 +1187,9 @@
           webBox.classList.add('hidden');
         }
 
-        // Render Mindmap Visual (Mengacu Alur & Poin Ceramah)
+        // Render Mindmap
         document.getElementById('mm-title').textContent = data.title || '';
-        document.getElementById('mm-subtitle').textContent = 'Peta Alur Ceramah • ' + meta.audience + ' • ' + meta.duration;
+        document.getElementById('mm-subtitle').textContent = 'Audiens: ' + meta.audience + ' • ' + meta.duration;
         document.getElementById('mm-watermark').innerHTML = [meta.speaker, meta.org].filter(Boolean).map(escapeHtml).join('<br/>');
         document.getElementById('mm-center').textContent =
           (data.mindmap && data.mindmap.center) || (data.title || '');
@@ -1168,25 +1210,25 @@
 
         document.getElementById('mm-branches').innerHTML = mmBranches.map(function (b, idx) {
           var theme = branchThemes[idx % branchThemes.length];
-          return '<div class="rounded-2xl p-4 ' + theme + ' border shadow-md">' +
+          return '<div class="rounded-2xl p-3.5 sm:p-4 ' + theme + ' border shadow-md">' +
             '<div class="font-extrabold text-sm text-amber-300 mb-2 flex items-center gap-2">' +
               '<span class="w-6 h-6 rounded-full bg-amber-400 text-emerald-950 text-xs font-black inline-flex items-center justify-center shrink-0">' + (idx + 1) + '</span>' +
-              '<span>' + escapeHtml(b.title) + '</span>' +
+              '<span class="break-words">' + escapeHtml(b.title) + '</span>' +
             '</div>' +
             '<ul class="space-y-1.5 text-xs text-white/95 pl-1">' +
               (b.items || []).map(function (it) {
-                return '<li class="flex items-start gap-2"><span class="text-amber-400 font-bold">→</span><span>' + escapeHtml(it) + '</span></li>';
+                return '<li class="flex items-start gap-2"><span class="text-amber-400 font-bold shrink-0">→</span><span class="break-words">' + escapeHtml(it) + '</span></li>';
               }).join('') +
             '</ul>' +
           '</div>';
         }).join('');
 
         var kitabSummary = (data.kitabRefs || []).map(function (k) { return k.kitab.split('—')[0].trim(); }).join(', ');
-        document.getElementById('mm-refs').innerHTML = '<strong>Dalil & Kitab Ceramah:</strong> ' + escapeHtml(quran.ref || '-') + ' • ' + escapeHtml(hadith.ref || '-') + ' • ' + escapeHtml(kitabSummary);
+        document.getElementById('mm-refs').innerHTML = '<strong>Rujukan:</strong> ' + escapeHtml(quran.ref || '-') + ' • ' + escapeHtml(hadith.ref || '-') + ' • ' + escapeHtml(kitabSummary);
 
-        // Render Infografis Komik 8 Kotak
+        // Render Infografis (8 Kotak Percakapan)
         document.getElementById('ig-aud-tag').textContent = 'Audiens: ' + meta.audience;
-        document.getElementById('ig-dur-tag').textContent = 'Komik 8 Panel • ' + meta.duration.split('(')[0].trim();
+        document.getElementById('ig-dur-tag').textContent = meta.duration.split('(')[0].trim();
         document.getElementById('ig-title').textContent = data.title || meta.topic || '';
         document.getElementById('ig-hook').textContent = data.hook || '';
         document.getElementById('ig-dalil-ref').textContent = quran.ref || 'Dalil Utama';
@@ -1204,7 +1246,7 @@
           var pt = (seg.points && seg.points[pIdx % (seg.points.length || 1)]) || seg.heading || data.title;
           panels.push({
             panel: pIdx + 1,
-            sceneTitle: seg.heading || ('Poin ' + (pIdx + 1)),
+            sceneTitle: seg.heading || ('Bagian ' + (pIdx + 1)),
             speaker: fallbackRoles[pIdx % fallbackRoles.length],
             dialogue: pt,
             narration: seg.time || ''
@@ -1222,16 +1264,16 @@
           var bStyle = bubbleStyles[idx % bubbleStyles.length];
           var panelNum = item.panel || (idx + 1);
           return (
-            '<div class="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-3.5 flex flex-col justify-between gap-2.5">' +
+            '<div class="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-3 sm:p-3.5 flex flex-col justify-between gap-2.5">' +
               '<div class="flex items-center justify-between gap-2">' +
-                '<span class="px-2 py-0.5 rounded-md bg-emerald-800 text-amber-300 text-[10px] font-extrabold tracking-wide">PANEL ' + panelNum + '</span>' +
+                '<span class="px-2 py-0.5 rounded-md bg-emerald-800 text-amber-300 text-[10px] font-extrabold tracking-wide shrink-0">KOTAK ' + panelNum + '</span>' +
                 '<span class="text-[11px] font-bold text-slate-600 truncate">' + escapeHtml(item.sceneTitle || '') + '</span>' +
               '</div>' +
-              '<div class="flex items-start gap-3">' +
+              '<div class="flex items-start gap-2.5 sm:gap-3">' +
                 renderComicSceneSvg(panelNum, meta.topic || data.title) +
-                '<div class="flex-1 min-w-0 rounded-2xl rounded-tl-sm border px-3 py-2 ' + bStyle + '">' +
+                '<div class="flex-1 min-w-0 rounded-2xl rounded-tl-sm border px-2.5 sm:px-3 py-2 ' + bStyle + '">' +
                   '<div class="text-[10px] font-extrabold uppercase tracking-wider opacity-75 mb-0.5">' + escapeHtml(item.speaker || 'Tokoh') + '</div>' +
-                  '<p class="text-xs font-semibold leading-snug">"' + escapeHtml(item.dialogue || '') + '"</p>' +
+                  '<p class="text-xs font-semibold leading-snug break-words">"' + escapeHtml(item.dialogue || '') + '"</p>' +
                 '</div>' +
               '</div>' +
               (item.narration
@@ -1245,7 +1287,7 @@
 
         document.getElementById('ig-kitab-ref').textContent = kitabSummary || '-';
         document.getElementById('ig-speaker-footer').textContent =
-          [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Dakwah AI Komik';
+          [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Dakwah AI';
       }
 
       async function downloadVisualPNG() {
@@ -1253,7 +1295,12 @@
         var el = document.getElementById(targetId);
         if (!el || typeof html2canvas === 'undefined') return;
 
-        var canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+        var canvas = await html2canvas(el, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          windowWidth: Math.max(document.documentElement.clientWidth, el.scrollWidth + 32)
+        });
         var link = document.createElement('a');
         link.download = 'DakwahAI_' + state.activeTab + '_' + Date.now() + '.png';
         link.href = canvas.toDataURL('image/png');
