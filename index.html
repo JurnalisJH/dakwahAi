@@ -61,16 +61,16 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="font-bold text-base text-slate-800">1. Identitas & Bahasan Dakwah</h2>
-          <span id="engine-status-pill" class="text-xs font-medium px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
-            API Key Belum Diisi
+          <span id="engine-status-pill" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
+            Menunggu Konfigurasi
           </span>
         </div>
 
-        <!-- Banner Peringatan Jika API Key Kosong -->
+        <!-- Banner Peringatan Jika API Key Lokal Kosong -->
         <div id="api-missing-banner" class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-2">
           <p class="font-bold text-amber-900">Hubungkan Google Gemini API Key terlebih dahulu</p>
           <p class="leading-relaxed">
-            Agar sistem dapat mencari dalil Al-Qur'an, Hadis, dan kitab sesuai topik langsung dari internet (tanpa teks statis), masukkan API Key Gemini Anda atau atur <code>GEMINI_API_KEY</code> di Vercel.
+            Agar sistem dapat mencari dalil Al-Qur'an, Hadis, dan menyusun visual dakwah sesuai topik langsung dari internet, masukkan API Key Gemini di Dashboard Admin atau atur <code>GEMINI_API_KEY</code> di Vercel.
           </p>
           <button type="button" id="btn-quick-open-admin"
             class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition cursor-pointer">
@@ -98,7 +98,7 @@
             Topik atau Masalah Umat yang Ingin Dibahas
           </label>
           <textarea id="input-topic" rows="4"
-            placeholder="Ketik topik apa saja. Contoh: Keutamaan berbakti kepada orang tua saat sudah berkeluarga, atau hukum pinjaman online ribawi menurut Al-Qur'an dan Hadis..."
+            placeholder="Ketik topik apa saja. Contoh: Pembagian harta warisan dalam Islam beserta contoh kasus, atau keutamaan berbakti kepada orang tua..."
             class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
           <p id="topic-error-msg" class="hidden text-xs font-semibold text-red-600 mt-1">
             Mohon ketik terlebih dahulu topik atau permasalahan dakwah di atas.
@@ -163,7 +163,7 @@
           </div>
 
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
-            Sistem melakukan penelusuran internet secara langsung untuk menemukan ayat <strong>Al-Qur'an</strong>, <strong>Hadis</strong>, dan <strong>Kitab Mu'tabar</strong> yang relevan dengan topik Anda.
+            Sistem melakukan penelusuran internet secara langsung untuk menemukan ayat <strong>Al-Qur'an</strong>, <strong>Hadis</strong>, dan <strong>Kitab Mu'tabar</strong> serta menyusun poster infografis & mindmap yang siap diunduh PNG.
           </div>
 
           <!-- Daftar Kitab dari Admin -->
@@ -213,9 +213,9 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
           ✦
         </div>
-        <h3 class="font-bold text-slate-800 text-base">Pencarian Dalil & Naskah Dinamis</h3>
+        <h3 class="font-bold text-slate-800 text-base">Pencarian Dalil, Naskah & Poster Visual Dinamis</h3>
         <p class="text-sm text-slate-500 max-w-md mx-auto">
-          Tidak ada teks template yang ditanam di aplikasi ini. Setiap topik yang Anda masukkan akan dicari rujukannya di Al-Qur'an, Hadis, dan kitab terkait melalui AI & penelusuran web.
+          Masukkan topik dakwah di panel kiri. AI akan menelusuri rujukan Al-Qur'an, Hadis, dan kitab, lalu menyusun naskah, peta konsep mindmap, serta poster infografis berilustrasi yang bisa diunduh sebagai PNG.
         </p>
       </div>
 
@@ -287,11 +287,15 @@
 
         <!-- TAB 2: MINDMAP VISUAL -->
         <div id="panel-mindmap" class="hidden">
-          <div id="capture-mindmap" class="rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-900 text-white p-6 space-y-6">
-            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+          <div id="capture-mindmap" class="rounded-3xl overflow-hidden shadow-xl border border-emerald-900/20 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-6 space-y-5">
+            <!-- Header Mindmap -->
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/15 pb-4">
               <div>
-                <span class="px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider">
-                  Peta Konsep Dakwah
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
+                  </svg>
+                  Peta Konsep Dakwah Visual
                 </span>
                 <h2 id="mm-title" class="text-xl font-extrabold mt-2 leading-snug"></h2>
                 <p id="mm-subtitle" class="text-xs text-emerald-200 mt-0.5"></p>
@@ -299,55 +303,158 @@
               <div id="mm-watermark" class="text-right text-xs text-amber-300 font-semibold"></div>
             </div>
 
-            <div class="flex justify-center">
-              <div class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 text-emerald-950 font-extrabold text-sm text-center shadow-lg max-w-md border-2 border-white">
-                <span class="block text-[10px] uppercase tracking-widest opacity-80">Inti Pesan</span>
+            <!-- Node Utama + Konektor SVG -->
+            <div class="flex flex-col items-center">
+              <div class="px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-emerald-950 font-extrabold text-sm sm:text-base text-center shadow-lg max-w-md border-2 border-white">
+                <span class="block text-[10px] uppercase tracking-widest opacity-80">Topik Utama</span>
                 <span id="mm-center"></span>
               </div>
+              <svg class="w-64 h-8 text-amber-300/80" viewBox="0 0 256 32" fill="none">
+                <path d="M128 0 V14 M36 28 V16 H220 V28 M128 14 V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="36" cy="29" r="3" fill="currentColor"/>
+                <circle cx="128" cy="29" r="3" fill="currentColor"/>
+                <circle cx="220" cy="29" r="3" fill="currentColor"/>
+              </svg>
             </div>
 
+            <!-- Cabang Mindmap -->
             <div id="mm-branches" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 text-xs flex flex-wrap items-center justify-between gap-2 border border-white/15">
+            <!-- Footer Rujukan Mindmap -->
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 text-xs flex flex-wrap items-center justify-between gap-2 border border-white/15">
               <div id="mm-refs" class="text-emerald-100"></div>
-              <span class="text-[11px] text-amber-300 font-bold">Dakwah AI</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-bold">Dakwah AI Visual</span>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: INFOGRAFIS MEDSOS -->
+        <!-- TAB 3: INFOGRAFIS MEDSOS (POSTER EDUKASI MULTI-BLOK) -->
         <div id="panel-infografis" class="hidden">
-          <div id="capture-infografis" class="max-w-xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-gradient-to-b from-amber-50 via-white to-emerald-50 text-slate-900">
-            <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white p-6 relative overflow-hidden">
-              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
-                <span id="ig-aud-tag">Untuk Generasi Muslim</span>
-                <span id="ig-dur-tag">Kajian Ringkas</span>
-              </div>
-              <h2 id="ig-title" class="text-2xl font-extrabold leading-tight"></h2>
-              <p id="ig-hook" class="text-xs text-emerald-100 mt-2 leading-relaxed"></p>
-            </div>
+          <div id="capture-infografis" class="max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-gradient-to-b from-slate-50 via-white to-emerald-50/70 text-slate-900">
 
-            <div class="px-6 -mt-4">
-              <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-4 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold text-emerald-700 uppercase">Landasan Dalil</span>
-                  <span id="ig-dalil-ref" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
+            <!-- 1. Poster Header + Dalil Pembuka -->
+            <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white p-6 relative">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-7 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+                    <span id="ig-aud-tag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950"></span>
+                    <span id="ig-dur-tag" class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100"></span>
+                  </div>
+                  <h2 id="ig-title" class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight"></h2>
+                  <p id="ig-hook" class="text-xs font-semibold text-amber-200 leading-relaxed"></p>
                 </div>
-                <p id="ig-dalil-text" class="text-xs text-slate-700 italic leading-relaxed"></p>
+
+                <!-- Dalil Kutipan di Sisi Kanan Header -->
+                <div class="sm:col-span-5 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3.5 space-y-1">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                    <span id="ig-dalil-ref"></span>
+                  </div>
+                  <p id="ig-dalil-text" class="text-[11px] text-white/95 italic leading-relaxed"></p>
+                </div>
               </div>
             </div>
 
-            <div class="p-6 space-y-3" id="ig-points"></div>
+            <div class="p-5 space-y-4">
+              <!-- 2. Pengertian Topik + 4 Prinsip Utama -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <div class="md:col-span-5 bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 space-y-2">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-700 text-white text-xs font-extrabold">
+                    Pengertian & Makna
+                  </div>
+                  <div class="flex items-start gap-2.5 pt-1">
+                    <svg class="w-10 h-10 shrink-0 text-emerald-700" viewBox="0 0 48 48" fill="none">
+                      <rect x="6" y="8" width="36" height="32" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+                      <path d="M14 18h20M14 25h14M14 32h10" stroke="#065f46" stroke-width="2.2" stroke-linecap="round"/>
+                      <circle cx="35" cy="31" r="6" fill="#f59e0b"/>
+                    </svg>
+                    <p id="ig-definition" class="text-xs text-slate-700 leading-relaxed"></p>
+                  </div>
+                </div>
 
-            <div class="bg-emerald-950 text-white px-6 py-4 space-y-2">
-              <div class="text-[11px] text-emerald-200">
+                <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-2.5">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-teal-700 text-white text-xs font-extrabold">
+                    Prinsip Utama dalam Syariat
+                  </div>
+                  <div id="ig-principles" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+                </div>
+              </div>
+
+              <!-- 3. Dalil Pendukung + Pihak / Elemen Utama -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <div class="md:col-span-5 bg-white rounded-2xl border border-amber-200/80 shadow-sm p-4 space-y-2">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-xs font-extrabold">
+                    Rujukan Hadis & Dalil
+                  </div>
+                  <div class="flex items-start gap-2.5 pt-1">
+                    <svg class="w-10 h-10 shrink-0 text-amber-700" viewBox="0 0 48 48" fill="none">
+                      <path d="M24 12C18 8 10 8 6 11v25c4-3 12-3 18 1 6-4 14-4 18-1V11c-4-3-12-3-18 1z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                      <path d="M24 12v25" stroke="#b45309" stroke-width="2"/>
+                    </svg>
+                    <div class="space-y-1">
+                      <div id="ig-hadith-ref" class="text-[11px] font-bold text-amber-900"></div>
+                      <p id="ig-hadith-text" class="text-xs text-slate-700 italic leading-relaxed"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-2.5">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-800 text-white text-xs font-extrabold">
+                    Pihak / Aspek Penting Terkait
+                  </div>
+                  <div id="ig-key-groups" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center"></div>
+                </div>
+              </div>
+
+              <!-- 4. Contoh Kasus / Skema + Hal Penting yang Perlu Diperhatikan -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <!-- Blok Contoh Kasus / Rincian (Mirip Contoh Porsi Warisan) -->
+                <div class="md:col-span-6 bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 space-y-2">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-700 text-white text-xs font-extrabold">
+                    Contoh Kasus & Skema Praktis
+                  </div>
+                  <p id="ig-case-context" class="text-xs font-semibold text-slate-800 leading-snug"></p>
+                  <div class="flex items-start gap-3 pt-1">
+                    <svg class="w-14 h-16 shrink-0" viewBox="0 0 64 76" fill="none">
+                      <circle cx="22" cy="24" r="10" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+                      <path d="M10 56c0-7 5-12 12-12s12 5 12 12v8H10v-8z" fill="#34d399" stroke="#047857" stroke-width="1.8"/>
+                      <circle cx="44" cy="28" r="8" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/>
+                      <path d="M34 56c0-6 4-10 10-10s10 4 10 10v8H34v-8z" fill="#f472b6" stroke="#9d174d" stroke-width="1.8"/>
+                    </svg>
+                    <div id="ig-case-rows" class="flex-1 bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-100 space-y-1.5 text-xs"></div>
+                  </div>
+                  <p id="ig-case-note" class="text-[11px] text-slate-500 leading-snug"></p>
+                </div>
+
+                <!-- Blok Hal Penting yang Perlu Diperhatikan -->
+                <div class="md:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-2.5">
+                  <div class="inline-block px-2.5 py-0.5 rounded-md bg-teal-800 text-white text-xs font-extrabold">
+                    Hal Penting yang Perlu Diperhatikan
+                  </div>
+                  <div id="ig-reminders" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+              </div>
+
+              <!-- 5. Pita Kesimpulan -->
+              <div class="rounded-2xl bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="px-3 py-1 rounded-lg bg-amber-400 text-emerald-950 font-extrabold text-xs shrink-0">
+                    Kesimpulan
+                  </span>
+                  <p id="ig-conclusion" class="text-xs text-emerald-50 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Rujukan & Pemateri -->
+            <div class="bg-slate-900 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-emerald-200">
                 <span class="font-bold text-amber-300">Rujukan Kitab:</span>
                 <span id="ig-kitab-ref"></span>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-white/15 text-xs">
-                <div id="ig-speaker-footer" class="font-bold text-amber-300"></div>
-                <span class="text-[11px] text-emerald-300">Disusun dengan Dakwah AI</span>
-              </div>
+              <div id="ig-speaker-footer" class="font-bold text-amber-300"></div>
             </div>
           </div>
         </div>
@@ -379,10 +486,10 @@
         <div>
           <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Provider & Model</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-  <option value="gemini-3.8-flash">Google Gemini 3.8 Flash (Disarankan)</option>
-  <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash Lite</option>
-  <option value="gemini-4-hydrogen">Google Gemini 4 Hydrogen</option>
-</select>
+            <option value="gemini-3.8-flash">Google Gemini 3.8 Flash (Disarankan)</option>
+            <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash Lite</option>
+            <option value="gemini-4-hydrogen">Google Gemini 4 Hydrogen</option>
+          </select>
         </div>
 
         <div>
@@ -485,10 +592,10 @@
       }
 
       var savedModel = safeGetItem('dakwah_ai_model', 'gemini-3.8-flash');
-if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
-  savedModel = 'gemini-3.8-flash';
-  safeSetItem('dakwah_ai_model', savedModel);
-}
+      if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
+        savedModel = 'gemini-3.8-flash';
+        safeSetItem('dakwah_ai_model', savedModel);
+      }
 
       var state = {
         audience: 'Anak muda',
@@ -505,6 +612,26 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
           .replace(/</g, '<')
           .replace(/>/g, '>')
           .replace(/"/g, '"');
+      }
+
+      function renderSvgIcon(iconType, cls) {
+        var c = cls || 'w-6 h-6';
+        switch (iconType) {
+          case 'scale':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-3 7 3M5 8l-2 6h6l-2-6zm14 0l-2 6h6l-2-6z"/><path d="M8 21h8"/></svg>';
+          case 'heart':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+          case 'family':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M15 20v-1.5a4 4 0 0 1 4-4h.5a3.5 3.5 0 0 1 3.5 3.5V20"/></svg>';
+          case 'handshake':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-2 2a2 2 0 0 1-3 0l-3-3a2 2 0 0 1 0-3l4-4a2 2 0 0 1 3 0l1 1"/><path d="M13 7l2-2a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3l-4 4a2 2 0 0 1-3 0l-1-1"/><path d="M9 12l6 6"/></svg>';
+          case 'checklist':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2 2 4-4"/><path d="M9 17l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>';
+          case 'shield':
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>';
+          default:
+            return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+        }
       }
 
       function switchMode(mode) {
@@ -724,7 +851,7 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
         document.getElementById('printable-area').classList.add('hidden');
         document.getElementById('output-loading').classList.remove('hidden');
         document.getElementById('loading-text').textContent =
-          'Menelusuri internet (' + state.model + ') via /api/generate untuk topik: "' + topic.slice(0, 60) + '"...';
+          'Menelusuri internet (' + state.model + ') & menyusun poster infografis + mindmap untuk: "' + topic.slice(0, 55) + '"...';
 
         try {
           var apiResponse = await callGeminiWithSearch({
@@ -817,8 +944,8 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
           : "Cari melalui Google Search 2 rujukan kitab mu'tabar (tafsir, syarah hadis, fikih, atau tazkiyatun nafs) yang benar-benar membahas secara spesifik topik ini lengkap dengan nama kitab, pengarang, dan bab/pasalnya.";
 
         var prompt = [
-          'Anda adalah asisten riset dakwah Islam yang akurat, amanah, dan berbasis dalil sahih.',
-          'TUGAS UTAMA: Cari melalui penelusuran web dalil Al-Qur\'an, Hadis sahih/hasan, dan rujukan kitab yang BENAR-BENAR SPESIFIK membahas topik berikut (jangan gunakan dalil umum yang tidak relevan dengan topik):',
+          'Anda adalah asisten riset dakwah Islam & desainer konten edukasi visual yang akurat, amanah, dan berbasis dalil sahih.',
+          'TUGAS UTAMA: Cari melalui penelusuran web dalil Al-Qur\'an, Hadis sahih/hasan, dan rujukan kitab yang BENAR-BENAR SPESIFIK membahas topik berikut, lalu susun materi naskah, mindmap, dan poster infografis terstruktur:',
           'TOPIK PENGGUNA: "' + topic + '"',
           'TARGET AUDIENS: ' + audience,
           'GAYA PENYAMPAIAN: ' + tone,
@@ -827,8 +954,15 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
           '',
           'Kembalikan HANYA objek JSON murni (tanpa teks pengantar, tanpa blok markdown ```json) dengan struktur persis berikut:',
           '{',
-          '  "title": "Judul dakwah yang spesifik mencerminkan topik pengguna",',
-          '  "hook": "Kalimat pembuka 1-2 kalimat yang relevan dengan topik dan audiens",',
+          '  "title": "Judul utama singkat & kuat untuk poster/materi (misal: Warisan dalam Islam)",',
+          '  "hook": "Subjudul/tagline 1 kalimat yang menggugah (misal: Pembagian yang Adil, Penuh Hikmah)",',
+          '  "definition": "Pengertian ringkas & jelas mengenai topik dalam 2-3 kalimat",',
+          '  "principles": [',
+          '    { "icon": "scale", "label": "Adil", "sub": "Sesuai syariat" },',
+          '    { "icon": "heart", "label": "Bijak", "sub": "Menjaga hak" },',
+          '    { "icon": "family", "label": "Silaturahmi", "sub": "Menjaga ikatan" },',
+          '    { "icon": "handshake", "label": "Amanah", "sub": "Tidak diabaikan" }',
+          '  ],',
           '  "quran": {',
           '    "ref": "Nama Surat & Ayat yang spesifik membahas topik",',
           '    "arabic": "Teks Arab ayat tersebut",',
@@ -838,6 +972,29 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
           '    "ref": "Perawi & Nomor/Kitab Hadis yang spesifik membahas topik",',
           '    "text": "Teks terjemahan hadis yang relevan langsung dengan topik"',
           '  },',
+          '  "keyGroups": [',
+          '    { "icon": "family", "label": "Pihak/Aspek 1" },',
+          '    { "icon": "heart", "label": "Pihak/Aspek 2" },',
+          '    { "icon": "scale", "label": "Pihak/Aspek 3" },',
+          '    { "icon": "handshake", "label": "Pihak/Aspek 4" },',
+          '    { "icon": "checklist", "label": "Pihak/Aspek 5" }',
+          '  ],',
+          '  "exampleCase": {',
+          '    "context": "Deskripsi singkat contoh kasus konkret sesuai topik (misal: Jika seseorang wafat meninggalkan Suami, Istri, dan 2 Anak...)",',
+          '    "rows": [',
+          '      { "label": "Pihak / Komponen 1", "value": "Porsi / Ketentuan 1" },',
+          '      { "label": "Pihak / Komponen 2", "value": "Porsi / Ketentuan 2" },',
+          '      { "label": "Pihak / Komponen 3", "value": "Porsi / Ketentuan 3" }',
+          '    ],',
+          '    "note": "Catatan singkat bahwa rincian dapat berbeda tergantung kondisi/akad/kasus"',
+          '  },',
+          '  "reminders": [',
+          '    { "icon": "checklist", "text": "Hal penting 1 yang perlu diperhatikan" },',
+          '    { "icon": "shield", "text": "Hal penting 2 yang perlu diperhatikan" },',
+          '    { "icon": "handshake", "text": "Hal penting 3 yang perlu diperhatikan" },',
+          '    { "icon": "heart", "text": "Hal penting 4 yang perlu diperhatikan" }',
+          '  ],',
+          '  "conclusion": "Kalimat kesimpulan ringkas 1-2 kalimat yang menguatkan pesan dakwah",',
           '  "kitabRefs": [',
           '    {',
           '      "kitab": "Nama Kitab & Pengarang",',
@@ -862,12 +1019,7 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
           '      { "title": "Cabang 3", "items": ["Sub-poin spesifik 1", "Sub-poin spesifik 2"] },',
           '      { "title": "Cabang 4", "items": ["Sub-poin spesifik 1", "Sub-poin spesifik 2"] }',
           '    ]',
-          '  },',
-          '  "infographicPoints": [',
-          '    { "badge": "01", "title": "Judul Poin 1", "desc": "Penjelasan ringkas 1-2 kalimat terkait topik" },',
-          '    { "badge": "02", "title": "Judul Poin 2", "desc": "Penjelasan ringkas 1-2 kalimat terkait topik" },',
-          '    { "badge": "03", "title": "Judul Poin 3", "desc": "Penjelasan ringkas 1-2 kalimat terkait topik" }',
-          '  ]',
+          '  }',
           '}'
         ].join('\n');
 
@@ -963,7 +1115,10 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
         ];
         document.getElementById('mm-branches').innerHTML = ((data.mindmap && data.mindmap.branches) || []).map(function (b, idx) {
           return '<div class="rounded-2xl p-4 bg-gradient-to-br ' + branchColors[idx % branchColors.length] + ' border shadow">' +
-            '<div class="font-extrabold text-sm text-amber-300 mb-2">' + escapeHtml(b.title) + '</div>' +
+            '<div class="font-extrabold text-sm text-amber-300 mb-2 flex items-center gap-2">' +
+              '<span class="w-5 h-5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-black inline-flex items-center justify-center">' + (idx + 1) + '</span>' +
+              '<span>' + escapeHtml(b.title) + '</span>' +
+            '</div>' +
             '<ul class="space-y-1.5 text-xs text-white/95">' +
               (b.items || []).map(function (it) {
                 return '<li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span><span>' + escapeHtml(it) + '</span></li>';
@@ -975,29 +1130,68 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
         var kitabSummary = (data.kitabRefs || []).map(function (k) { return k.kitab.split('—')[0].trim(); }).join(', ');
         document.getElementById('mm-refs').innerHTML = '<strong>Dalil & Kitab:</strong> ' + escapeHtml(quran.ref || '-') + ' | ' + escapeHtml(hadith.ref || '-') + ' | ' + escapeHtml(kitabSummary);
 
-        // Render Infografis Medsos
-        document.getElementById('ig-aud-tag').textContent = 'Untuk ' + meta.audience;
+        // Render Poster Infografis Multi-Blok
+        document.getElementById('ig-aud-tag').textContent = 'Audiens: ' + meta.audience;
         document.getElementById('ig-dur-tag').textContent = meta.duration.split('(')[0].trim();
         document.getElementById('ig-title').textContent = data.title || '';
         document.getElementById('ig-hook').textContent = data.hook || '';
-        document.getElementById('ig-dalil-ref').textContent = (quran.ref || '') + (hadith.ref ? ' & ' + hadith.ref : '');
+        document.getElementById('ig-dalil-ref').textContent = quran.ref || 'Dalil Al-Qur\'an';
         document.getElementById('ig-dalil-text').textContent = '"' + (quran.translation || '') + '"';
 
-        var badgeColors = ['bg-emerald-600', 'bg-amber-500 text-emerald-950', 'bg-teal-700'];
-        document.getElementById('ig-points').innerHTML = (data.infographicPoints || []).map(function (pt, idx) {
-          return '<div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">' +
-            '<div class="w-9 h-9 rounded-xl ' + badgeColors[idx % badgeColors.length] + ' text-white font-extrabold text-xs flex items-center justify-center shrink-0">' +
-              escapeHtml(pt.badge) +
+        document.getElementById('ig-definition').textContent =
+          data.definition || (data.segments && data.segments[0] && data.segments[0].script) || '';
+
+        var circleColors = [
+          'bg-amber-100 text-amber-800 border-amber-300',
+          'bg-rose-100 text-rose-700 border-rose-300',
+          'bg-emerald-100 text-emerald-800 border-emerald-300',
+          'bg-sky-100 text-sky-800 border-sky-300'
+        ];
+        document.getElementById('ig-principles').innerHTML = (data.principles || []).slice(0, 4).map(function (pr, idx) {
+          return '<div class="flex flex-col items-center p-1.5 rounded-xl bg-slate-50 border border-slate-100">' +
+            '<div class="w-10 h-10 rounded-full border ' + circleColors[idx % circleColors.length] + ' flex items-center justify-center mb-1">' +
+              renderSvgIcon(pr.icon, 'w-5 h-5') +
             '</div>' +
-            '<div>' +
-              '<h4 class="font-extrabold text-sm text-slate-900">' + escapeHtml(pt.title) + '</h4>' +
-              '<p class="text-xs text-slate-600 mt-0.5 leading-relaxed">' + escapeHtml(pt.desc) + '</p>' +
-            '</div>' +
+            '<div class="text-[11px] font-extrabold text-slate-800 leading-tight">' + escapeHtml(pr.label) + '</div>' +
+            '<div class="text-[10px] text-slate-500 leading-tight mt-0.5">' + escapeHtml(pr.sub || '') + '</div>' +
           '</div>';
         }).join('');
 
-        document.getElementById('ig-kitab-ref').textContent = kitabSummary;
-        document.getElementById('ig-speaker-footer').textContent = [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Materi Dakwah Digital';
+        document.getElementById('ig-hadith-ref').textContent = hadith.ref || 'Dalil Hadis';
+        document.getElementById('ig-hadith-text').textContent = '"' + (hadith.text || '') + '"';
+
+        document.getElementById('ig-key-groups').innerHTML = (data.keyGroups || []).slice(0, 5).map(function (kg, idx) {
+          return '<div class="flex flex-col items-center p-1.5 rounded-xl bg-emerald-50/60 border border-emerald-100">' +
+            '<div class="w-9 h-9 rounded-full ' + circleColors[idx % circleColors.length] + ' border flex items-center justify-center mb-1">' +
+              renderSvgIcon(kg.icon, 'w-4 h-4') +
+            '</div>' +
+            '<div class="text-[10px] font-bold text-slate-800 leading-tight">' + escapeHtml(kg.label) + '</div>' +
+          '</div>';
+        }).join('');
+
+        var exCase = data.exampleCase || {};
+        document.getElementById('ig-case-context').textContent = exCase.context || '';
+        document.getElementById('ig-case-rows').innerHTML = (exCase.rows || []).map(function (r) {
+          return '<div class="flex items-baseline justify-between gap-2 border-b border-emerald-200/60 last:border-b-0 pb-1 last:pb-0">' +
+            '<span class="font-semibold text-slate-800">' + escapeHtml(r.label) + '</span>' +
+            '<span class="font-extrabold text-emerald-800 text-right shrink-0">' + escapeHtml(r.value) + '</span>' +
+          '</div>';
+        }).join('');
+        document.getElementById('ig-case-note').textContent = exCase.note || '';
+
+        document.getElementById('ig-reminders').innerHTML = (data.reminders || []).slice(0, 4).map(function (rem, idx) {
+          return '<div class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">' +
+            '<div class="w-7 h-7 rounded-lg ' + circleColors[idx % circleColors.length] + ' border flex items-center justify-center shrink-0 mt-0.5">' +
+              renderSvgIcon(rem.icon, 'w-4 h-4') +
+            '</div>' +
+            '<p class="text-[11px] text-slate-700 leading-snug">' + escapeHtml(rem.text) + '</p>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('ig-conclusion').textContent = data.conclusion || '';
+        document.getElementById('ig-kitab-ref').textContent = kitabSummary || '-';
+        document.getElementById('ig-speaker-footer').textContent =
+          [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Materi Dakwah Visual • Dakwah AI';
       }
 
       async function downloadVisualPNG() {
@@ -1005,7 +1199,7 @@ if (!savedModel || /^gemini-(2\.0|2\.5)-flash$/.test(savedModel)) {
         var el = document.getElementById(targetId);
         if (!el || typeof html2canvas === 'undefined') return;
 
-        var canvas = await html2canvas(el, { scale: 2, useCORS: true });
+        var canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
         var link = document.createElement('a');
         link.download = 'DakwahAI_' + state.activeTab + '_' + Date.now() + '.png';
         link.href = canvas.toDataURL('image/png');
