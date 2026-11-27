@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const apiKey = (process.env.GEMINI_API_KEY || body.apiKey || '').trim();
     const preferredModel = (body.model || 'gemini-3.8-flash').trim();
-    const prompt = (body.prompt || '').trim();
+    const action = (body.action || 'script').trim();
 
     if (!apiKey) {
       return res.status(400).json({
@@ -15,6 +15,110 @@ export default async function handler(req, res) {
       });
     }
 
+    if (action === 'infographic_image') {
+      const imagePrompt = (body.imagePrompt || '').trim();
+      if (!imagePrompt) {
+        return res.status(400).json({ error: 'imagePrompt tidak boleh kosong.' });
+      }
+
+      const imageModels = [
+        'gemini-3.8-flash-image',
+        'gemini-3.0-flash-image',
+        'imagen-4.0-generate-001',
+        'imagen-3.0-generate-002'
+      ];
+
+      let lastImgError = 'Model generasi gambar tidak mengembalikan data gambar.';
+
+      for (const imgModel of imageModels) {
+        try {
+          if (imgModel.startsWith('imagen-')) {
+            const endpoint =
+              'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(imgModel) +
+              ':predict?key=' +
+              encodeURIComponent(apiKey);
+
+            const upstream = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                instances: [{ prompt: imagePrompt }],
+                parameters: { sampleCount: 1, aspectRatio: '3:4' }
+              })
+            });
+
+            const rawText = await upstream.text();
+            const parsed = rawText ? JSON.parse(rawText) : null;
+            if (!upstream.ok) {
+              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
+              continue;
+            }
+            const pred = parsed && parsed.predictions && parsed.predictions[0];
+            const b64 = pred && (pred.bytesBase64Encoded || pred.b64_json);
+            const mimeType = (pred && pred.mimeType) || 'image/png';
+            if (b64) {
+              return res.status(200).json({
+                imageDataUrl: `data:${mimeType};base64,${b64}`,
+                usedImageModel: imgModel
+              });
+            }
+          } else {
+            const endpoint =
+              'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(imgModel) +
+              ':generateContent?key=' +
+              encodeURIComponent(apiKey);
+
+            const upstream = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: imagePrompt }] }],
+                generationConfig: {
+                  responseModalities: ['IMAGE', 'TEXT']
+                }
+              })
+            });
+
+            const rawText = await upstream.text();
+            const parsed = rawText ? JSON.parse(rawText) : null;
+            if (!upstream.ok) {
+              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
+              continue;
+            }
+
+            const parts =
+              parsed &&
+              parsed.candidates &&
+              parsed.candidates[0] &&
+              parsed.candidates[0].content &&
+              parsed.candidates[0].content.parts;
+
+            if (Array.isArray(parts)) {
+              for (const part of parts) {
+                if (part.inlineData && part.inlineData.data) {
+                  const mime = part.inlineData.mimeType || 'image/png';
+                  return res.status(200).json({
+                    imageDataUrl: `data:${mime};base64,${part.inlineData.data}`,
+                    usedImageModel: imgModel
+                  });
+                }
+              }
+            }
+          }
+        } catch (imgErr) {
+          lastImgError = imgErr && imgErr.message ? imgErr.message : String(imgErr);
+        }
+      }
+
+      return res.status(200).json({
+        imageDataUrl: null,
+        fallbackReason: lastImgError
+      });
+    }
+
+    const prompt = (body.prompt || '').trim();
     if (!prompt) {
       return res.status(400).json({ error: 'Prompt tidak boleh kosong.' });
     }
