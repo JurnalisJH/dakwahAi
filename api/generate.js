@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const apiKey = (process.env.GEMINI_API_KEY || body.apiKey || '').trim();
-    const preferredModel = (body.model || 'gemini-2.5-flash').trim();
+    const preferredModel = (body.model || 'gemini-3.8-flash').trim();
     const prompt = (body.prompt || '').trim();
 
     if (!apiKey) {
@@ -21,9 +21,9 @@ export default async function handler(req, res) {
 
     const candidates = [
       preferredModel,
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash'
+      'gemini-3.8-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-4-hydrogen'
     ].filter((val, idx, arr) => val && arr.indexOf(val) === idx);
 
     let lastError = 'Semua kandidat model gagal merespons.';
