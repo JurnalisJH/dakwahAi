@@ -35,7 +35,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg leading-tight tracking-tight">Dakwah AI</h1>
-          <p class="text-xs text-emerald-200">Riset Dalil Al-Qur'an, Hadis &amp; Visual Dakwah Berbasis Web Search</p>
+          <p class="text-xs text-emerald-200">Riset Dalil Al-Qur'an, Hadis & Visual Dakwah Berbasis Web Search</p>
         </div>
       </div>
 
@@ -60,7 +60,7 @@
     <section class="lg:col-span-5 space-y-5 no-print">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 class="font-bold text-base text-slate-800">1. Identitas &amp; Bahasan Dakwah</h2>
+          <h2 class="font-bold text-base text-slate-800">1. Identitas & Bahasan Dakwah</h2>
           <span id="engine-status-pill" class="text-xs font-medium px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
             API Key Belum Diisi
           </span>
@@ -70,7 +70,7 @@
         <div id="api-missing-banner" class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-2">
           <p class="font-bold text-amber-900">Hubungkan Google Gemini API Key terlebih dahulu</p>
           <p class="leading-relaxed">
-            Agar sistem dapat mencari dalil Al-Qur'an, Hadis, dan kitab sesuai topik langsung dari internet (tanpa teks statis), masukkan API Key Gemini Anda.
+            Agar sistem dapat mencari dalil Al-Qur'an, Hadis, dan kitab sesuai topik langsung dari internet (tanpa teks statis), masukkan API Key Gemini Anda atau atur <code>GEMINI_API_KEY</code> di Vercel.
           </p>
           <button type="button" id="btn-quick-open-admin"
             class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition cursor-pointer">
@@ -137,10 +137,10 @@
             <label for="input-tone" class="block text-xs font-semibold text-slate-600 mb-1">Gaya Penyampaian</label>
             <select id="input-tone"
               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <option value="Santai, hangat & membumi">Santai, hangat &amp; membumi</option>
-              <option value="Tegas, lugas & menggugah">Tegas, lugas &amp; menggugah</option>
-              <option value="Mendalam, reflektif & menyentuh hati">Mendalam, reflektif &amp; menyentuh hati</option>
-              <option value="Ilmiah, sistematis & komparatif">Ilmiah, sistematis &amp; komparatif</option>
+              <option value="Santai, hangat & membumi">Santai, hangat & membumi</option>
+              <option value="Tegas, lugas & menggugah">Tegas, lugas & menggugah</option>
+              <option value="Mendalam, reflektif & menyentuh hati">Mendalam, reflektif & menyentuh hati</option>
+              <option value="Ilmiah, sistematis & komparatif">Ilmiah, sistematis & komparatif</option>
             </select>
           </div>
           <div>
@@ -158,8 +158,8 @@
         <!-- Sumber Rujukan -->
         <div class="pt-2 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-slate-700">2. Rujukan Dalil &amp; Kitab</label>
-            <span class="text-[11px] text-emerald-700 font-medium">Web Search + Al-Qur'an &amp; Hadis</span>
+            <label class="text-xs font-bold text-slate-700">2. Rujukan Dalil & Kitab</label>
+            <span class="text-[11px] text-emerald-700 font-medium">Web Search + Al-Qur'an & Hadis</span>
           </div>
 
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
@@ -172,7 +172,7 @@
 
         <button id="btn-generate" type="button"
           class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-          <span>Cari Dalil &amp; Susun Materi Dakwah</span>
+          <span>Cari Dalil & Susun Materi Dakwah</span>
         </button>
       </div>
     </section>
@@ -184,7 +184,7 @@
         <div class="flex items-center gap-1.5">
           <button type="button" data-tab="naskah" id="tab-naskah"
             class="out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition cursor-pointer">
-            Naskah &amp; Poin
+            Naskah & Poin
           </button>
           <button type="button" data-tab="mindmap" id="tab-mindmap"
             class="out-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
@@ -213,9 +213,9 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
           ✦
         </div>
-        <h3 class="font-bold text-slate-800 text-base">Pencarian Dalil &amp; Naskah Dinamis</h3>
+        <h3 class="font-bold text-slate-800 text-base">Pencarian Dalil & Naskah Dinamis</h3>
         <p class="text-sm text-slate-500 max-w-md mx-auto">
-          Tidak ada teks template yang ditanam di aplikasi ini. Setiap topik yang Anda masukkan akan dicari rujukannya di Al-Qur'an, Hadis, dan kitab terkait melalui AI &amp; penelusuran web.
+          Tidak ada teks template yang ditanam di aplikasi ini. Setiap topik yang Anda masukkan akan dicari rujukannya di Al-Qur'an, Hadis, dan kitab terkait melalui AI & penelusuran web.
         </p>
       </div>
 
@@ -224,17 +224,17 @@
         <div class="flex items-center gap-2 text-red-800 font-bold text-sm">
           <span>Gagal Mengambil Data dari AI / Internet</span>
         </div>
-        <p id="output-error-detail" class="text-xs text-red-700 leading-relaxed"></p>
+        <p id="output-error-detail" class="text-xs text-red-700 leading-relaxed break-all"></p>
         <button type="button" id="btn-error-open-admin"
           class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold transition cursor-pointer">
-          Periksa API Key &amp; Model di Dashboard Admin
+          Periksa API Key & Model di Dashboard Admin
         </button>
       </div>
 
       <!-- Loading Indicator -->
       <div id="output-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
         <div class="w-10 h-10 mx-auto border-4 border-emerald-200 border-t-emerald-700 rounded-full animate-spin"></div>
-        <p class="font-semibold text-sm text-slate-700" id="loading-text">Menelusuri ayat Al-Qur'an, Hadis &amp; rujukan di internet...</p>
+        <p class="font-semibold text-sm text-slate-700" id="loading-text">Menelusuri ayat Al-Qur'an, Hadis & rujukan di internet...</p>
       </div>
 
       <!-- Output Container -->
@@ -244,7 +244,7 @@
         <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah &amp; Kerangka Dakwah</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah & Kerangka Dakwah</span>
               <h2 id="res-title" class="text-xl font-extrabold text-slate-900 mt-0.5">Judul Bahasan</h2>
               <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium"></div>
             </div>
@@ -260,7 +260,7 @@
           <!-- Rujukan Kitab -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Rujukan Kitab &amp; Penjelasan</h3>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Rujukan Kitab & Penjelasan</h3>
               <span id="res-kitab-source-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"></span>
             </div>
             <div id="res-kitab-list" class="space-y-2 text-xs text-slate-700"></div>
@@ -268,13 +268,13 @@
 
           <!-- Alur Naskah Berdurasi -->
           <div class="space-y-3">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Susunan Poin &amp; Naskah Penyampaian</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Susunan Poin & Naskah Penyampaian</h3>
             <div id="res-segments" class="space-y-3"></div>
           </div>
 
           <!-- Catatan Perbandingan Pendapat / Fiqh -->
           <div id="res-khilafiyah-box" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-1">
-            <div class="font-bold text-amber-900">Catatan Konteks &amp; Perbandingan Pendapat Ulama:</div>
+            <div class="font-bold text-amber-900">Catatan Konteks & Perbandingan Pendapat Ulama:</div>
             <p id="res-khilafiyah-text" class="leading-relaxed"></p>
           </div>
 
@@ -360,8 +360,8 @@
   <main id="view-admin" class="hidden max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
       <div>
-        <h2 class="text-lg font-extrabold text-slate-900">Dashboard Admin &amp; Kurasi Rujukan</h2>
-        <p class="text-xs text-slate-500">Pilih model Gemini yang aktif di akun Anda &amp; simpan API Key untuk pencarian dalil di internet.</p>
+        <h2 class="text-lg font-extrabold text-slate-900">Dashboard Admin & Kurasi Rujukan</h2>
+        <p class="text-xs text-slate-500">Pilih model Gemini & simpan API Key (atau gunakan <code>GEMINI_API_KEY</code> di Environment Variable Vercel).</p>
       </div>
       <button id="btn-back-studio" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition cursor-pointer">
         ← Kembali ke Studio Dakwah
@@ -372,26 +372,25 @@
       <!-- Konfigurasi API Token LLM -->
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 h-fit">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-sm text-slate-800">Konfigurasi API Token LLM (Wajib)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Mendukung otomatis fallback model jika model utama ditolak akun.</p>
+          <h3 class="font-bold text-sm text-slate-800">Konfigurasi API Token LLM</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Mendukung otomatis fallback model di endpoint <code>/api/generate</code>.</p>
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Provider &amp; Model</label>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Provider & Model</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="gemini-3.8-flash">Google Gemini 3.8 Flash (Disarankan)</option>
-            <option value="gemini-3.0-flash">Google Gemini 3.0 Flash</option>
+            <option value="gemini-2.5-flash">Google Gemini 2.5 Flash (Disarankan)</option>
             <option value="gemini-2.5-flash-lite">Google Gemini 2.5 Flash Lite</option>
-            <option value="gemini-2.5-flash">Google Gemini 2.5 Flash</option>
+            <option value="gemini-2.0-flash">Google Gemini 2.0 Flash</option>
           </select>
         </div>
 
         <div>
-          <label for="admin-api-key" class="block text-xs font-semibold text-slate-600 mb-1">Google Gemini API Key</label>
+          <label for="admin-api-key" class="block text-xs font-semibold text-slate-600 mb-1">Google Gemini API Key (Opsional jika pakai Env Vercel)</label>
           <input id="admin-api-key" type="password" placeholder="AIzaSy..."
             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           <p class="text-[11px] text-slate-500 mt-1">
-            Dapatkan di <strong>aistudio.google.com</strong>. Disimpan di browser lokal Anda.
+            Dapatkan di <strong>aistudio.google.com</strong> atau set <code>GEMINI_API_KEY</code> di Vercel.
           </p>
         </div>
 
@@ -485,9 +484,9 @@
         initialKitabs = [];
       }
 
-      var savedModel = safeGetItem('dakwah_ai_model', 'gemini-3.8-flash');
-      if (savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.0-flash') {
-        savedModel = 'gemini-3.8-flash';
+      var savedModel = safeGetItem('dakwah_ai_model', 'gemini-2.5-flash');
+      if (!savedModel || /^gemini-3\./.test(savedModel)) {
+        savedModel = 'gemini-2.5-flash';
         safeSetItem('dakwah_ai_model', savedModel);
       }
 
@@ -502,10 +501,10 @@
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"');
       }
 
       function switchMode(mode) {
@@ -540,12 +539,12 @@
         var hasKey = state.apiKey && state.apiKey.trim().length > 10;
 
         if (hasKey) {
-          pill.textContent = state.model + ' Aktif';
+          pill.textContent = state.model + ' • /api/generate';
           pill.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
           banner.classList.add('hidden');
         } else {
-          pill.textContent = 'API Key Belum Diisi';
-          pill.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200';
+          pill.textContent = 'Key Lokal Kosong (Cek Env Vercel)';
+          pill.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300';
           banner.classList.remove('hidden');
         }
       }
@@ -559,8 +558,8 @@
 
         var msg = document.getElementById('api-save-msg');
         msg.textContent = state.apiKey
-          ? 'API Token & Model (' + state.model + ') tersimpan! Sistem akan mencari dalil sesuai topik langsung di internet.'
-          : 'API Key kosong. Silakan isi API Key Gemini agar pencarian topik berjalan.';
+          ? 'Konfigurasi & API Key (' + state.model + ') tersimpan di browser dan akan diteruskan ke /api/generate.'
+          : 'API Key lokal kosong; sistem akan memakai GEMINI_API_KEY dari Environment Variable Vercel jika tersedia.';
         msg.classList.remove('hidden');
         setTimeout(function () {
           msg.classList.add('hidden');
@@ -706,15 +705,6 @@
         }
         if (errEl) errEl.classList.add('hidden');
 
-        if (!state.apiKey || state.apiKey.trim().length <= 10) {
-          document.getElementById('output-empty').classList.add('hidden');
-          document.getElementById('printable-area').classList.add('hidden');
-          document.getElementById('output-error').classList.remove('hidden');
-          document.getElementById('output-error-detail').textContent =
-            'API Key Google Gemini belum dimasukkan. Aplikasi ini tidak menyimpan naskah dakwah statis di dalam HTML agar setiap topik benar-benar dicari rujukan Al-Qur\'an, Hadis, dan kitabnya secara dinamis dari internet.';
-          return;
-        }
-
         var speaker = document.getElementById('input-speaker').value.trim();
         var org = document.getElementById('input-org').value.trim();
         var tone = document.getElementById('input-tone').value;
@@ -734,7 +724,7 @@
         document.getElementById('printable-area').classList.add('hidden');
         document.getElementById('output-loading').classList.remove('hidden');
         document.getElementById('loading-text').textContent =
-          'Menelusuri internet (' + state.model + ') untuk dalil & kitab tentang: "' + topic.slice(0, 60) + '"...';
+          'Menelusuri internet (' + state.model + ') via /api/generate untuk topik: "' + topic.slice(0, 60) + '"...';
 
         try {
           var apiResponse = await callGeminiWithSearch({
@@ -762,7 +752,7 @@
           var rawErrMsg = err && err.message ? err.message : String(err);
           var isNetworkFail = !navigator.onLine || /failed to fetch/i.test(rawErrMsg);
           var hint = isNetworkFail
-            ? ' — Cek koneksi internet, matikan Ad-Blocker/VPN untuk googleapis.com, dan jalankan via http://localhost atau Vercel (bukan file://).'
+            ? ' — Cek koneksi internet dan pastikan deployment Vercel aktif dengan file api/generate.js.'
             : '';
 
           document.getElementById('output-loading').classList.add('hidden');
@@ -772,28 +762,21 @@
         }
       }
 
-      async function requestModelGenerate(modelName, prompt, useSearchTool) {
-        var url = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
-          encodeURIComponent(modelName) + ':generateContent?key=' + encodeURIComponent(state.apiKey);
-
-        var bodyPayload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.4 }
-        };
-        if (useSearchTool) {
-          bodyPayload.tools = [{ google_search: {} }];
-        }
-
+      async function requestModelGenerate(modelName, prompt) {
+        var endpoint = '/api/generate';
         var res;
         try {
-          res = await fetch(url, {
+          res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            referrerPolicy: 'no-referrer',
-            body: JSON.stringify(bodyPayload)
+            body: JSON.stringify({
+              model: modelName,
+              apiKey: state.apiKey,
+              prompt: prompt
+            })
           });
         } catch (networkErr) {
-          throw new Error('Failed to fetch (' + window.location.protocol + ', online=' + navigator.onLine + ')');
+          throw new Error('Failed to fetch [' + endpoint + '] (' + window.location.protocol + ', online=' + navigator.onLine + ')');
         }
 
         var rawBody = await res.text();
@@ -802,43 +785,22 @@
           json = rawBody ? JSON.parse(rawBody) : null;
         } catch (parseErr) {
           var snippet = rawBody ? rawBody.replace(/\s+/g, ' ').trim().slice(0, 140) : 'kosong';
-          throw new Error('HTTP ' + res.status + ' (non-JSON): ' + snippet);
+          throw new Error('HTTP ' + res.status + ' [' + endpoint + '] (non-JSON): ' + snippet);
         }
 
         if (!res.ok) {
-          var errMsg = (json && json.error && json.error.message) ? json.error.message : ('HTTP ' + res.status);
-          throw new Error(errMsg);
+          var errMsg = (json && json.error) ? json.error : ('HTTP ' + res.status);
+          throw new Error(errMsg + ' [' + endpoint + ']');
         }
 
-        var candidate = json.candidates && json.candidates[0];
-        var rawText = (candidate &&
-          candidate.content &&
-          candidate.content.parts &&
-          candidate.content.parts[0])
-          ? candidate.content.parts[0].text
-          : '';
-
-        if (!rawText) {
-          throw new Error('Respons dari AI kosong.');
-        }
-
-        var webSources = [];
-        var chunks = candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingChunks;
-        if (Array.isArray(chunks)) {
-          for (var i = 0; i < chunks.length; i++) {
-            if (chunks[i].web && chunks[i].web.uri) {
-              webSources.push({
-                title: chunks[i].web.title || chunks[i].web.uri,
-                uri: chunks[i].web.uri
-              });
-            }
-          }
+        if (!json || !json.rawText) {
+          throw new Error('Respons dari server /api/generate kosong [' + endpoint + '].');
         }
 
         return {
-          data: extractJsonObject(rawText),
-          webSources: webSources,
-          usedModel: modelName
+          data: extractJsonObject(json.rawText),
+          webSources: json.webSources || [],
+          usedModel: json.usedModel || modelName
         };
       }
 
@@ -909,32 +871,7 @@
           '}'
         ].join('\n');
 
-        var candidates = [
-          state.model,
-          'gemini-3.8-flash',
-          'gemini-3.0-flash',
-          'gemini-2.5-flash-lite'
-        ];
-        var tried = [];
-        var lastError = null;
-
-        for (var i = 0; i < candidates.length; i++) {
-          var m = candidates[i];
-          if (!m || tried.indexOf(m) !== -1) continue;
-          tried.push(m);
-
-          try {
-            return await requestModelGenerate(m, prompt, true);
-          } catch (errWithSearch) {
-            try {
-              return await requestModelGenerate(m, prompt, false);
-            } catch (errPlain) {
-              lastError = errPlain;
-            }
-          }
-        }
-
-        throw lastError || new Error('Semua kandidat model gagal merespons.');
+        return await requestModelGenerate(state.model, prompt);
       }
 
       function renderResult(data, meta) {
@@ -1036,7 +973,7 @@
         }).join('');
 
         var kitabSummary = (data.kitabRefs || []).map(function (k) { return k.kitab.split('—')[0].trim(); }).join(', ');
-        document.getElementById('mm-refs').innerHTML = '<strong>Dalil &amp; Kitab:</strong> ' + escapeHtml(quran.ref || '-') + ' | ' + escapeHtml(hadith.ref || '-') + ' | ' + escapeHtml(kitabSummary);
+        document.getElementById('mm-refs').innerHTML = '<strong>Dalil & Kitab:</strong> ' + escapeHtml(quran.ref || '-') + ' | ' + escapeHtml(hadith.ref || '-') + ' | ' + escapeHtml(kitabSummary);
 
         // Render Infografis Medsos
         document.getElementById('ig-aud-tag').textContent = 'Untuk ' + meta.audience;
