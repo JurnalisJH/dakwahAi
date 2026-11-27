@@ -141,12 +141,12 @@ export default async function handler(req, res) {
           encodeURIComponent(apiKey);
 
         const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.4 }
-        };
-        if (useSearch) {
-          payload.tools = [{ google_search: {} }];
-        }
+  contents: [{ parts: [{ text: prompt }] }],
+  generationConfig: {
+    temperature: 0.4,
+    maxOutputTokens: 8192
+  }
+};
 
         const upstream = await fetch(endpoint, {
           method: 'POST',
