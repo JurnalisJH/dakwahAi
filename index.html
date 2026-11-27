@@ -759,10 +759,16 @@
           document.getElementById('printable-area').classList.remove('hidden');
           switchOutputTab(state.activeTab);
         } catch (err) {
+          var rawErrMsg = err && err.message ? err.message : String(err);
+          var isNetworkFail = !navigator.onLine || /failed to fetch/i.test(rawErrMsg);
+          var hint = isNetworkFail
+            ? ' — Cek koneksi internet, matikan Ad-Blocker/VPN untuk googleapis.com, dan jalankan via http://localhost atau Vercel (bukan file://).'
+            : '';
+
           document.getElementById('output-loading').classList.add('hidden');
           document.getElementById('output-error').classList.remove('hidden');
           document.getElementById('output-error-detail').textContent =
-            'Gagal menghubungi Gemini API / Web Search: ' + (err && err.message ? err.message : String(err));
+            'Gagal menghubungi Gemini API / Web Search: ' + rawErrMsg + hint;
         }
       }
 
@@ -778,13 +784,27 @@
           bodyPayload.tools = [{ google_search: {} }];
         }
 
-        var res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(bodyPayload)
-        });
+        var res;
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            referrerPolicy: 'no-referrer',
+            body: JSON.stringify(bodyPayload)
+          });
+        } catch (networkErr) {
+          throw new Error('Failed to fetch (' + window.location.protocol + ', online=' + navigator.onLine + ')');
+        }
 
-        var json = await res.json();
+        var rawBody = await res.text();
+        var json = null;
+        try {
+          json = rawBody ? JSON.parse(rawBody) : null;
+        } catch (parseErr) {
+          var snippet = rawBody ? rawBody.replace(/\s+/g, ' ').trim().slice(0, 140) : 'kosong';
+          throw new Error('HTTP ' + res.status + ' (non-JSON): ' + snippet);
+        }
+
         if (!res.ok) {
           var errMsg = (json && json.error && json.error.message) ? json.error.message : ('HTTP ' + res.status);
           throw new Error(errMsg);
