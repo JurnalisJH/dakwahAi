@@ -27,6 +27,39 @@ function resolveGeminiApi(body) {
   };
 }
 
+function normalizeModelName(rawModel) {
+  const cleaned = String(rawModel || '')
+    .trim()
+    .replace(/^models\//i, '');
+  if (!cleaned || cleaned === 'gemini-2.5-flash' || cleaned === 'gemini-2.5-flash-lite') {
+    return 'gemini-3.8-flash';
+  }
+  return cleaned;
+}
+
+function extractInteractionText(interJson) {
+  if (!interJson) return '';
+  if (typeof interJson.output_text === 'string' && interJson.output_text.trim()) {
+    return interJson.output_text.trim();
+  }
+  const outputs = Array.isArray(interJson.outputs)
+    ? interJson.outputs
+    : Array.isArray(interJson.output)
+      ? interJson.output
+      : [];
+  const texts = [];
+  for (const item of outputs) {
+    if (!item) continue;
+    if (typeof item.text === 'string') texts.push(item.text);
+    if (Array.isArray(item.content)) {
+      for (const c of item.content) {
+        if (c && typeof c.text === 'string') texts.push(c.text);
+      }
+    }
+  }
+  return texts.join('\n').trim();
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -45,7 +78,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    // 1) Generate gambar untuk Komik Dakwah & Infografis via Gemini API Image
+    // 1) Generate gambar untuk Komik Dakwah & Infografis via API Image
     if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
       const imgPrompt =
         imagePrompt ||
@@ -100,63 +133,40 @@ export default async function handler(req, res) {
       });
     }
 
-    // 2) Generate JSON terstruktur via Gemini API Teks atau API Image
-    const chosenModel =
-      typeof model === 'string' && model.trim().length > 0
-        ? model.trim()
-        : 'gemini-2.5-flash';
-
-    const geminiUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/' +
-      encodeURIComponent(chosenModel) +
-      ':generateContent?key=' +
+    // 2) Generate JSON terstruktur via Interactions API (gemini-3.8-flash)
+    const chosenModel = normalizeModelName(model);
+    const interactionUrl =
+      'https://generativelanguage.googleapis.com/v1beta/interactions?key=' +
       encodeURIComponent(api.apiKey);
 
-    const gemRes = await fetch(geminiUrl, {
+    const interRes = await fetch(interactionUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: prompt || '' }]
-          }
-        ],
-        generationConfig: {
+        model: chosenModel,
+        input:
+          (prompt || '') +
+          '\n\nKembalikan HANYA JSON objek murni tanpa blok markdown ```json.',
+        generation_config: {
           temperature: 0.7,
-          maxOutputTokens: 8192,
-          responseMimeType: 'application/json'
+          max_output_tokens: 8192
         }
       })
     });
 
-    const gemJson = await gemRes.json();
-    if (!gemRes.ok) {
+    const interJson = await interRes.json();
+    if (!interRes.ok) {
       const errDetail =
-        (gemJson && gemJson.error && gemJson.error.message) ||
-        (`${api.id} HTTP ` + gemRes.status);
-      return res.status(gemRes.status).json({
+        (interJson && interJson.error && interJson.error.message) ||
+        (`${api.id} HTTP ` + interRes.status);
+      return res.status(interRes.status).json({
         apiName: api.id,
         apiEnvKey: api.envKey,
         error: errDetail
       });
     }
 
-    const parts =
-      (gemJson &&
-        gemJson.candidates &&
-        gemJson.candidates[0] &&
-        gemJson.candidates[0].content &&
-        gemJson.candidates[0].content.parts) ||
-      [];
-
-    const rawText = parts
-      .map(function (p) {
-        return p && typeof p.text === 'string' ? p.text : '';
-      })
-      .join('')
-      .trim();
-
+    const rawText = extractInteractionText(interJson);
     if (!rawText) {
       return res.status(500).json({
         apiName: api.id,
@@ -165,31 +175,12 @@ export default async function handler(req, res) {
       });
     }
 
-    const chunks =
-      (gemJson &&
-        gemJson.candidates &&
-        gemJson.candidates[0] &&
-        gemJson.candidates[0].groundingMetadata &&
-        gemJson.candidates[0].groundingMetadata.groundingChunks) ||
-      [];
-
-    const webSources = chunks
-      .filter(function (c) {
-        return c && c.web && c.web.uri;
-      })
-      .map(function (c) {
-        return {
-          title: (c.web && c.web.title) || c.web.uri,
-          uri: c.web.uri
-        };
-      });
-
     return res.status(200).json({
       apiName: api.id,
       apiEnvKey: api.envKey,
       usedModel: chosenModel,
       rawText: rawText,
-      webSources: webSources
+      webSources: []
     });
   } catch (err) {
     return res.status(500).json({
