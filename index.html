@@ -63,16 +63,19 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-mode-studio" type="button"
-          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer whitespace-nowrap">
-          Studio Dakwah
-        </button>
-        <button id="btn-mode-admin" type="button"
-          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-          <span>Admin</span>
-          <span id="admin-kitab-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-950 text-amber-300">0</span>
-        </button>
+      <div class="flex flex-col items-end gap-1 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="btn-mode-studio" type="button"
+            class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-emerald-950 shadow transition cursor-pointer whitespace-nowrap">
+            Studio Dakwah
+          </button>
+          <button id="btn-mode-admin" type="button"
+            class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span>Admin</span>
+            <span id="admin-kitab-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-950 text-amber-300">0</span>
+          </button>
+        </div>
+        <span class="text-[10px] text-emerald-200/85 leading-none">Created by Jurnalis JH, IDEA</span>
       </div>
     </div>
   </header>
@@ -488,15 +491,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-8 no-print">
-    <div class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-center text-center">
-      <p class="text-xs sm:text-sm font-semibold text-slate-700">
-        Created by Jurnalis JH, IDEA Aceh
-      </p>
-    </div>
-  </footer>
-
   <script>
     (function () {
       'use strict';
@@ -534,7 +528,11 @@
         kitabList: initialKitabs,
         lastData: null,
         lastMeta: null,
-        visualRequestSeq: 0
+        visualRequestSeq: 0,
+        generatedVisuals: {
+          komik: false,
+          infografis: false
+        }
       };
 
       function escapeHtml(str) {
@@ -892,6 +890,12 @@
         var btnRegenCartoon = document.getElementById('btn-regen-cartoon');
         btnPng.classList.toggle('hidden', tab !== 'komik' && tab !== 'infografis');
         btnRegenCartoon.classList.toggle('hidden', tab !== 'komik' && tab !== 'infografis');
+
+        if (state.lastData && state.lastMeta && (tab === 'komik' || tab === 'infografis')) {
+          if (!state.generatedVisuals[tab]) {
+            generateVisualForTab(tab, state.lastData, state.lastMeta);
+          }
+        }
       }
 
       function extractJsonObject(raw) {
@@ -936,6 +940,14 @@
           return selectedIds.indexOf(k.id) !== -1;
         });
 
+        state.visualRequestSeq += 1;
+        state.generatedVisuals.komik = false;
+        state.generatedVisuals.infografis = false;
+        document.getElementById('km-ai-banner').classList.add('hidden');
+        document.getElementById('ig-ai-banner').classList.add('hidden');
+        document.getElementById('km-cartoon-img').removeAttribute('src');
+        document.getElementById('ig-visual-img').removeAttribute('src');
+
         document.getElementById('output-empty').classList.add('hidden');
         document.getElementById('output-error').classList.add('hidden');
         document.getElementById('printable-area').classList.add('hidden');
@@ -970,8 +982,6 @@
           document.getElementById('output-loading').classList.add('hidden');
           document.getElementById('printable-area').classList.remove('hidden');
           switchOutputTab(state.activeTab);
-
-          generateVisualImages(apiResponse.data, meta);
         } catch (err) {
           var rawErrMsg = err && err.message ? err.message : String(err);
           document.getElementById('output-loading').classList.add('hidden');
@@ -1004,38 +1014,54 @@
         } catch (_) {}
       }
 
-      function generateVisualImages(data, meta) {
-        var seq = ++state.visualRequestSeq;
-        var kmBanner = document.getElementById('km-ai-banner');
-        var kmImg = document.getElementById('km-cartoon-img');
-        var igBanner = document.getElementById('ig-ai-banner');
-        var igImg = document.getElementById('ig-visual-img');
-
-        kmBanner.classList.add('hidden');
-        igBanner.classList.add('hidden');
-
+      function generateVisualForTab(tab, data, meta) {
+        if (!data || !meta || (tab !== 'komik' && tab !== 'infografis')) return;
+        var seq = state.visualRequestSeq;
         var topTopic = (data && data.title) || meta.topic || 'Dakwah Islam';
-        var topScenes = ((data && data.comicPanels) || [])
-          .slice(0, 4)
-          .map(function (p) { return p.sceneTitle || p.speaker || 'scene'; })
-          .join(', ');
 
-        var comicPrompt =
-          'Cartoon comic strip of muslim characters in modest attire about "' +
-          topTopic +
-          '" for ' +
-          (meta.audience || 'general') +
-          '. Scenes: ' +
-          (topScenes || topTopic) +
-          '. Emerald, amber, cream tones, NO text, NO letters, NO speech bubbles.';
+        if (tab === 'komik') {
+          var kmBanner = document.getElementById('km-ai-banner');
+          var kmImg = document.getElementById('km-cartoon-img');
+          kmBanner.classList.add('hidden');
+          state.generatedVisuals.komik = true;
 
-        var infoPrompt =
-          'Clean editorial infographic illustration about "' +
-          topTopic +
-          '" with simple icons, emerald, teal, and gold accents on cream background, NO text, NO letters, NO numbers.';
+          var topScenes = ((data && data.comicPanels) || [])
+            .slice(0, 4)
+            .map(function (p) { return p.sceneTitle || p.speaker || 'scene'; })
+            .join(', ');
 
-        requestVisualImage('comic_image', kmImg, kmBanner, comicPrompt, seq);
-        requestVisualImage('infographic_image', igImg, igBanner, infoPrompt, seq);
+          var comicPrompt =
+            'Cartoon comic strip of muslim characters in modest attire about "' +
+            topTopic +
+            '" for ' +
+            (meta.audience || 'general') +
+            '. Scenes: ' +
+            (topScenes || topTopic) +
+            '. Emerald, amber, cream tones, NO text, NO letters, NO speech bubbles.';
+
+          requestVisualImage('comic_image', kmImg, kmBanner, comicPrompt, seq);
+        }
+
+        if (tab === 'infografis') {
+          var igBanner = document.getElementById('ig-ai-banner');
+          var igImg = document.getElementById('ig-visual-img');
+          igBanner.classList.add('hidden');
+          state.generatedVisuals.infografis = true;
+
+          var infoPrompt =
+            'Clean editorial infographic illustration about "' +
+            topTopic +
+            '" with simple icons, emerald, teal, and gold accents on cream background, NO text, NO letters, NO numbers.';
+
+          requestVisualImage('infographic_image', igImg, igBanner, infoPrompt, seq);
+        }
+      }
+
+      function generateVisualImages(data, meta) {
+        if (!data || !meta) return;
+        if (state.activeTab === 'komik' || state.activeTab === 'infografis') {
+          generateVisualForTab(state.activeTab, data, meta);
+        }
       }
 
       async function requestModelGenerate(modelName, prompt) {
@@ -1343,7 +1369,7 @@
         });
         document.getElementById('btn-regen-cartoon').addEventListener('click', function () {
           if (state.lastData && state.lastMeta) {
-            generateVisualImages(state.lastData, state.lastMeta);
+            generateVisualForTab(state.activeTab, state.lastData, state.lastMeta);
           }
         });
         document.getElementById('btn-download-png').addEventListener('click', downloadVisualPNG);
