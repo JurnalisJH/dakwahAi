@@ -1,192 +1,225 @@
-function resolveGeminiApi(body) {
-  const { apiType, target } = body || {};
-  const normalized = String(apiType || target || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[\s_-]+/g, '');
-
-  const isImage =
-    normalized === 'apiimage' ||
-    normalized === 'image' ||
-    normalized === 'komik' ||
-    normalized === 'komikdakwah' ||
-    normalized === 'infografis';
-
-  if (isImage) {
-    return {
-      id: 'API Image',
-      envKey: 'GEMINI_API_KEY_IMAGE',
-      apiKey: (process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY || '').trim()
-    };
-  }
-
-  return {
-    id: 'API Teks',
-    envKey: 'GEMINI_API_KEY_TEKS',
-    apiKey: (process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY || '').trim()
-  };
-}
-
-function normalizeModelName(rawModel) {
-  const cleaned = String(rawModel || '')
-    .trim()
-    .replace(/^models\//i, '');
-  if (!cleaned || cleaned === 'gemini-2.5-flash' || cleaned === 'gemini-2.5-flash-lite') {
-    return 'gemini-3.8-flash';
-  }
-  return cleaned;
-}
-
-function extractInteractionText(interJson) {
-  if (!interJson) return '';
-  if (typeof interJson.output_text === 'string' && interJson.output_text.trim()) {
-    return interJson.output_text.trim();
-  }
-  const outputs = Array.isArray(interJson.outputs)
-    ? interJson.outputs
-    : Array.isArray(interJson.output)
-      ? interJson.output
-      : [];
-  const texts = [];
-  for (const item of outputs) {
-    if (!item) continue;
-    if (typeof item.text === 'string') texts.push(item.text);
-    if (Array.isArray(item.content)) {
-      for (const c of item.content) {
-        if (c && typeof c.text === 'string') texts.push(c.text);
-      }
-    }
-  }
-  return texts.join('\n').trim();
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  const body = req.body || {};
-  const { action, model, prompt, imagePrompt } = body;
-  const api = resolveGeminiApi(body);
-
-  if (!api.apiKey) {
-    return res.status(500).json({
-      apiName: api.id,
-      apiEnvKey: api.envKey,
-      error: `${api.envKey} belum diatur di Environment Variables Vercel untuk ${api.id}.`
-    });
+    return res.status(405).json({ error: 'Method not allowed. Gunakan POST.' });
   }
 
   try {
-    // 1) Generate gambar untuk Komik Dakwah & Infografis via API Image
-    if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
-      const imgPrompt =
-        imagePrompt ||
-        'Friendly modern flat cartoon vector scene for an Islamic dakwah comic and infographic, warm emerald green and amber gold tones, NO text, NO letters.';
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const apiKey = (process.env.GEMINI_API_KEY || body.apiKey || '').trim();
+    const preferredModel = (body.model || 'gemini-3.8-flash').trim();
+    const action = (body.action || 'script').trim();
 
-      const imagenUrl =
-        'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' +
-        encodeURIComponent(api.apiKey);
-
-      const imgRes = await fetch(imagenUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          instances: [{ prompt: imgPrompt }],
-          parameters: {
-            sampleCount: 1,
-            aspectRatio: '16:9'
-          }
-        })
+    if (!apiKey) {
+      return res.status(400).json({
+        error: 'GEMINI_API_KEY belum diatur di Environment Variables Vercel maupun di Dashboard Admin.'
       });
+    }
 
-      const imgJson = await imgRes.json();
-      if (!imgRes.ok) {
-        const msg =
-          (imgJson && imgJson.error && imgJson.error.message) ||
-          (`${api.id} HTTP ` + imgRes.status);
-        return res.status(imgRes.status).json({
-          apiName: api.id,
-          apiEnvKey: api.envKey,
-          error: msg
-        });
+    if (action === 'infographic_image') {
+      const imagePrompt = (body.imagePrompt || '').trim();
+      if (!imagePrompt) {
+        return res.status(400).json({ error: 'imagePrompt tidak boleh kosong.' });
       }
 
-      const b64 =
-        imgJson &&
-        imgJson.predictions &&
-        imgJson.predictions[0] &&
-        imgJson.predictions[0].bytesBase64Encoded;
+      const imageModels = [
+        'gemini-3.8-flash-image',
+        'gemini-3.0-flash-image',
+        'imagen-4.0-generate-001',
+        'imagen-3.0-generate-002'
+      ];
 
-      if (!b64) {
-        return res.status(500).json({
-          apiName: api.id,
-          apiEnvKey: api.envKey,
-          error: `Data gambar tidak ditemukan pada respons ${api.id}.`
-        });
+      let lastImgError = 'Model generasi gambar tidak mengembalikan data gambar.';
+
+      for (const imgModel of imageModels) {
+        try {
+          if (imgModel.startsWith('imagen-')) {
+            const endpoint =
+              'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(imgModel) +
+              ':predict?key=' +
+              encodeURIComponent(apiKey);
+
+            const upstream = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                instances: [{ prompt: imagePrompt }],
+                parameters: { sampleCount: 1, aspectRatio: '3:4' }
+              })
+            });
+
+            const rawText = await upstream.text();
+            const parsed = rawText ? JSON.parse(rawText) : null;
+            if (!upstream.ok) {
+              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
+              continue;
+            }
+            const pred = parsed && parsed.predictions && parsed.predictions[0];
+            const b64 = pred && (pred.bytesBase64Encoded || pred.b64_json);
+            const mimeType = (pred && pred.mimeType) || 'image/png';
+            if (b64) {
+              return res.status(200).json({
+                imageDataUrl: `data:${mimeType};base64,${b64}`,
+                usedImageModel: imgModel
+              });
+            }
+          } else {
+            const endpoint =
+              'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(imgModel) +
+              ':generateContent?key=' +
+              encodeURIComponent(apiKey);
+
+            const upstream = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: imagePrompt }] }],
+                generationConfig: {
+                  responseModalities: ['IMAGE', 'TEXT']
+                }
+              })
+            });
+
+            const rawText = await upstream.text();
+            const parsed = rawText ? JSON.parse(rawText) : null;
+            if (!upstream.ok) {
+              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
+              continue;
+            }
+
+            const parts =
+              parsed &&
+              parsed.candidates &&
+              parsed.candidates[0] &&
+              parsed.candidates[0].content &&
+              parsed.candidates[0].content.parts;
+
+            if (Array.isArray(parts)) {
+              for (const part of parts) {
+                if (part.inlineData && part.inlineData.data) {
+                  const mime = part.inlineData.mimeType || 'image/png';
+                  return res.status(200).json({
+                    imageDataUrl: `data:${mime};base64,${part.inlineData.data}`,
+                    usedImageModel: imgModel
+                  });
+                }
+              }
+            }
+          }
+        } catch (imgErr) {
+          lastImgError = imgErr && imgErr.message ? imgErr.message : String(imgErr);
+        }
       }
 
       return res.status(200).json({
-        apiName: api.id,
-        apiEnvKey: api.envKey,
-        imageDataUrl: 'data:image/png;base64,' + b64
+        imageDataUrl: null,
+        fallbackReason: lastImgError
       });
     }
 
-    // 2) Generate JSON terstruktur via Interactions API (gemini-3.8-flash)
-    const chosenModel = normalizeModelName(model);
-    const interactionUrl =
-      'https://generativelanguage.googleapis.com/v1beta/interactions?key=' +
-      encodeURIComponent(api.apiKey);
+    if (action === 'script') {
+      const prompt = (body.prompt || '').trim();
+      if (!prompt) {
+        return res.status(400).json({ error: 'Prompt tidak boleh kosong.' });
+      }
 
-    const interRes = await fetch(interactionUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: chosenModel,
-        input:
-          (prompt || '') +
-          '\n\nKembalikan HANYA JSON objek murni tanpa blok markdown ```json.',
-        generation_config: {
-          temperature: 0.7,
-          max_output_tokens: 8192
+      const candidates = [
+        preferredModel,
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-4-hydrogen'
+      ].filter((val, idx, arr) => val && arr.indexOf(val) === idx);
+
+      let lastError = 'Semua kandidat model gagal merespons.';
+
+      for (const modelName of candidates) {
+        for (const useSearch of [true, false]) {
+          const endpoint =
+            'https://generativelanguage.googleapis.com/v1beta/models/' +
+            encodeURIComponent(modelName) +
+            ':generateContent?key=' +
+            encodeURIComponent(apiKey);
+
+          const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.4,
+              maxOutputTokens: 8192
+            }
+          };
+          if (useSearch) {
+            payload.tools = [{ google_search: {} }];
+          }
+
+          const upstream = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          const rawText = await upstream.text();
+          let parsedJson = null;
+          try {
+            parsedJson = rawText ? JSON.parse(rawText) : null;
+          } catch (_) {
+            lastError = `HTTP ${upstream.status} (${modelName}): ${rawText.slice(0, 140)}`;
+            continue;
+          }
+
+          if (!upstream.ok) {
+            lastError =
+              (parsedJson && parsedJson.error && parsedJson.error.message) ||
+              `HTTP ${upstream.status} pada model ${modelName}`;
+            continue;
+          }
+
+          const candidate = parsedJson.candidates && parsedJson.candidates[0];
+          const outputText =
+            candidate &&
+            candidate.content &&
+            candidate.content.parts &&
+            candidate.content.parts[0]
+              ? candidate.content.parts[0].text
+              : '';
+
+          if (!outputText) {
+            lastError = `Respons kosong dari model ${modelName}`;
+            continue;
+          }
+
+          const webSources = [];
+          const chunks =
+            candidate &&
+            candidate.groundingMetadata &&
+            candidate.groundingMetadata.groundingChunks;
+
+          if (Array.isArray(chunks)) {
+            for (const chunk of chunks) {
+              if (chunk.web && chunk.web.uri) {
+                webSources.push({
+                  title: chunk.web.title || chunk.web.uri,
+                  uri: chunk.web.uri
+                });
+              }
+            }
+          }
+
+          return res.status(200).json({
+            rawText: outputText,
+            webSources,
+            usedModel: modelName
+          });
         }
-      })
-    });
+      }
 
-    const interJson = await interRes.json();
-    if (!interRes.ok) {
-      const errDetail =
-        (interJson && interJson.error && interJson.error.message) ||
-        (`${api.id} HTTP ` + interRes.status);
-      return res.status(interRes.status).json({
-        apiName: api.id,
-        apiEnvKey: api.envKey,
-        error: errDetail
-      });
+      return res.status(502).json({ error: lastError });
     }
 
-    const rawText = extractInteractionText(interJson);
-    if (!rawText) {
-      return res.status(500).json({
-        apiName: api.id,
-        apiEnvKey: api.envKey,
-        error: `Respons teks dari ${api.id} kosong.`
-      });
-    }
-
-    return res.status(200).json({
-      apiName: api.id,
-      apiEnvKey: api.envKey,
-      usedModel: chosenModel,
-      rawText: rawText,
-      webSources: []
-    });
+    return res.status(400).json({ error: `Action "${action}" tidak dikenali.` });
   } catch (err) {
     return res.status(500).json({
-      apiName: api.id,
-      apiEnvKey: api.envKey,
-      error: (err && err.message) || `Terjadi kesalahan pada ${api.id} (/api/generate).`
+      error: err && err.message ? err.message : 'Terjadi kesalahan internal pada /api/generate'
     });
   }
 }
