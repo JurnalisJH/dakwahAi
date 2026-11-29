@@ -1,225 +1,164 @@
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed. Gunakan POST.' });
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const { action, apiType, target, model, prompt, imagePrompt } = req.body || {};
+
+  // Menentukan jenis API: "API Image" (komik & infografis) vs "API Teks" (naskah ceramah & naskah konten)
+  const rawApiType = String(apiType || target || '').toLowerCase();
+  const isImageApi =
+    rawApiType === 'image' ||
+    rawApiType === 'api_image' ||
+    rawApiType === 'komik' ||
+    rawApiType === 'infografis';
+
+  const resolvedApiName = isImageApi ? 'API Image' : 'API Teks';
+
+  const apiKey = isImageApi
+    ? (process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY)
+    : (process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY);
+
+  if (!apiKey) {
+    return res.status(500).json({
+      error: isImageApi
+        ? 'GEMINI_API_KEY_IMAGE belum diatur di Environment Variables Vercel untuk API Image (Komik & Infografis).'
+        : 'GEMINI_API_KEY_TEKS belum diatur di Environment Variables Vercel untuk API Teks (Naskah Ceramah & Naskah Konten).'
+    });
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const apiKey = (process.env.GEMINI_API_KEY || body.apiKey || '').trim();
-    const preferredModel = (body.model || 'gemini-3.8-flash').trim();
-    const action = (body.action || 'script').trim();
+    // 1) Generate Gambar untuk Komik Dakwah atau Infografis memakai API Image
+    if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
+      const imgPrompt =
+        imagePrompt ||
+        'Friendly modern flat cartoon vector scene for an Islamic dakwah comic and infographic, warm emerald green and amber gold tones, NO text, NO letters.';
 
-    if (!apiKey) {
-      return res.status(400).json({
-        error: 'GEMINI_API_KEY belum diatur di Environment Variables Vercel maupun di Dashboard Admin.'
+      const imagenUrl =
+        'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' +
+        encodeURIComponent(apiKey);
+
+      const imgRes = await fetch(imagenUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instances: [{ prompt: imgPrompt }],
+          parameters: {
+            sampleCount: 1,
+            aspectRatio: '16:9'
+          }
+        })
       });
-    }
 
-    if (action === 'infographic_image') {
-      const imagePrompt = (body.imagePrompt || '').trim();
-      if (!imagePrompt) {
-        return res.status(400).json({ error: 'imagePrompt tidak boleh kosong.' });
+      const imgJson = await imgRes.json();
+      if (!imgRes.ok) {
+        const msg =
+          (imgJson && imgJson.error && imgJson.error.message) ||
+          ('Imagen HTTP ' + imgRes.status);
+        return res.status(imgRes.status).json({ error: msg });
       }
 
-      const imageModels = [
-        'gemini-3.8-flash-image',
-        'gemini-3.0-flash-image',
-        'imagen-4.0-generate-001',
-        'imagen-3.0-generate-002'
-      ];
+      const b64 =
+        imgJson &&
+        imgJson.predictions &&
+        imgJson.predictions[0] &&
+        imgJson.predictions[0].bytesBase64Encoded;
 
-      let lastImgError = 'Model generasi gambar tidak mengembalikan data gambar.';
-
-      for (const imgModel of imageModels) {
-        try {
-          if (imgModel.startsWith('imagen-')) {
-            const endpoint =
-              'https://generativelanguage.googleapis.com/v1beta/models/' +
-              encodeURIComponent(imgModel) +
-              ':predict?key=' +
-              encodeURIComponent(apiKey);
-
-            const upstream = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                instances: [{ prompt: imagePrompt }],
-                parameters: { sampleCount: 1, aspectRatio: '3:4' }
-              })
-            });
-
-            const rawText = await upstream.text();
-            const parsed = rawText ? JSON.parse(rawText) : null;
-            if (!upstream.ok) {
-              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
-              continue;
-            }
-            const pred = parsed && parsed.predictions && parsed.predictions[0];
-            const b64 = pred && (pred.bytesBase64Encoded || pred.b64_json);
-            const mimeType = (pred && pred.mimeType) || 'image/png';
-            if (b64) {
-              return res.status(200).json({
-                imageDataUrl: `data:${mimeType};base64,${b64}`,
-                usedImageModel: imgModel
-              });
-            }
-          } else {
-            const endpoint =
-              'https://generativelanguage.googleapis.com/v1beta/models/' +
-              encodeURIComponent(imgModel) +
-              ':generateContent?key=' +
-              encodeURIComponent(apiKey);
-
-            const upstream = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: imagePrompt }] }],
-                generationConfig: {
-                  responseModalities: ['IMAGE', 'TEXT']
-                }
-              })
-            });
-
-            const rawText = await upstream.text();
-            const parsed = rawText ? JSON.parse(rawText) : null;
-            if (!upstream.ok) {
-              lastImgError = (parsed && parsed.error && parsed.error.message) || `HTTP ${upstream.status}`;
-              continue;
-            }
-
-            const parts =
-              parsed &&
-              parsed.candidates &&
-              parsed.candidates[0] &&
-              parsed.candidates[0].content &&
-              parsed.candidates[0].content.parts;
-
-            if (Array.isArray(parts)) {
-              for (const part of parts) {
-                if (part.inlineData && part.inlineData.data) {
-                  const mime = part.inlineData.mimeType || 'image/png';
-                  return res.status(200).json({
-                    imageDataUrl: `data:${mime};base64,${part.inlineData.data}`,
-                    usedImageModel: imgModel
-                  });
-                }
-              }
-            }
-          }
-        } catch (imgErr) {
-          lastImgError = imgErr && imgErr.message ? imgErr.message : String(imgErr);
-        }
+      if (!b64) {
+        return res.status(500).json({ error: 'Data gambar tidak ditemukan pada respons API Image.' });
       }
 
       return res.status(200).json({
-        imageDataUrl: null,
-        fallbackReason: lastImgError
+        apiType: resolvedApiName,
+        imageDataUrl: 'data:image/png;base64,' + b64
       });
     }
 
-    if (action === 'script') {
-      const prompt = (body.prompt || '').trim();
-      if (!prompt) {
-        return res.status(400).json({ error: 'Prompt tidak boleh kosong.' });
-      }
+    // 2) Generate JSON terstruktur untuk API Teks (Naskah Ceramah & Naskah Konten) atau API Image (Komik Dakwah & Infografis)
+    const chosenModel =
+      typeof model === 'string' && model.trim().length > 0
+        ? model.trim()
+        : 'gemini-2.5-flash';
 
-      const candidates = [
-        preferredModel,
-        'gemini-3.8-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-4-hydrogen'
-      ].filter((val, idx, arr) => val && arr.indexOf(val) === idx);
+    const geminiUrl =
+      'https://generativelanguage.googleapis.com/v1beta/models/' +
+      encodeURIComponent(chosenModel) +
+      ':generateContent?key=' +
+      encodeURIComponent(apiKey);
 
-      let lastError = 'Semua kandidat model gagal merespons.';
-
-      for (const modelName of candidates) {
-        for (const useSearch of [true, false]) {
-          const endpoint =
-            'https://generativelanguage.googleapis.com/v1beta/models/' +
-            encodeURIComponent(modelName) +
-            ':generateContent?key=' +
-            encodeURIComponent(apiKey);
-
-          const payload = {
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: 8192
-            }
-          };
-          if (useSearch) {
-            payload.tools = [{ google_search: {} }];
+    const gemRes = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: prompt || '' }]
           }
-
-          const upstream = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          const rawText = await upstream.text();
-          let parsedJson = null;
-          try {
-            parsedJson = rawText ? JSON.parse(rawText) : null;
-          } catch (_) {
-            lastError = `HTTP ${upstream.status} (${modelName}): ${rawText.slice(0, 140)}`;
-            continue;
-          }
-
-          if (!upstream.ok) {
-            lastError =
-              (parsedJson && parsedJson.error && parsedJson.error.message) ||
-              `HTTP ${upstream.status} pada model ${modelName}`;
-            continue;
-          }
-
-          const candidate = parsedJson.candidates && parsedJson.candidates[0];
-          const outputText =
-            candidate &&
-            candidate.content &&
-            candidate.content.parts &&
-            candidate.content.parts[0]
-              ? candidate.content.parts[0].text
-              : '';
-
-          if (!outputText) {
-            lastError = `Respons kosong dari model ${modelName}`;
-            continue;
-          }
-
-          const webSources = [];
-          const chunks =
-            candidate &&
-            candidate.groundingMetadata &&
-            candidate.groundingMetadata.groundingChunks;
-
-          if (Array.isArray(chunks)) {
-            for (const chunk of chunks) {
-              if (chunk.web && chunk.web.uri) {
-                webSources.push({
-                  title: chunk.web.title || chunk.web.uri,
-                  uri: chunk.web.uri
-                });
-              }
-            }
-          }
-
-          return res.status(200).json({
-            rawText: outputText,
-            webSources,
-            usedModel: modelName
-          });
+        ],
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 8192,
+          responseMimeType: 'application/json'
         }
-      }
+      })
+    });
 
-      return res.status(502).json({ error: lastError });
+    const gemJson = await gemRes.json();
+    if (!gemRes.ok) {
+      const errDetail =
+        (gemJson && gemJson.error && gemJson.error.message) ||
+        ('Gemini HTTP ' + gemRes.status);
+      return res.status(gemRes.status).json({ error: errDetail });
     }
 
-    return res.status(400).json({ error: `Action "${action}" tidak dikenali.` });
+    const parts =
+      (gemJson &&
+        gemJson.candidates &&
+        gemJson.candidates[0] &&
+        gemJson.candidates[0].content &&
+        gemJson.candidates[0].content.parts) ||
+      [];
+
+    const rawText = parts
+      .map(function (p) {
+        return p && typeof p.text === 'string' ? p.text : '';
+      })
+      .join('')
+      .trim();
+
+    if (!rawText) {
+      return res.status(500).json({ error: 'Respons dari ' + resolvedApiName + ' kosong.' });
+    }
+
+    const chunks =
+      (gemJson &&
+        gemJson.candidates &&
+        gemJson.candidates[0] &&
+        gemJson.candidates[0].groundingMetadata &&
+        gemJson.candidates[0].groundingMetadata.groundingChunks) ||
+      [];
+
+    const webSources = chunks
+      .filter(function (c) {
+        return c && c.web && c.web.uri;
+      })
+      .map(function (c) {
+        return {
+          title: (c.web && c.web.title) || c.web.uri,
+          uri: c.web.uri
+        };
+      });
+
+    return res.status(200).json({
+      apiType: resolvedApiName,
+      usedModel: chosenModel,
+      rawText: rawText,
+      webSources: webSources
+    });
   } catch (err) {
     return res.status(500).json({
-      error: err && err.message ? err.message : 'Terjadi kesalahan internal pada /api/generate'
+      error: (err && err.message) || 'Terjadi kesalahan pada endpoint /api/generate.'
     });
   }
 }
