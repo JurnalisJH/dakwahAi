@@ -170,7 +170,7 @@
           </div>
 
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
-            Rujukan dalil dan kitab disusun selaras dengan topik bahasan untuk Naskah, Naskah Konten, Komik Dakwah, dan Infografis.
+            Rujukan dalil dan kitab disusun selaras dengan topik bahasan untuk Naskah, Naskah Konten 2 Menit, Komik Dakwah, dan Infografis.
           </div>
 
           <div id="studio-kitab-container" class="space-y-2"></div>
@@ -209,7 +209,7 @@
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
           <button type="button" id="btn-regen-cartoon"
             class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition cursor-pointer flex-1 sm:flex-initial">
-            Buat Ulang Kartun Komik
+            Buat Ulang Gambar AI
           </button>
           <button type="button" id="btn-download-png"
             class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-emerald-950 transition cursor-pointer flex-1 sm:flex-initial">
@@ -229,7 +229,7 @@
         </div>
         <h3 class="font-bold text-slate-800 text-sm sm:text-base">Naskah, Naskah Konten, Komik Dakwah & Infografis</h3>
         <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-          Ketik topik dakwah di panel kiri lalu klik <strong>Riset dan Susun Materi Dakwah</strong> untuk menyusun poin ceramah, naskah konten 30 detik, komik dakwah, dan infografis.
+          Ketik topik dakwah di panel kiri lalu klik <strong>Riset dan Susun Materi Dakwah</strong> untuk menyusun poin ceramah, naskah konten 2 menit (4x30 detik), komik dakwah, dan infografis.
         </p>
       </div>
 
@@ -254,7 +254,7 @@
       <!-- Output Container -->
       <div id="printable-area" class="hidden space-y-4">
 
-        <!-- TAB 1: NASKAH (POIN, SUB-POIN & RUJUKAN AL-QURAN, HADIS, KITAB SAJA) -->
+        <!-- TAB 1: NASKAH (POIN, SUB-POIN & ISI AYAT, HADIS, NUKILAN KITAB) -->
         <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div class="flex-1 min-w-0">
@@ -274,9 +274,9 @@
             </div>
           </div>
 
-          <div class="space-y-3">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Poin, Sub-Poin & Rujukan Dalil</h3>
-            <div id="res-points-list" class="space-y-3.5"></div>
+          <div class="space-y-3.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Poin, Sub-Poin & Rujukan Dalil / Nukilan Kitab</h3>
+            <div id="res-points-list" class="space-y-4"></div>
           </div>
 
           <div id="res-web-sources-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 text-xs space-y-1.5">
@@ -285,7 +285,7 @@
           </div>
         </div>
 
-        <!-- TAB 2: NASKAH KONTEN (1 BLOK NASKAH ~30 DETIK + 1 BLOK CAPTION) -->
+        <!-- TAB 2: NASKAH KONTEN (2 MENIT DIPOTONG PER 30 DETIK + CAPTION) -->
         <div id="panel-konten" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -293,21 +293,11 @@
               <h2 id="nk-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5"></h2>
             </div>
             <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-extrabold shrink-0">
-              ± 30 Detik Baca
+              2 Menit (4 × 30 Detik)
             </span>
           </div>
 
-          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 sm:p-5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Naskah Siap Baca (± 30 Detik)</h3>
-              <button type="button" id="btn-copy-script"
-                class="no-print px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition cursor-pointer">
-                Salin Naskah
-              </button>
-            </div>
-            <div id="nk-script-block" contenteditable="true"
-              class="text-sm text-slate-800 leading-relaxed whitespace-pre-line bg-white rounded-xl p-3.5 border border-emerald-200/80"></div>
-          </div>
+          <div id="nk-blocks-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
           <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -322,7 +312,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: KOMIK DAKWAH (GAMBAR KARTUN AI KHUSUS KOMIK + PANEL PERCAKAPAN) -->
+        <!-- TAB 3: KOMIK DAKWAH (GAMBAR KARTUN AI + ILUSTRASI KOMIK BERKARAKTER PER PANEL) -->
         <div id="panel-komik" class="hidden">
           <div id="capture-komik" class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-gradient-to-b from-amber-50/80 via-white to-emerald-50/80 text-slate-900 p-4 sm:p-6 space-y-4">
             <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-wrap items-start justify-between gap-2">
@@ -352,7 +342,7 @@
           </div>
         </div>
 
-        <!-- TAB 4: INFOGRAFIS (VISUAL PENJELASAN NASKAH YANG INFORMATIF, PENUH WARNA & ELEGAN) -->
+        <!-- TAB 4: INFOGRAFIS (VISUAL IMAGE + PENJELASAN NASKAH INFORMATIF & ELEGAN) -->
         <div id="panel-infografis" class="hidden">
           <div id="capture-infografis" class="max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-emerald-900/15 bg-gradient-to-b from-slate-50 via-white to-emerald-50/70 text-slate-900">
 
@@ -366,6 +356,10 @@
             </div>
 
             <div class="p-4 sm:p-6 space-y-4">
+              <div id="ig-ai-banner" class="hidden rounded-2xl overflow-hidden border-2 border-teal-200 bg-teal-50/50 shadow-sm">
+                <img id="ig-visual-img" alt="Visual Ilustrasi Infografis Dakwah" class="w-full max-h-64 object-cover" />
+              </div>
+
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Ringkasan Visual Poin & Dalil</span>
                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
@@ -552,7 +546,7 @@
         kitabList: initialKitabs,
         lastData: null,
         lastMeta: null,
-        comicRequestSeq: 0
+        visualRequestSeq: 0
       };
 
       function escapeHtml(str) {
@@ -562,6 +556,49 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function renderComicPanelSvg(panelIndex, speakerName) {
+        var idx = ((panelIndex - 1) % 6);
+        var palettes = [
+          { bg: '#ecfdf5', hair: '#1e293b', shirt: '#047857', accent: '#f59e0b' },
+          { bg: '#fffbeb', hair: '#3f2e21', shirt: '#b45309', accent: '#10b981' },
+          { bg: '#f0fdfa', hair: '#0f172a', shirt: '#0f766e', accent: '#fbbf24' },
+          { bg: '#eef2ff', hair: '#312e81', shirt: '#4338ca', accent: '#f59e0b' },
+          { bg: '#fefce8', hair: '#451a03', shirt: '#15803d', accent: '#eab308' },
+          { bg: '#ecfeff', hair: '#164e63', shirt: '#0e7490', accent: '#f59e0b' }
+        ];
+        var p = palettes[idx];
+        var isTwoChars = idx % 2 === 0;
+
+        return (
+          '<svg class="w-24 h-20 shrink-0 rounded-xl border border-slate-200/80 shadow-xs" viewBox="0 0 128 104" fill="none">' +
+            '<rect x="1" y="1" width="126" height="102" rx="11" fill="' + p.bg + '"/>' +
+            '<circle cx="22" cy="20" r="9" fill="' + p.accent + '" opacity="0.22"/>' +
+            '<path d="M12 88 H116" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>' +
+            /* Karakter 1 */
+            '<circle cx="44" cy="39" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>' +
+            '<path d="M33 36 C33 26, 55 26, 55 36 C52 31, 36 31, 33 36 Z" fill="' + p.hair + '"/>' +
+            '<circle cx="40" cy="40" r="1.4" fill="#0f172a"/>' +
+            '<circle cx="48" cy="40" r="1.4" fill="#0f172a"/>' +
+            '<path d="M41 45 Q44 48 47 45" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+            '<path d="M28 88 C28 66, 60 66, 60 88 Z" fill="' + p.shirt + '" stroke="#1e293b" stroke-width="2"/>' +
+            (isTwoChars
+              ? /* Karakter 2 */
+                '<circle cx="88" cy="43" r="10" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>' +
+                '<path d="M78 40 C78 31, 98 31, 98 40 C95 36, 81 36, 78 40 Z" fill="#334155"/>' +
+                '<circle cx="85" cy="44" r="1.3" fill="#0f172a"/>' +
+                '<circle cx="92" cy="44" r="1.3" fill="#0f172a"/>' +
+                '<path d="M86 48 Q89 50 92 48" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+                '<path d="M73 88 C73 69, 103 69, 103 88 Z" fill="' + p.accent + '" stroke="#1e293b" stroke-width="2"/>'
+              : /* Buku / Kitab di tangan karakter tunggal */
+                '<rect x="74" y="56" width="28" height="20" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>' +
+                '<path d="M88 56 V76 M79 62 H84 M92 62 H97 M79 68 H84 M92 68 H97" stroke="#047857" stroke-width="1.4" stroke-linecap="round"/>') +
+            '<text x="64" y="99" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">' +
+              escapeHtml((speakerName || 'Tokoh').slice(0, 18)) +
+            '</text>' +
+          '</svg>'
+        );
       }
 
       function switchMode(mode) {
@@ -729,7 +766,7 @@
         var btnPng = document.getElementById('btn-download-png');
         var btnRegenCartoon = document.getElementById('btn-regen-cartoon');
         btnPng.classList.toggle('hidden', tab !== 'komik' && tab !== 'infografis');
-        btnRegenCartoon.classList.toggle('hidden', tab !== 'komik');
+        btnRegenCartoon.classList.toggle('hidden', tab !== 'komik' && tab !== 'infografis');
       }
 
       function extractJsonObject(raw) {
@@ -794,6 +831,7 @@
             speaker: speaker,
             org: org,
             audience: state.audience,
+            tone: tone,
             duration: duration,
             selectedKitabs: selectedKitabs,
             webSources: apiResponse.webSources
@@ -808,7 +846,7 @@
           document.getElementById('printable-area').classList.remove('hidden');
           switchOutputTab(state.activeTab);
 
-          generateComicCartoon(apiResponse.data, meta);
+          generateVisualImages(apiResponse.data, meta);
         } catch (err) {
           var rawErrMsg = err && err.message ? err.message : String(err);
           document.getElementById('output-loading').classList.add('hidden');
@@ -817,47 +855,61 @@
         }
       }
 
-      async function generateComicCartoon(data, meta) {
-        var seq = ++state.comicRequestSeq;
-        var bannerEl = document.getElementById('km-ai-banner');
-        var imgEl = document.getElementById('km-cartoon-img');
-        bannerEl.classList.add('hidden');
+      async function requestVisualImage(actionName, imgEl, bannerEl, promptText, seq) {
+        try {
+          var res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: actionName,
+              apiKey: state.apiKey,
+              imagePrompt: promptText
+            })
+          });
+
+          if (seq !== state.visualRequestSeq) return;
+          var json = await res.json();
+          if (res.ok && json && json.imageDataUrl) {
+            imgEl.onload = function () {
+              if (seq !== state.visualRequestSeq) return;
+              bannerEl.classList.remove('hidden');
+            };
+            imgEl.src = json.imageDataUrl;
+          }
+        } catch (_) {}
+      }
+
+      function generateVisualImages(data, meta) {
+        var seq = ++state.visualRequestSeq;
+        var kmBanner = document.getElementById('km-ai-banner');
+        var kmImg = document.getElementById('km-cartoon-img');
+        var igBanner = document.getElementById('ig-ai-banner');
+        var igImg = document.getElementById('ig-visual-img');
+
+        kmBanner.classList.add('hidden');
+        igBanner.classList.add('hidden');
 
         var panelsDesc = ((data && data.comicPanels) || [])
           .slice(0, 4)
           .map(function (p) { return (p.speaker || 'Tokoh') + ' in ' + (p.sceneTitle || 'scene'); })
           .join(', ');
 
-        var imagePrompt =
-          'Illustrated cartoon comic strip featuring friendly human characters (muslim community, youth and elders with modest attire) in an Islamic dakwah story about "' +
+        var comicPrompt =
+          'Illustrated cartoon comic strip with expressive human characters (muslim youth and community members in modest clothing) about "' +
           (data.title || meta.topic) +
           '" for ' +
           (meta.audience || 'general audience') +
           '. Scenes: ' +
           (panelsDesc || meta.topic) +
-          '. Warm emerald green, amber gold, and cream colors, expressive cartoon faces, NO text, NO letters, NO speech bubbles.';
+          '. Vibrant emerald green, warm amber gold, and cream palette, NO text, NO letters, NO speech bubbles.';
 
-        try {
-          var res = await fetch('/api/generate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'comic_image',
-              apiKey: state.apiKey,
-              imagePrompt: imagePrompt
-            })
-          });
+        var infoPrompt =
+          'Clean modern editorial infographic illustration about Islamic teachings on "' +
+          (data.title || meta.topic) +
+          '" with symbolic icons, warm emerald, teal, and gold accents on a soft cream-white background, NO text, NO letters, NO numbers.';
 
-          if (seq !== state.comicRequestSeq) return;
-          var json = await res.json();
-          if (res.ok && json && json.imageDataUrl) {
-            imgEl.onload = function () {
-              if (seq !== state.comicRequestSeq) return;
-              bannerEl.classList.remove('hidden');
-            };
-            imgEl.src = json.imageDataUrl;
-          }
-        } catch (_) {}
+        requestVisualImage('comic_image', kmImg, kmBanner, comicPrompt, seq);
+        requestVisualImage('infographic_image', igImg, igBanner, infoPrompt, seq);
       }
 
       async function requestModelGenerate(modelName, prompt) {
@@ -907,8 +959,18 @@
         var prompt = [
           'Anda adalah asisten riset dakwah Islam berdasarkan Al-Quran, Hadist dan Kitab.',
           'Susun 4 bagian berikut secara selaras untuk topik "' + params.topic + '":',
-          '1) "naskahPoints": daftar poin ceramah saja (TANPA narasi/teks ceramah panjang). Tiap poin punya "point", "subPoints" (array string sub-poin), "quranRef", "hadithRef", dan "kitabRef".',
-          '2) "contentScript30s": 1 blok naskah lisan siap baca untuk video pendek berdurasi sekitar 30 detik (sekitar 70-85 kata) sesuai gaya ' + params.tone + ' dan audiens ' + params.audience + '.',
+          '1) "naskahPoints": daftar poin ceramah saja (TANPA narasi/teks ceramah panjang). Tiap poin punya:',
+          '   - "point": poin utama ceramah',
+          '   - "subPoints": array string sub-poin',
+          '   - "quranRef": nama surat & nomor ayat',
+          '   - "quranArabic": teks Arab ayat Al-Quran',
+          '   - "quranTranslation": arti terjemahan ayat Al-Quran',
+          '   - "hadithRef": perawi & nomor/kitab hadis',
+          '   - "hadithArabic": teks Arab matan hadis (jika ada)',
+          '   - "hadithTranslation": arti terjemahan hadis',
+          '   - "kitabRef": nama kitab, pengarang & bab/pasal',
+          '   - "kitabQuote": nukilan teks dari kitab tersebut',
+          '2) "contentBlocks2Min": array tepat 4 blok naskah video pendek berdurasi total 2 menit, masing-masing 30 detik ("0:00 - 0:30", "0:30 - 1:00", "1:00 - 1:30", "1:30 - 2:00"). Tiap blok punya "slot", "label", dan "script" (sekitar 60-75 kata per 30 detik siap baca dengan gaya ' + params.tone + ' untuk ' + params.audience + ').',
           '3) "contentCaption": 1 blok caption media sosial siap pakai yang ringkas dan relevan.',
           '4) "comicPanels": 6 panel komik dakwah percakapan antar tokoh kartun ("panel", "sceneTitle", "speaker", "dialogue", "ref").',
           '5) "infographic": objek dengan "hook" dan "cards" (4 kartu visual penjelasan poin & dalil utama dengan "badge", "heading", "point", "dalil", "accent": "emerald" | "amber" | "teal" | "indigo").',
@@ -926,11 +988,21 @@
           '      "point": "Poin utama ceramah",',
           '      "subPoints": ["Sub-poin 1", "Sub-poin 2"],',
           '      "quranRef": "QS. ... ayat ...",',
+          '      "quranArabic": "النص العربي للآية",',
+          '      "quranTranslation": "Artinya: ...",',
           '      "hadithRef": "HR. ... no. ...",',
-          '      "kitabRef": "Nama Kitab (Pengarang, Bab/Pasal)"',
+          '      "hadithArabic": "النص العربي للحديث",',
+          '      "hadithTranslation": "Artinya: ...",',
+          '      "kitabRef": "Nama Kitab — Pengarang (Bab/Pasal)",',
+          '      "kitabQuote": "Nukilan isi kitab terkait topik..."',
           '    }',
           '  ],',
-          '  "contentScript30s": "1 blok naskah siap baca berdurasi sekitar 30 detik...",',
+          '  "contentBlocks2Min": [',
+          '    { "slot": "0:00 - 0:30", "label": "Pembuka & Hook", "script": "Teks siap baca 30 detik pertama..." },',
+          '    { "slot": "0:30 - 1:00", "label": "Dalil & Makna Inti", "script": "Teks siap baca 30 detik kedua..." },',
+          '    { "slot": "1:00 - 1:30", "label": "Penerapan Nyata", "script": "Teks siap baca 30 detik ketiga..." },',
+          '    { "slot": "1:30 - 2:00", "label": "Ajakan & Penutup", "script": "Teks siap baca 30 detik keempat..." }',
+          '  ],',
           '  "contentCaption": "1 blok caption siap pakai...",',
           '  "comicPanels": [',
           '    { "panel": 1, "sceneTitle": "Adegan 1", "speaker": "Tokoh 1", "dialogue": "Dialog singkat", "ref": "Dalil/Kitab singkat" }',
@@ -976,11 +1048,11 @@
         speakerEl.textContent = speakerLine;
         speakerEl.classList.toggle('hidden', !speakerLine);
 
-        // 1. NASKAH (Poin, Sub-poin & Rujukan Al-Qur'an, Hadis, Kitab saja)
+        // 1. NASKAH (Poin, Sub-poin & Isi Ayat Arab + Arti, Hadis Arab + Arti, Nukilan Kitab)
         var points = Array.isArray(data.naskahPoints) ? data.naskahPoints : [];
         document.getElementById('res-points-list').innerHTML = points.map(function (pt, idx) {
           var subs = Array.isArray(pt.subPoints) ? pt.subPoints : [];
-          return '<div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">' +
+          return '<div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">' +
             '<div class="flex items-start gap-2.5">' +
               '<span class="px-2 py-0.5 rounded bg-emerald-800 text-amber-300 text-[10px] font-extrabold shrink-0 mt-0.5">POIN ' + (idx + 1) + '</span>' +
               '<div contenteditable="true" class="font-bold text-sm text-slate-900 leading-snug">' + escapeHtml(pt.point || '') + '</div>' +
@@ -990,18 +1062,24 @@
                   subs.map(function (s) { return '<li contenteditable="true">' + escapeHtml(s) + '</li>'; }).join('') +
                 '</ul>'
               : '') +
-            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">' +
-              '<div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">' +
-                '<span class="font-extrabold block text-[10px] uppercase text-emerald-700">Al-Qur\'an</span>' +
-                '<span contenteditable="true">' + escapeHtml(pt.quranRef || '-') + '</span>' +
+            '<div class="space-y-2.5 pt-1 text-xs">' +
+              '<div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1.5">' +
+                '<div contenteditable="true" class="text-[11px] font-extrabold uppercase text-emerald-800">Al-Qur\'an • ' + escapeHtml(pt.quranRef || '-') + '</div>' +
+                (pt.quranArabic
+                  ? '<div contenteditable="true" class="arabic-text text-lg text-emerald-950 leading-loose">' + escapeHtml(pt.quranArabic) + '</div>'
+                  : '') +
+                '<div contenteditable="true" class="text-slate-700 leading-relaxed"><strong>Artinya:</strong> ' + escapeHtml(pt.quranTranslation || '-') + '</div>' +
               '</div>' +
-              '<div class="px-2.5 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-900">' +
-                '<span class="font-extrabold block text-[10px] uppercase text-teal-700">Hadis</span>' +
-                '<span contenteditable="true">' + escapeHtml(pt.hadithRef || '-') + '</span>' +
+              '<div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 space-y-1.5">' +
+                '<div contenteditable="true" class="text-[11px] font-extrabold uppercase text-teal-800">Hadis • ' + escapeHtml(pt.hadithRef || '-') + '</div>' +
+                (pt.hadithArabic
+                  ? '<div contenteditable="true" class="arabic-text text-base text-teal-950 leading-loose">' + escapeHtml(pt.hadithArabic) + '</div>'
+                  : '') +
+                '<div contenteditable="true" class="text-slate-700 leading-relaxed"><strong>Artinya:</strong> ' + escapeHtml(pt.hadithTranslation || '-') + '</div>' +
               '</div>' +
-              '<div class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950">' +
-                '<span class="font-extrabold block text-[10px] uppercase text-amber-800">Kitab</span>' +
-                '<span contenteditable="true">' + escapeHtml(pt.kitabRef || '-') + '</span>' +
+              '<div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">' +
+                '<div contenteditable="true" class="text-[11px] font-extrabold uppercase text-amber-900">Kitab • ' + escapeHtml(pt.kitabRef || '-') + '</div>' +
+                '<div contenteditable="true" class="text-slate-700 leading-relaxed"><strong>Nukilan Kitab:</strong> ' + escapeHtml(pt.kitabQuote || '-') + '</div>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1019,37 +1097,59 @@
           webBox.classList.add('hidden');
         }
 
-        // 2. NASKAH KONTEN (1 blok naskah ~30 detik + 1 blok caption)
+        // 2. NASKAH KONTEN (2 Menit dipotong per 30 detik = 4 blok + 1 blok caption)
+        var blocks = Array.isArray(data.contentBlocks2Min) ? data.contentBlocks2Min : [];
+        var defaultSlots = ['0:00 - 0:30', '0:30 - 1:00', '1:00 - 1:30', '1:30 - 2:00'];
+        var defaultLabels = ['Bagian 1 (30 Detik)', 'Bagian 2 (30 Detik)', 'Bagian 3 (30 Detik)', 'Bagian 4 (30 Detik)'];
+
         document.getElementById('nk-title').textContent = titleText;
-        document.getElementById('nk-script-block').textContent = data.contentScript30s || '';
+        document.getElementById('nk-blocks-container').innerHTML = blocks.map(function (blk, idx) {
+          var slotText = blk.slot || defaultSlots[idx] || ('Blok ' + (idx + 1));
+          var labelText = blk.label || defaultLabels[idx] || ('Durasi 30 Detik #' + (idx + 1));
+          return '<div class="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-md bg-emerald-800 text-amber-300 text-[11px] font-extrabold">' + escapeHtml(slotText) + '</span>' +
+              '<span class="text-[11px] font-bold text-emerald-900 truncate">' + escapeHtml(labelText) + '</span>' +
+            '</div>' +
+            '<div contenteditable="true" class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line bg-white rounded-xl p-3 border border-emerald-200/80">' +
+              escapeHtml(blk.script || '') +
+            '</div>' +
+          '</div>';
+        }).join('');
         document.getElementById('nk-caption-block').textContent = data.contentCaption || '';
 
-        // 3. KOMIK DAKWAH
+        // 3. KOMIK DAKWAH (Gambar Kartun AI + Ilustrasi Komik SVG Berkarakter per Panel)
         var refsList = points.map(function (p) {
           return [p.quranRef, p.hadithRef, p.kitabRef].filter(Boolean).join(' • ');
         }).filter(Boolean);
         var refSummary = refsList.slice(0, 3).join(' | ') || '-';
 
         document.getElementById('km-title').textContent = titleText;
-        document.getElementById('km-subtitle').textContent = 'Audiens: ' + meta.audience + ' • Gaya: ' + (document.getElementById('input-tone').value || '');
+        document.getElementById('km-subtitle').textContent = 'Audiens: ' + meta.audience + ' • Gaya: ' + (meta.tone || '');
         document.getElementById('km-watermark').textContent = [meta.speaker, meta.org].filter(Boolean).join(' • ');
         document.getElementById('km-refs').textContent = refSummary;
         document.getElementById('km-speaker-footer').textContent = [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Dakwah AI';
 
         var panels = Array.isArray(data.comicPanels) ? data.comicPanels : [];
         document.getElementById('km-panels-grid').innerHTML = panels.map(function (p, idx) {
-          return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2 shadow-sm">' +
+          var panelNum = p.panel || (idx + 1);
+          return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2.5 shadow-sm">' +
             '<div class="flex items-center justify-between gap-2 text-[11px] font-bold">' +
-              '<span class="px-2 py-0.5 rounded bg-emerald-800 text-amber-300">PANEL ' + (p.panel || (idx + 1)) + '</span>' +
+              '<span class="px-2 py-0.5 rounded bg-emerald-800 text-amber-300">PANEL ' + panelNum + '</span>' +
               '<span class="text-slate-600 truncate">' + escapeHtml(p.sceneTitle || '') + '</span>' +
             '</div>' +
-            '<div class="text-xs font-extrabold text-emerald-900">' + escapeHtml(p.speaker || 'Tokoh') + '</div>' +
-            '<p class="text-xs font-semibold text-slate-800 leading-snug">"' + escapeHtml(p.dialogue || '') + '"</p>' +
+            '<div class="flex items-start gap-2.5">' +
+              renderComicPanelSvg(panelNum, p.speaker || 'Tokoh') +
+              '<div class="flex-1 min-w-0 space-y-1">' +
+                '<div class="text-xs font-extrabold text-emerald-900">' + escapeHtml(p.speaker || 'Tokoh') + '</div>' +
+                '<p class="text-xs font-semibold text-slate-800 leading-snug break-words">"' + escapeHtml(p.dialogue || '') + '"</p>' +
+              '</div>' +
+            '</div>' +
             (p.ref ? '<div class="text-[10px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2 py-1">' + escapeHtml(p.ref) + '</div>' : '') +
           '</div>';
         }).join('');
 
-        // 4. INFOGRAFIS
+        // 4. INFOGRAFIS (Visual Image + Kartu Penjelasan)
         var ig = data.infographic || {};
         document.getElementById('ig-aud-tag').textContent = 'Audiens: ' + meta.audience;
         document.getElementById('ig-dur-tag').textContent = meta.duration.split('(')[0].trim();
@@ -1133,15 +1233,12 @@
           })(outTabs[j]);
         }
 
-        document.getElementById('btn-copy-script').addEventListener('click', function () {
-          copyElementText('nk-script-block', this, 'Salin Naskah');
-        });
         document.getElementById('btn-copy-caption').addEventListener('click', function () {
           copyElementText('nk-caption-block', this, 'Salin Caption');
         });
         document.getElementById('btn-regen-cartoon').addEventListener('click', function () {
           if (state.lastData && state.lastMeta) {
-            generateComicCartoon(state.lastData, state.lastMeta);
+            generateVisualImages(state.lastData, state.lastMeta);
           }
         });
         document.getElementById('btn-download-png').addEventListener('click', downloadVisualPNG);
