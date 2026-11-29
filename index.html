@@ -75,8 +75,8 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <h2 class="font-bold text-sm sm:text-base text-slate-800">1. Identitas &amp; Bahasan Dakwah</h2>
-          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            Single API Mode
+          <span id="studio-key-status" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+            Key Belum Diisi
           </span>
         </div>
 
@@ -206,7 +206,7 @@
       <div id="output-empty" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center space-y-2">
         <h3 class="font-bold text-slate-800 text-sm sm:text-base">Siap Menyusun Materi Dakwah</h3>
         <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-          Isi topik di panel kiri lalu klik <strong>Riset dan Susun Materi Dakwah</strong>.
+          Pastikan <strong>Gemini Key</strong> sudah diisi di menu <strong>Admin</strong>, lalu isi topik dan klik <strong>Riset dan Susun Materi Dakwah</strong>.
         </p>
       </div>
 
@@ -226,7 +226,7 @@
         <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah • Single API</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah • Gemini Key Admin</span>
               <h2 id="res-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 break-words"></h2>
               <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium"></div>
             </div>
@@ -261,7 +261,7 @@
         <div id="panel-konten" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video • Single API</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video • Gemini Key Admin</span>
               <h2 id="nk-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5"></h2>
               <p class="text-xs text-slate-600 mt-0.5">Alur video 3 menit (00:00 – 03:00 / 180 detik).</p>
             </div>
@@ -363,7 +363,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
       <div>
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard Admin &amp; Kurasi Rujukan</h2>
-        <p class="text-xs text-slate-500">Pengaturan model utama (Single API) &amp; daftar kitab rujukan.</p>
+        <p class="text-xs text-slate-500">Masukkan 1 Gemini Key untuk seluruh fitur (teks, naskah, komik &amp; infografis).</p>
       </div>
       <button id="btn-back-studio" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition cursor-pointer self-start sm:self-auto">
         ← Kembali ke Studio Dakwah
@@ -373,28 +373,37 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 h-fit">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-sm text-slate-800">Konfigurasi Single API</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Semua permintaan diarahkan ke <code>/api/generate</code>.</p>
+          <h3 class="font-bold text-sm text-slate-800">Pengaturan Gemini Key &amp; Model</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Disimpan di browser admin (tanpa environment Vercel).</p>
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Utama</label>
+          <label for="admin-gemini-key" class="block text-xs font-semibold text-slate-600 mb-1">Gemini Key *</label>
+          <div class="flex items-center gap-2">
+            <input id="admin-gemini-key" type="password" autocomplete="off" placeholder="AIzaSy..."
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button id="btn-toggle-key" type="button"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">
+              Lihat
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Key ini dipakai tunggal untuk naskah ceramah, naskah konten, komik, dan infografis.</p>
+        </div>
+
+        <div>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Gemini Utama</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
             <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
             <option value="gemini-3.8-pro">Gemini 3.8 Pro</option>
           </select>
         </div>
 
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950 space-y-1">
-          <div class="font-bold">Konfigurasi disarankan di Vercel:</div>
-          <div>• Cukup 1 key utama: <code>GEMINI_API_KEY</code></div>
-          <div>• Jika model utama <em>high demand</em>, atur <em>fallback</em> di <code>/api/generate</code>.</div>
-        </div>
-
-        <button id="btn-save-model" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
-          Simpan Pilihan Model
+        <button id="btn-save-config" type="button" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+          Simpan Gemini Key &amp; Model
         </button>
-        <div id="model-save-msg" class="hidden text-xs text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 rounded-lg p-2.5"></div>
+        <div id="config-save-msg" class="hidden text-xs text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 rounded-lg p-2.5"></div>
       </div>
 
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
@@ -485,12 +494,11 @@
         initialKitabs = [];
       }
 
-      var savedModel = safeGetItem('dakwah_ai_model', 'gemini-3.8-flash');
       var state = {
         audience: 'Anak muda',
         activeTab: 'naskah',
-        apiMode: 'single',
-        model: savedModel,
+        geminiKey: safeGetItem('dakwah_ai_gemini_key', '').trim(),
+        model: safeGetItem('dakwah_ai_model', 'gemini-2.5-flash'),
         kitabList: initialKitabs,
         lastData: null,
         lastMeta: null,
@@ -505,6 +513,18 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function updateKeyStatusBadge() {
+        var el = document.getElementById('studio-key-status');
+        if (!el) return;
+        if (state.geminiKey) {
+          el.textContent = 'Gemini Key Aktif (' + state.model + ')';
+          el.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        } else {
+          el.textContent = 'Gemini Key Belum Diisi';
+          el.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        }
       }
 
       function switchMode(mode) {
@@ -532,13 +552,21 @@
         document.getElementById('audience-selected-label').textContent = 'Terpilih: ' + state.audience;
       }
 
-      function saveModelConfig() {
-        state.model = document.getElementById('admin-llm-model').value;
+      function saveAdminConfig() {
+        var keyVal = document.getElementById('admin-gemini-key').value.trim();
+        var modelVal = document.getElementById('admin-llm-model').value;
+        state.geminiKey = keyVal;
+        state.model = modelVal;
+        safeSetItem('dakwah_ai_gemini_key', state.geminiKey);
         safeSetItem('dakwah_ai_model', state.model);
-        var msg = document.getElementById('model-save-msg');
-        msg.textContent = 'Model utama (' + state.model + ') tersimpan.';
+        updateKeyStatusBadge();
+
+        var msg = document.getElementById('config-save-msg');
+        msg.textContent = state.geminiKey
+          ? 'Gemini Key & model (' + state.model + ') tersimpan.'
+          : 'Model (' + state.model + ') tersimpan. Masukkan Gemini Key agar proses generate berjalan.';
         msg.classList.remove('hidden');
-        setTimeout(function () { msg.classList.add('hidden'); }, 3000);
+        setTimeout(function () { msg.classList.add('hidden'); }, 3500);
       }
 
       function addKitab(e) {
@@ -621,7 +649,7 @@
         document.getElementById('btn-download-png').classList.toggle('hidden', !showVisualBtns);
         document.getElementById('btn-regen-image').classList.toggle('hidden', !showVisualBtns);
 
-        if (showVisualBtns && state.lastData && state.lastMeta) {
+        if (showVisualBtns && state.lastData && state.lastMeta && state.geminiKey) {
           var key = (state.lastMeta.topic || '') + '|' + (state.lastMeta.audience || '');
           if (state.imageLoadedForTopic !== key) {
             state.imageLoadedForTopic = key;
@@ -640,24 +668,66 @@
         return JSON.parse(cleaned);
       }
 
-      async function requestEndpoint(payload) {
-        var res = await fetch('/api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        var text = await res.text();
-        var json = null;
-        try {
-          json = text ? JSON.parse(text) : null;
-        } catch (_) {
-          var snippet = text ? text.replace(/\s+/g, ' ').trim().slice(0, 180) : 'Respons kosong';
-          throw new Error('Server mengembalikan pesan non-JSON (HTTP ' + res.status + '): ' + snippet);
+      function getModelCandidates(primaryModel) {
+        var list = [primaryModel, 'gemini-2.5-flash', 'gemini-3.8-flash'];
+        var unique = [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && unique.indexOf(list[i]) === -1) unique.push(list[i]);
         }
-        if (!res.ok) {
-          throw new Error(((json && json.error) || ('HTTP ' + res.status)) + ' [/api/generate]');
+        return unique;
+      }
+
+      async function callGeminiText(prompt) {
+        if (!state.geminiKey) {
+          throw new Error('Gemini Key belum diisi. Buka menu Admin lalu masukkan Gemini Key.');
         }
-        return json;
+
+        var candidates = getModelCandidates(state.model);
+        var lastErr = null;
+
+        for (var i = 0; i < candidates.length; i++) {
+          var modelName = candidates[i];
+          var url = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
+            encodeURIComponent(modelName) + ':generateContent?key=' + encodeURIComponent(state.geminiKey);
+
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          var text = await res.text();
+          var json = null;
+          try {
+            json = text ? JSON.parse(text) : null;
+          } catch (_) {
+            lastErr = new Error('Respons non-JSON (' + res.status + ') dari model ' + modelName);
+            continue;
+          }
+
+          if (!res.ok) {
+            var errMsg = (json && json.error && json.error.message) || ('HTTP ' + res.status);
+            lastErr = new Error(modelName + ': ' + errMsg);
+            var isTransient = res.status === 429 || res.status === 503 || /high demand|overloaded|quota|unavailable/i.test(errMsg);
+            if (isTransient && i < candidates.length - 1) {
+              continue;
+            }
+            throw lastErr;
+          }
+
+          var parts = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts) || [];
+          var rawText = parts.map(function (p) { return p.text || ''; }).join('');
+          if (!rawText) {
+            lastErr = new Error('Model ' + modelName + ' tidak mengembalikan teks.');
+            continue;
+          }
+          return rawText;
+        }
+
+        throw lastErr || new Error('Gagal menghubungi Gemini API.');
       }
 
       async function fetchCompleteMaterial(params) {
@@ -673,16 +743,59 @@
           '{"title":"","hook":"","quran":{"ref":"","arabic":"","translation":""},"hadith":{"ref":"","text":""},"kitabRefs":[{"kitab":"","location":"","insight":""}],"naskahCeramah":{"segments":[{"time":"","heading":"","dalil":"","subPoints":[{"title":"","dalil":"","subSubPoints":[{"title":"","dalil":""}]}]}]},"naskahKonten":{"timeline":[{"startSec":0,"endSec":30,"timeRange":"00:00 - 00:30","focusPoint":"","spokenText":""}]},"komikDakwah":{"panels":[{"panel":1,"sceneTitle":"","speaker":"","dialogue":"","narration":""}]},"infografis":{"cards":[{"badge":"01","heading":"","point":""}]},"khilafiyahNote":""}'
         ].join('\n');
 
-        var res = await requestEndpoint({
-          action: 'script',
-          apiMode: state.apiMode,
-          model: state.model,
-          prompt: prompt
-        });
-        return extractJsonObject(res.rawText);
+        var rawText = await callGeminiText(prompt);
+        return extractJsonObject(rawText);
+      }
+
+      async function callGeminiImage(promptText) {
+        if (!state.geminiKey) return '';
+        var imageModels = ['gemini-2.5-flash-image', 'imagen-3.0-generate-002'];
+
+        for (var i = 0; i < imageModels.length; i++) {
+          var m = imageModels[i];
+          try {
+            if (m.indexOf('imagen') === 0) {
+              var iUrl = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
+                encodeURIComponent(m) + ':predict?key=' + encodeURIComponent(state.geminiKey);
+              var iRes = await fetch(iUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ instances: [{ prompt: promptText }], parameters: { sampleCount: 1 } })
+              });
+              if (iRes.ok) {
+                var iJson = await iRes.json();
+                var b64 = iJson && iJson.predictions && iJson.predictions[0] && iJson.predictions[0].bytesBase64Encoded;
+                if (b64) return 'data:image/png;base64,' + b64;
+              }
+            } else {
+              var gUrl = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
+                encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(state.geminiKey);
+              var gRes = await fetch(gUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: promptText }] }],
+                  generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+                })
+              });
+              if (gRes.ok) {
+                var gJson = await gRes.json();
+                var parts = (gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts) || [];
+                for (var p = 0; p < parts.length; p++) {
+                  if (parts[p].inlineData && parts[p].inlineData.data) {
+                    var mime = parts[p].inlineData.mimeType || 'image/png';
+                    return 'data:' + mime + ';base64,' + parts[p].inlineData.data;
+                  }
+                }
+              }
+            }
+          } catch (_) {}
+        }
+        return '';
       }
 
       async function generateVisualImages(data, meta) {
+        if (!state.geminiKey) return;
         var seq = ++state.imageRequestSeq;
         var igBanner = document.getElementById('ig-ai-banner');
         var igImg = document.getElementById('ig-cartoon-img');
@@ -693,31 +806,17 @@
 
         var desc = (data.title || meta.topic) + ' for ' + meta.audience;
 
-        try {
-          var igRes = await requestEndpoint({
-            action: 'visual_image',
-            apiMode: state.apiMode,
-            model: state.model,
-            imagePrompt: 'Modern Islamic dakwah infographic illustration about ' + desc + ', warm emerald and amber tones, NO text.'
-          });
-          if (seq === state.imageRequestSeq && igRes && igRes.imageDataUrl) {
-            igImg.onload = function () { if (seq === state.imageRequestSeq) igBanner.classList.remove('hidden'); };
-            igImg.src = igRes.imageDataUrl;
-          }
-        } catch (_) {}
+        var igUrl = await callGeminiImage('Modern Islamic dakwah infographic illustration about ' + desc + ', warm emerald and amber tones, NO text.');
+        if (seq === state.imageRequestSeq && igUrl) {
+          igImg.onload = function () { if (seq === state.imageRequestSeq) igBanner.classList.remove('hidden'); };
+          igImg.src = igUrl;
+        }
 
-        try {
-          var kmRes = await requestEndpoint({
-            action: 'visual_image',
-            apiMode: state.apiMode,
-            model: state.model,
-            imagePrompt: 'Friendly comic strip scene for Islamic dakwah about ' + desc + ', warm emerald and cream palette, NO text.'
-          });
-          if (seq === state.imageRequestSeq && kmRes && kmRes.imageDataUrl) {
-            kmImg.onload = function () { if (seq === state.imageRequestSeq) kmBanner.classList.remove('hidden'); };
-            kmImg.src = kmRes.imageDataUrl;
-          }
-        } catch (_) {}
+        var kmUrl = await callGeminiImage('Friendly comic strip scene for Islamic dakwah about ' + desc + ', warm emerald and cream palette, NO text.');
+        if (seq === state.imageRequestSeq && kmUrl) {
+          kmImg.onload = function () { if (seq === state.imageRequestSeq) kmBanner.classList.remove('hidden'); };
+          kmImg.src = kmUrl;
+        }
       }
 
       function renderResult(data, meta) {
@@ -849,6 +948,14 @@
         }
         errMsg.classList.add('hidden');
 
+        if (!state.geminiKey) {
+          document.getElementById('output-empty').classList.add('hidden');
+          document.getElementById('printable-area').classList.add('hidden');
+          document.getElementById('output-error').classList.remove('hidden');
+          document.getElementById('output-error-detail').textContent = 'Gemini Key belum diisi. Klik tombol Admin di pojok kanan atas lalu masukkan Gemini Key.';
+          return;
+        }
+
         var checked = document.querySelectorAll('.kitab-checkbox:checked');
         var selectedIds = [];
         for (var i = 0; i < checked.length; i++) selectedIds.push(checked[i].value);
@@ -913,12 +1020,21 @@
       }
 
       function init() {
+        document.getElementById('admin-gemini-key').value = state.geminiKey;
         document.getElementById('admin-llm-model').value = state.model;
+        updateKeyStatusBadge();
         renderKitabUI();
 
         document.getElementById('btn-mode-studio').addEventListener('click', function () { switchMode('studio'); });
         document.getElementById('btn-mode-admin').addEventListener('click', function () { switchMode('admin'); });
         document.getElementById('btn-back-studio').addEventListener('click', function () { switchMode('studio'); });
+
+        document.getElementById('btn-toggle-key').addEventListener('click', function () {
+          var inp = document.getElementById('admin-gemini-key');
+          var isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          this.textContent = isPwd ? 'Sembunyi' : 'Lihat';
+        });
 
         var auds = document.querySelectorAll('.aud-btn');
         for (var i = 0; i < auds.length; i++) {
@@ -936,7 +1052,7 @@
         });
         document.getElementById('btn-download-png').addEventListener('click', downloadVisualPNG);
         document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
-        document.getElementById('btn-save-model').addEventListener('click', saveModelConfig);
+        document.getElementById('btn-save-config').addEventListener('click', saveAdminConfig);
         document.getElementById('form-add-kitab').addEventListener('submit', addKitab);
       }
 
