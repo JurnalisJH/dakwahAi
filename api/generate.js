@@ -1,34 +1,51 @@
+function resolveApiIdentity(body) {
+  const { apiType, target } = body || {};
+  const normalized = String(apiType || target || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '');
+
+  const isImage =
+    normalized === 'apiimage' ||
+    normalized === 'image' ||
+    normalized === 'komik' ||
+    normalized === 'komikdakwah' ||
+    normalized === 'infografis';
+
+  if (isImage) {
+    return {
+      id: 'API Image',
+      envKey: 'GEMINI_API_KEY_IMAGE',
+      apiKey: process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY || ''
+    };
+  }
+
+  return {
+    id: 'API Teks',
+    envKey: 'GEMINI_API_KEY_TEKS',
+    apiKey: process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY || ''
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { action, apiType, target, model, prompt, imagePrompt } = req.body || {};
+  const body = req.body || {};
+  const { action, model, prompt, imagePrompt } = body;
+  const apiIdentity = resolveApiIdentity(body);
 
-  // Menentukan jenis API: "API Image" (komik & infografis) vs "API Teks" (naskah ceramah & naskah konten)
-  const rawApiType = String(apiType || target || '').toLowerCase();
-  const isImageApi =
-    rawApiType === 'image' ||
-    rawApiType === 'api_image' ||
-    rawApiType === 'komik' ||
-    rawApiType === 'infografis';
-
-  const resolvedApiName = isImageApi ? 'API Image' : 'API Teks';
-
-  const apiKey = isImageApi
-    ? (process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY)
-    : (process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY);
-
-  if (!apiKey) {
+  if (!apiIdentity.apiKey) {
     return res.status(500).json({
-      error: isImageApi
-        ? 'GEMINI_API_KEY_IMAGE belum diatur di Environment Variables Vercel untuk API Image (Komik & Infografis).'
-        : 'GEMINI_API_KEY_TEKS belum diatur di Environment Variables Vercel untuk API Teks (Naskah Ceramah & Naskah Konten).'
+      apiName: apiIdentity.id,
+      apiEnvKey: apiIdentity.envKey,
+      error: `${apiIdentity.envKey} belum diatur di Environment Variables Vercel untuk ${apiIdentity.id}.`
     });
   }
 
   try {
-    // 1) Generate Gambar untuk Komik Dakwah atau Infografis memakai API Image
+    // 1) Generate gambar untuk Komik Dakwah & Infografis via API Image
     if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
       const imgPrompt =
         imagePrompt ||
@@ -36,7 +53,7 @@ export default async function handler(req, res) {
 
       const imagenUrl =
         'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' +
-        encodeURIComponent(apiKey);
+        encodeURIComponent(apiIdentity.apiKey);
 
       const imgRes = await fetch(imagenUrl, {
         method: 'POST',
@@ -54,8 +71,12 @@ export default async function handler(req, res) {
       if (!imgRes.ok) {
         const msg =
           (imgJson && imgJson.error && imgJson.error.message) ||
-          ('Imagen HTTP ' + imgRes.status);
-        return res.status(imgRes.status).json({ error: msg });
+          (`${apiIdentity.id} HTTP ` + imgRes.status);
+        return res.status(imgRes.status).json({
+          apiName: apiIdentity.id,
+          apiEnvKey: apiIdentity.envKey,
+          error: msg
+        });
       }
 
       const b64 =
@@ -65,16 +86,21 @@ export default async function handler(req, res) {
         imgJson.predictions[0].bytesBase64Encoded;
 
       if (!b64) {
-        return res.status(500).json({ error: 'Data gambar tidak ditemukan pada respons API Image.' });
+        return res.status(500).json({
+          apiName: apiIdentity.id,
+          apiEnvKey: apiIdentity.envKey,
+          error: `Data gambar tidak ditemukan pada respons ${apiIdentity.id}.`
+        });
       }
 
       return res.status(200).json({
-        apiType: resolvedApiName,
+        apiName: apiIdentity.id,
+        apiEnvKey: apiIdentity.envKey,
         imageDataUrl: 'data:image/png;base64,' + b64
       });
     }
 
-    // 2) Generate JSON terstruktur untuk API Teks (Naskah Ceramah & Naskah Konten) atau API Image (Komik Dakwah & Infografis)
+    // 2) Generate JSON terstruktur via API Teks atau API Image
     const chosenModel =
       typeof model === 'string' && model.trim().length > 0
         ? model.trim()
@@ -84,7 +110,7 @@ export default async function handler(req, res) {
       'https://generativelanguage.googleapis.com/v1beta/models/' +
       encodeURIComponent(chosenModel) +
       ':generateContent?key=' +
-      encodeURIComponent(apiKey);
+      encodeURIComponent(apiIdentity.apiKey);
 
     const gemRes = await fetch(geminiUrl, {
       method: 'POST',
@@ -108,8 +134,12 @@ export default async function handler(req, res) {
     if (!gemRes.ok) {
       const errDetail =
         (gemJson && gemJson.error && gemJson.error.message) ||
-        ('Gemini HTTP ' + gemRes.status);
-      return res.status(gemRes.status).json({ error: errDetail });
+        (`${apiIdentity.id} HTTP ` + gemRes.status);
+      return res.status(gemRes.status).json({
+        apiName: apiIdentity.id,
+        apiEnvKey: apiIdentity.envKey,
+        error: errDetail
+      });
     }
 
     const parts =
@@ -128,7 +158,11 @@ export default async function handler(req, res) {
       .trim();
 
     if (!rawText) {
-      return res.status(500).json({ error: 'Respons dari ' + resolvedApiName + ' kosong.' });
+      return res.status(500).json({
+        apiName: apiIdentity.id,
+        apiEnvKey: apiIdentity.envKey,
+        error: `Respons teks dari ${apiIdentity.id} kosong.`
+      });
     }
 
     const chunks =
@@ -151,14 +185,17 @@ export default async function handler(req, res) {
       });
 
     return res.status(200).json({
-      apiType: resolvedApiName,
+      apiName: apiIdentity.id,
+      apiEnvKey: apiIdentity.envKey,
       usedModel: chosenModel,
       rawText: rawText,
       webSources: webSources
     });
   } catch (err) {
     return res.status(500).json({
-      error: (err && err.message) || 'Terjadi kesalahan pada endpoint /api/generate.'
+      apiName: apiIdentity.id,
+      apiEnvKey: apiIdentity.envKey,
+      error: (err && err.message) || `Terjadi kesalahan pada ${apiIdentity.id} (/api/generate).`
     });
   }
 }
