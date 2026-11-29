@@ -1,4 +1,4 @@
-function resolveApiIdentity(body) {
+function resolveOpenAiApi(body) {
   const { apiType, target } = body || {};
   const normalized = String(apiType || target || '')
     .trim()
@@ -15,15 +15,15 @@ function resolveApiIdentity(body) {
   if (isImage) {
     return {
       id: 'API Image',
-      envKey: 'GEMINI_API_KEY_IMAGE',
-      apiKey: process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY || ''
+      envKey: 'OPENAI_API_KEY_IMAGE',
+      apiKey: (process.env.OPENAI_API_KEY_IMAGE || process.env.OPENAI_API_KEY || '').trim()
     };
   }
 
   return {
     id: 'API Teks',
-    envKey: 'GEMINI_API_KEY_TEKS',
-    apiKey: process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY || ''
+    envKey: 'OPENAI_API_KEY_TEKS',
+    apiKey: (process.env.OPENAI_API_KEY_TEKS || process.env.OPENAI_API_KEY || '').trim()
   };
 }
 
@@ -34,36 +34,33 @@ export default async function handler(req, res) {
 
   const body = req.body || {};
   const { action, model, prompt, imagePrompt } = body;
-  const apiIdentity = resolveApiIdentity(body);
+  const api = resolveOpenAiApi(body);
 
-  if (!apiIdentity.apiKey) {
+  if (!api.apiKey) {
     return res.status(500).json({
-      apiName: apiIdentity.id,
-      apiEnvKey: apiIdentity.envKey,
-      error: `${apiIdentity.envKey} belum diatur di Environment Variables Vercel untuk ${apiIdentity.id}.`
+      apiName: api.id,
+      apiEnvKey: api.envKey,
+      error: `${api.envKey} belum diatur di Environment Variables Vercel untuk ${api.id}.`
     });
   }
 
   try {
-    // 1) Generate gambar untuk Komik Dakwah & Infografis via API Image
+    // 1) Generate Gambar untuk Komik Dakwah & Infografis via OpenAI API Image
     if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
       const imgPrompt =
         imagePrompt ||
         'Friendly modern flat cartoon vector scene for an Islamic dakwah comic and infographic, warm emerald green and amber gold tones, NO text, NO letters.';
 
-      const imagenUrl =
-        'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' +
-        encodeURIComponent(apiIdentity.apiKey);
-
-      const imgRes = await fetch(imagenUrl, {
+      const imgRes = await fetch('https://api.openai.com/v1/images/generations', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + api.apiKey
+        },
         body: JSON.stringify({
-          instances: [{ prompt: imgPrompt }],
-          parameters: {
-            sampleCount: 1,
-            aspectRatio: '16:9'
-          }
+          model: 'gpt-image-1',
+          prompt: imgPrompt,
+          size: '1536x1024'
         })
       });
 
@@ -71,131 +68,102 @@ export default async function handler(req, res) {
       if (!imgRes.ok) {
         const msg =
           (imgJson && imgJson.error && imgJson.error.message) ||
-          (`${apiIdentity.id} HTTP ` + imgRes.status);
+          (`${api.id} HTTP ` + imgRes.status);
         return res.status(imgRes.status).json({
-          apiName: apiIdentity.id,
-          apiEnvKey: apiIdentity.envKey,
+          apiName: api.id,
+          apiEnvKey: api.envKey,
           error: msg
         });
       }
 
-      const b64 =
-        imgJson &&
-        imgJson.predictions &&
-        imgJson.predictions[0] &&
-        imgJson.predictions[0].bytesBase64Encoded;
+      const firstItem = (imgJson && imgJson.data && imgJson.data[0]) || {};
+      const imageDataUrl = firstItem.b64_json
+        ? 'data:image/png;base64,' + firstItem.b64_json
+        : (firstItem.url || '');
 
-      if (!b64) {
+      if (!imageDataUrl) {
         return res.status(500).json({
-          apiName: apiIdentity.id,
-          apiEnvKey: apiIdentity.envKey,
-          error: `Data gambar tidak ditemukan pada respons ${apiIdentity.id}.`
+          apiName: api.id,
+          apiEnvKey: api.envKey,
+          error: `Data gambar tidak ditemukan pada respons ${api.id}.`
         });
       }
 
       return res.status(200).json({
-        apiName: apiIdentity.id,
-        apiEnvKey: apiIdentity.envKey,
-        imageDataUrl: 'data:image/png;base64,' + b64
+        apiName: api.id,
+        apiEnvKey: api.envKey,
+        imageDataUrl: imageDataUrl
       });
     }
 
-    // 2) Generate JSON terstruktur via API Teks atau API Image
+    // 2) Generate JSON terstruktur untuk API Teks atau API Image via OpenAI Chat Completions
     const chosenModel =
       typeof model === 'string' && model.trim().length > 0
         ? model.trim()
-        : 'gemini-2.5-flash';
+        : 'gpt-4o-mini';
 
-    const geminiUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/' +
-      encodeURIComponent(chosenModel) +
-      ':generateContent?key=' +
-      encodeURIComponent(apiIdentity.apiKey);
-
-    const gemRes = await fetch(geminiUrl, {
+    const chatRes = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + api.apiKey
+      },
       body: JSON.stringify({
-        contents: [
+        model: chosenModel,
+        temperature: 0.7,
+        max_tokens: 4096,
+        response_format: { type: 'json_object' },
+        messages: [
           {
             role: 'user',
-            parts: [{ text: prompt || '' }]
+            content: prompt || ''
           }
-        ],
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 8192,
-          responseMimeType: 'application/json'
-        }
+        ]
       })
     });
 
-    const gemJson = await gemRes.json();
-    if (!gemRes.ok) {
+    const chatJson = await chatRes.json();
+    if (!chatRes.ok) {
       const errDetail =
-        (gemJson && gemJson.error && gemJson.error.message) ||
-        (`${apiIdentity.id} HTTP ` + gemRes.status);
-      return res.status(gemRes.status).json({
-        apiName: apiIdentity.id,
-        apiEnvKey: apiIdentity.envKey,
+        (chatJson && chatJson.error && chatJson.error.message) ||
+        (`${api.id} HTTP ` + chatRes.status);
+      return res.status(chatRes.status).json({
+        apiName: api.id,
+        apiEnvKey: api.envKey,
         error: errDetail
       });
     }
 
-    const parts =
-      (gemJson &&
-        gemJson.candidates &&
-        gemJson.candidates[0] &&
-        gemJson.candidates[0].content &&
-        gemJson.candidates[0].content.parts) ||
-      [];
-
-    const rawText = parts
-      .map(function (p) {
-        return p && typeof p.text === 'string' ? p.text : '';
-      })
-      .join('')
-      .trim();
+    const rawText =
+      (chatJson &&
+        chatJson.choices &&
+        chatJson.choices[0] &&
+        chatJson.choices[0].message &&
+        typeof chatJson.choices[0].message.content === 'string'
+        ? chatJson.choices[0].message.content
+        : ''
+      ).trim();
 
     if (!rawText) {
       return res.status(500).json({
-        apiName: apiIdentity.id,
-        apiEnvKey: apiIdentity.envKey,
-        error: `Respons teks dari ${apiIdentity.id} kosong.`
+        apiName: api.id,
+        apiEnvKey: api.envKey,
+        error: `Respons teks dari ${api.id} kosong.`
       });
     }
 
-    const chunks =
-      (gemJson &&
-        gemJson.candidates &&
-        gemJson.candidates[0] &&
-        gemJson.candidates[0].groundingMetadata &&
-        gemJson.candidates[0].groundingMetadata.groundingChunks) ||
-      [];
-
-    const webSources = chunks
-      .filter(function (c) {
-        return c && c.web && c.web.uri;
-      })
-      .map(function (c) {
-        return {
-          title: (c.web && c.web.title) || c.web.uri,
-          uri: c.web.uri
-        };
-      });
-
     return res.status(200).json({
-      apiName: apiIdentity.id,
-      apiEnvKey: apiIdentity.envKey,
-      usedModel: chosenModel,
+      apiName: api.id,
+      apiEnvKey: api.envKey,
+      usedModel: (chatJson && chatJson.model) || chosenModel,
       rawText: rawText,
-      webSources: webSources
+      webSources: []
     });
   } catch (err) {
     return res.status(500).json({
-      apiName: apiIdentity.id,
-      apiEnvKey: apiIdentity.envKey,
-      error: (err && err.message) || `Terjadi kesalahan pada ${apiIdentity.id} (/api/generate).`
+      apiName: api.id,
+      apiEnvKey: api.envKey,
+      error: (err && err.message) || `Terjadi kesalahan pada ${api.id} (/api/generate).`
     });
   }
 }
