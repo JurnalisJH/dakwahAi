@@ -212,7 +212,7 @@
 
       <div id="output-error" class="hidden bg-red-50 rounded-2xl border border-red-200 p-5 space-y-2">
         <div class="text-red-800 font-bold text-sm">Gagal Mengambil Data</div>
-        <p id="output-error-detail" class="text-xs text-red-700 leading-relaxed break-all"></p>
+        <p id="output-error-detail" class="text-xs text-red-700 leading-relaxed break-words"></p>
       </div>
 
       <div id="output-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
@@ -503,6 +503,7 @@
         kitabList: initialKitabs,
         lastData: null,
         lastMeta: null,
+        imageLoadedForTopic: '',
         imageRequestSeq: 0
       };
 
@@ -628,6 +629,14 @@
         var showVisualBtns = (tab === 'komik' || tab === 'infografis');
         document.getElementById('btn-download-png').classList.toggle('hidden', !showVisualBtns);
         document.getElementById('btn-regen-image').classList.toggle('hidden', !showVisualBtns);
+
+        if (showVisualBtns && state.lastData && state.lastMeta) {
+          var key = (state.lastMeta.topic || '') + '|' + (state.lastMeta.audience || '');
+          if (state.imageLoadedForTopic !== key) {
+            state.imageLoadedForTopic = key;
+            generateVisualImages(state.lastData, state.lastMeta);
+          }
+        }
       }
 
       function extractJsonObject(raw) {
@@ -647,14 +656,20 @@
           body: JSON.stringify(payload)
         });
         var text = await res.text();
-        var json = text ? JSON.parse(text) : null;
+        var json = null;
+        try {
+          json = text ? JSON.parse(text) : null;
+        } catch (_) {
+          var snippet = text ? text.replace(/\s+/g, ' ').trim().slice(0, 180) : 'Respons kosong';
+          throw new Error('Server Vercel mengembalikan pesan non-JSON (HTTP ' + res.status + '): ' + snippet);
+        }
         if (!res.ok) {
           throw new Error(((json && json.error) || ('HTTP ' + res.status)) + ' [/api/generate]');
         }
         return json;
       }
 
-      async function fetchViaApiTeks(params) {
+      async function fetchCompleteMaterial(params) {
         var kitabNote = params.selectedKitabs.length > 0
           ? 'Gunakan kitab: ' + params.selectedKitabs.map(function (k) { return k.name + ' karya ' + k.author; }).join('; ')
           : "Cari 2 rujukan kitab mu'tabar yang relevan.";
@@ -662,22 +677,17 @@
         var prompt = [
           'Susun materi dakwah Islam berdasarkan Al-Quran, Hadist dan Kitab untuk topik: "' + params.topic + '".',
           'Audiens: ' + params.audience + ' | Gaya: ' + params.tone + ' | Durasi: ' + params.duration + ' | ' + kitabNote,
+          'Sertakan Naskah Ceramah (poin berjenjang + dalil), Naskah Konten (alur 00:00 - 03:00), Komik Dakwah (4 panel), dan Infografis (4 kartu).',
           'Kembalikan HANYA JSON objek murni:',
-          '{"title":"","hook":"","quran":{"ref":"","arabic":"","translation":""},"hadith":{"ref":"","text":""},"kitabRefs":[{"kitab":"","location":"","insight":""}],"naskahCeramah":{"segments":[{"time":"","heading":"","dalil":"","subPoints":[{"title":"","dalil":"","subSubPoints":[{"title":"","dalil":""}]}]}]},"naskahKonten":{"timeline":[{"startSec":0,"endSec":30,"timeRange":"00:00 - 00:30","focusPoint":"","spokenText":""}]},"khilafiyahNote":""}'
+          '{"title":"","hook":"","quran":{"ref":"","arabic":"","translation":""},"hadith":{"ref":"","text":""},"kitabRefs":[{"kitab":"","location":"","insight":""}],"naskahCeramah":{"segments":[{"time":"","heading":"","dalil":"","subPoints":[{"title":"","dalil":"","subSubPoints":[{"title":"","dalil":""}]}]}]},"naskahKonten":{"timeline":[{"startSec":0,"endSec":30,"timeRange":"00:00 - 00:30","focusPoint":"","spokenText":""}]},"komikDakwah":{"panels":[{"panel":1,"sceneTitle":"","speaker":"","dialogue":"","narration":""}]},"infografis":{"cards":[{"badge":"01","heading":"","point":""}]},"khilafiyahNote":""}'
         ].join('\n');
 
-        var res = await requestEndpoint({ action: 'script', apiType: state.apiConfig.apiTeks, model: state.model, prompt: prompt });
-        return extractJsonObject(res.rawText);
-      }
-
-      async function fetchViaApiImage(params) {
-        var prompt = [
-          'Susun komik dakwah (4 panel) dan infografis (4 kartu) untuk topik: "' + params.topic + '" (' + params.audience + ').',
-          'Kembalikan HANYA JSON objek murni:',
-          '{"komikDakwah":{"panels":[{"panel":1,"sceneTitle":"","speaker":"","dialogue":"","narration":""}]},"infografis":{"cards":[{"badge":"01","heading":"","point":""}]}}'
-        ].join('\n');
-
-        var res = await requestEndpoint({ action: 'script', apiType: state.apiConfig.apiImage, model: state.model, prompt: prompt });
+        var res = await requestEndpoint({
+          action: 'script',
+          apiType: state.apiConfig.apiTeks,
+          model: state.model,
+          prompt: prompt
+        });
         return extractJsonObject(res.rawText);
       }
 
@@ -868,35 +878,29 @@
         document.getElementById('loading-text').textContent = 'Menyiapkan materi untuk: ' + topic;
 
         try {
-          var settled = await Promise.allSettled([fetchViaApiTeks(meta), fetchViaApiImage(meta)]);
-          if (settled[0].status !== 'fulfilled' && settled[1].status !== 'fulfilled') {
-            throw settled[0].reason || settled[1].reason;
-          }
-
-          var teks = settled[0].status === 'fulfilled' ? settled[0].value : {};
-          var img = settled[1].status === 'fulfilled' ? settled[1].value : {};
+          var mat = await fetchCompleteMaterial(meta);
 
           var combined = {
-            title: teks.title || topic,
-            hook: teks.hook || '',
-            quran: teks.quran || {},
-            hadith: teks.hadith || {},
-            kitabRefs: teks.kitabRefs || [],
-            naskahCeramah: teks.naskahCeramah || { segments: [] },
-            naskahKonten: teks.naskahKonten || { timeline: [] },
-            komikDakwah: img.komikDakwah || { panels: [] },
-            infografis: img.infografis || { cards: [] },
-            khilafiyahNote: teks.khilafiyahNote || ''
+            title: mat.title || topic,
+            hook: mat.hook || '',
+            quran: mat.quran || {},
+            hadith: mat.hadith || {},
+            kitabRefs: mat.kitabRefs || [],
+            naskahCeramah: mat.naskahCeramah || { segments: [] },
+            naskahKonten: mat.naskahKonten || { timeline: [] },
+            komikDakwah: mat.komikDakwah || { panels: [] },
+            infografis: mat.infografis || { cards: [] },
+            khilafiyahNote: mat.khilafiyahNote || ''
           };
 
           state.lastData = combined;
           state.lastMeta = meta;
+          state.imageLoadedForTopic = '';
           renderResult(combined, meta);
 
           document.getElementById('output-loading').classList.add('hidden');
           document.getElementById('printable-area').classList.remove('hidden');
           switchOutputTab(state.activeTab);
-          generateVisualImages(combined, meta);
         } catch (err) {
           document.getElementById('output-loading').classList.add('hidden');
           document.getElementById('output-error').classList.remove('hidden');
