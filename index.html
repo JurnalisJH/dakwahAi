@@ -76,7 +76,7 @@
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <h2 class="font-bold text-sm sm:text-base text-slate-800">1. Identitas &amp; Bahasan Dakwah</h2>
           <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            API Teks &amp; API Image
+            Single API Mode
           </span>
         </div>
 
@@ -226,7 +226,7 @@
         <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah • API Teks</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah • Single API</span>
               <h2 id="res-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 break-words"></h2>
               <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium"></div>
             </div>
@@ -261,7 +261,7 @@
         <div id="panel-konten" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video • API Teks</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video • Single API</span>
               <h2 id="nk-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5"></h2>
               <p class="text-xs text-slate-600 mt-0.5">Alur video 3 menit (00:00 – 03:00 / 180 detik).</p>
             </div>
@@ -280,10 +280,6 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Alur Detik per Detik</h3>
-              <button type="button" id="btn-add-content-row"
-                class="no-print px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
-                + Tambah Baris Detik
-              </button>
             </div>
             <div id="nk-timeline-list" class="space-y-2.5"></div>
           </div>
@@ -295,7 +291,7 @@
             <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-wrap items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
                 <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider">
-                  Komik Dakwah • API Image
+                  Komik Dakwah
                 </span>
                 <h2 id="km-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5 break-words"></h2>
                 <p id="km-subtitle" class="text-xs text-slate-600 mt-0.5"></p>
@@ -325,7 +321,7 @@
             <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white px-5 sm:px-6 py-5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
                 <span id="ig-aud-tag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950"></span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100">Infografis • API Image</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100">Infografis Dakwah</span>
               </div>
               <h2 id="ig-title" class="text-xl sm:text-2xl font-extrabold leading-tight break-words"></h2>
               <p id="ig-hook" class="text-xs text-amber-200 font-semibold"></p>
@@ -367,7 +363,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
       <div>
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard Admin &amp; Kurasi Rujukan</h2>
-        <p class="text-xs text-slate-500">Pengaturan model Gemini &amp; daftar kitab rujukan.</p>
+        <p class="text-xs text-slate-500">Pengaturan model utama (Single API) &amp; daftar kitab rujukan.</p>
       </div>
       <button id="btn-back-studio" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition cursor-pointer self-start sm:self-auto">
         ← Kembali ke Studio Dakwah
@@ -377,12 +373,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 h-fit">
         <div class="border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-sm text-slate-800">Konfigurasi API Teks &amp; API Image</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Terhubung ke <code>/api/generate</code>.</p>
+          <h3 class="font-bold text-sm text-slate-800">Konfigurasi Single API</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Semua permintaan diarahkan ke <code>/api/generate</code>.</p>
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Gemini</label>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Utama</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
             <option value="gemini-3.8-pro">Gemini 3.8 Pro</option>
@@ -390,9 +386,9 @@
         </div>
 
         <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950 space-y-1">
-          <div class="font-bold">Environment Variables di Vercel:</div>
-          <div>• <strong>API Teks</strong>: <code>GEMINI_API_KEY_TEKS</code></div>
-          <div>• <strong>API Image</strong>: <code>GEMINI_API_KEY_IMAGE</code></div>
+          <div class="font-bold">Konfigurasi disarankan di Vercel:</div>
+          <div>• Cukup 1 key utama: <code>GEMINI_API_KEY</code></div>
+          <div>• Jika model utama <em>high demand</em>, atur <em>fallback</em> di <code>/api/generate</code>.</div>
         </div>
 
         <button id="btn-save-model" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
@@ -490,15 +486,10 @@
       }
 
       var savedModel = safeGetItem('dakwah_ai_model', 'gemini-3.8-flash');
-      if (!savedModel || savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.5-flash-lite') {
-        savedModel = 'gemini-3.8-flash';
-        safeSetItem('dakwah_ai_model', savedModel);
-      }
-
       var state = {
         audience: 'Anak muda',
         activeTab: 'naskah',
-        apiConfig: { apiTeks: 'API Teks', apiImage: 'API Image' },
+        apiMode: 'single',
         model: savedModel,
         kitabList: initialKitabs,
         lastData: null,
@@ -545,7 +536,7 @@
         state.model = document.getElementById('admin-llm-model').value;
         safeSetItem('dakwah_ai_model', state.model);
         var msg = document.getElementById('model-save-msg');
-        msg.textContent = 'Model (' + state.model + ') tersimpan.';
+        msg.textContent = 'Model utama (' + state.model + ') tersimpan.';
         msg.classList.remove('hidden');
         setTimeout(function () { msg.classList.add('hidden'); }, 3000);
       }
@@ -661,7 +652,7 @@
           json = text ? JSON.parse(text) : null;
         } catch (_) {
           var snippet = text ? text.replace(/\s+/g, ' ').trim().slice(0, 180) : 'Respons kosong';
-          throw new Error('Server Vercel mengembalikan pesan non-JSON (HTTP ' + res.status + '): ' + snippet);
+          throw new Error('Server mengembalikan pesan non-JSON (HTTP ' + res.status + '): ' + snippet);
         }
         if (!res.ok) {
           throw new Error(((json && json.error) || ('HTTP ' + res.status)) + ' [/api/generate]');
@@ -684,7 +675,7 @@
 
         var res = await requestEndpoint({
           action: 'script',
-          apiType: state.apiConfig.apiTeks,
+          apiMode: state.apiMode,
           model: state.model,
           prompt: prompt
         });
@@ -705,7 +696,8 @@
         try {
           var igRes = await requestEndpoint({
             action: 'visual_image',
-            apiType: state.apiConfig.apiImage,
+            apiMode: state.apiMode,
+            model: state.model,
             imagePrompt: 'Modern Islamic dakwah infographic illustration about ' + desc + ', warm emerald and amber tones, NO text.'
           });
           if (seq === state.imageRequestSeq && igRes && igRes.imageDataUrl) {
@@ -717,7 +709,8 @@
         try {
           var kmRes = await requestEndpoint({
             action: 'visual_image',
-            apiType: state.apiConfig.apiImage,
+            apiMode: state.apiMode,
+            model: state.model,
             imagePrompt: 'Friendly comic strip scene for Islamic dakwah about ' + desc + ', warm emerald and cream palette, NO text.'
           });
           if (seq === state.imageRequestSeq && kmRes && kmRes.imageDataUrl) {
