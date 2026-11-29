@@ -226,7 +226,10 @@
         <div id="panel-naskah" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah • Gemini Key Admin</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Ceramah</span>
+                <span id="res-model-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600"></span>
+              </div>
               <h2 id="res-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 break-words"></h2>
               <div id="res-speaker-meta" class="text-xs text-slate-600 mt-1 font-medium"></div>
             </div>
@@ -261,7 +264,7 @@
         <div id="panel-konten" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video • Gemini Key Admin</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Naskah Konten Video</span>
               <h2 id="nk-title" contenteditable="true" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5"></h2>
               <p class="text-xs text-slate-600 mt-0.5">Alur video 3 menit (00:00 – 03:00 / 180 detik).</p>
             </div>
@@ -278,9 +281,7 @@
           </div>
 
           <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Alur Detik per Detik</h3>
-            </div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Alur Detik per Detik</h3>
             <div id="nk-timeline-list" class="space-y-2.5"></div>
           </div>
         </div>
@@ -315,38 +316,65 @@
           </div>
         </div>
 
-        <!-- 4. INFOGRAFIS -->
+        <!-- 4. INFOGRAFIS (INFORMATIF, BERWARNA & ELEGAN) -->
         <div id="panel-infografis" class="hidden">
-          <div id="capture-infografis" class="max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-gradient-to-b from-amber-50/80 via-white to-emerald-50/80 text-slate-900">
-            <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white px-5 sm:px-6 py-5 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                <span id="ig-aud-tag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950"></span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100">Infografis Dakwah</span>
+          <div id="capture-infografis" class="max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-emerald-900/15 bg-gradient-to-b from-slate-50 via-white to-emerald-50/60 text-slate-900">
+
+            <!-- Hero Header Penuh Warna & Elegan -->
+            <div class="bg-gradient-to-br from-emerald-900 via-teal-800 to-cyan-900 text-white px-5 sm:px-7 py-6 space-y-3.5 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider">
+                <span id="ig-aud-tag" class="px-3 py-1 rounded-full bg-amber-400 text-emerald-950 shadow-sm"></span>
+                <span id="ig-theme-tag" class="px-3 py-1 rounded-full bg-white/15 text-amber-200 border border-white/20">Infografis Dakwah</span>
               </div>
-              <h2 id="ig-title" class="text-xl sm:text-2xl font-extrabold leading-tight break-words"></h2>
-              <p id="ig-hook" class="text-xs text-amber-200 font-semibold"></p>
-              <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-xs space-y-0.5">
-                <div id="ig-dalil-ref" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300"></div>
-                <p id="ig-dalil-text" class="text-white/95 italic leading-snug"></p>
+
+              <div class="space-y-1.5">
+                <h2 id="ig-title" contenteditable="true" class="text-xl sm:text-3xl font-extrabold leading-tight tracking-tight break-words"></h2>
+                <p id="ig-hook" contenteditable="true" class="text-xs sm:text-sm text-amber-200 font-medium leading-relaxed"></p>
+              </div>
+
+              <!-- Box Dalil Utama -->
+              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-3.5 sm:p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="ig-dalil-ref" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Dalil Utama</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-200">Landasan Utama</span>
+                </div>
+                <p id="ig-dalil-text" contenteditable="true" class="text-xs sm:text-sm text-white font-medium italic leading-relaxed"></p>
               </div>
             </div>
 
-            <div class="p-4 sm:p-5 space-y-4">
+            <div class="p-4 sm:p-6 space-y-5">
+              <!-- Ilustrasi Opsional -->
               <div id="ig-ai-banner" class="hidden rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50/60 shadow-sm">
-                <img id="ig-cartoon-img" alt="Ilustrasi Infografis Dakwah" class="w-full max-h-56 object-cover" />
+                <img id="ig-cartoon-img" alt="Ilustrasi Infografis Dakwah" class="w-full max-h-60 object-cover" />
               </div>
 
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Ringkasan Infografis</span>
-                <span id="ig-dur-tag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200"></span>
+              <!-- Pilar / Poin Utama Berwarna -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Poin Inti &amp; Wawasan</span>
+                  </div>
+                  <span id="ig-dur-tag" class="text-[10px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200"></span>
+                </div>
+
+                <div id="ig-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
               </div>
 
-              <div id="ig-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              <!-- Langkah Praktis / Aksi Nyata -->
+              <div id="ig-action-box" class="rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50/70 to-emerald-50 border border-amber-200/80 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-950">Langkah Praktis Sehari-Hari</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/90 text-emerald-950">Amalan</span>
+                </div>
+                <ul id="ig-action-list" class="space-y-1.5 text-xs text-slate-800"></ul>
+              </div>
             </div>
 
-            <div class="bg-emerald-950 text-white px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <!-- Footer Rujukan & Pemateri -->
+            <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2 text-xs border-t border-emerald-800/40">
               <div class="text-emerald-200 break-words">
-                <span class="font-bold text-amber-300">Rujukan:</span>
+                <span class="font-extrabold text-amber-300">Rujukan Kitab:</span>
                 <span id="ig-kitab-ref"></span>
               </div>
               <div id="ig-speaker-footer" class="font-bold text-amber-300"></div>
@@ -387,17 +415,25 @@
               Lihat
             </button>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1">Key ini dipakai tunggal untuk naskah ceramah, naskah konten, komik, dan infografis.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Dipakai tunggal untuk naskah ceramah, naskah konten, komik, dan infografis.</p>
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Gemini Utama</label>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Pilihan Model Gemini</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
-            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
-            <option value="gemini-3.8-pro">Gemini 3.8 Pro</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="custom">Model Manual Kustom...</option>
           </select>
+        </div>
+
+        <div id="custom-model-wrap" class="hidden">
+          <label for="admin-custom-model" class="block text-xs font-semibold text-slate-600 mb-1">Nama Model Manual</label>
+          <input id="admin-custom-model" type="text" placeholder="Contoh: gemini-2.5-flash-lite"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <p class="text-[11px] text-slate-500 mt-1">Jika 404 atau high demand, sistem otomatis mencoba model cadangan lain.</p>
         </div>
 
         <button id="btn-save-config" type="button" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
@@ -494,11 +530,16 @@
         initialKitabs = [];
       }
 
+      var presetModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-3.8-flash'];
+      var loadedModel = safeGetItem('dakwah_ai_model', 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+      var isCustomSaved = presetModels.indexOf(loadedModel) === -1;
+
       var state = {
         audience: 'Anak muda',
         activeTab: 'naskah',
         geminiKey: safeGetItem('dakwah_ai_gemini_key', '').trim(),
-        model: safeGetItem('dakwah_ai_model', 'gemini-2.5-flash'),
+        model: loadedModel,
+        lastUsedModel: loadedModel,
         kitabList: initialKitabs,
         lastData: null,
         lastMeta: null,
@@ -524,6 +565,20 @@
         } else {
           el.textContent = 'Gemini Key Belum Diisi';
           el.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        }
+      }
+
+      function syncModelSelectUI() {
+        var sel = document.getElementById('admin-llm-model');
+        var customWrap = document.getElementById('custom-model-wrap');
+        var customInp = document.getElementById('admin-custom-model');
+        if (presetModels.indexOf(state.model) !== -1) {
+          sel.value = state.model;
+          customWrap.classList.add('hidden');
+        } else {
+          sel.value = 'custom';
+          customInp.value = state.model;
+          customWrap.classList.remove('hidden');
         }
       }
 
@@ -554,7 +609,10 @@
 
       function saveAdminConfig() {
         var keyVal = document.getElementById('admin-gemini-key').value.trim();
-        var modelVal = document.getElementById('admin-llm-model').value;
+        var selVal = document.getElementById('admin-llm-model').value;
+        var customVal = document.getElementById('admin-custom-model').value.trim();
+        var modelVal = selVal === 'custom' ? (customVal || 'gemini-2.5-flash') : selVal;
+
         state.geminiKey = keyVal;
         state.model = modelVal;
         safeSetItem('dakwah_ai_gemini_key', state.geminiKey);
@@ -669,10 +727,17 @@
       }
 
       function getModelCandidates(primaryModel) {
-        var list = [primaryModel, 'gemini-2.5-flash', 'gemini-3.8-flash'];
+        var list = [
+          primaryModel,
+          'gemini-2.5-flash',
+          'gemini-2.0-flash',
+          'gemini-1.5-flash',
+          'gemini-3.8-flash'
+        ];
         var unique = [];
         for (var i = 0; i < list.length; i++) {
-          if (list[i] && unique.indexOf(list[i]) === -1) unique.push(list[i]);
+          var m = String(list[i] || '').trim().replace(/^models\//i, '');
+          if (m && unique.indexOf(m) === -1) unique.push(m);
         }
         return unique;
       }
@@ -705,14 +770,18 @@
             json = text ? JSON.parse(text) : null;
           } catch (_) {
             lastErr = new Error('Respons non-JSON (' + res.status + ') dari model ' + modelName);
-            continue;
+            if ((res.status === 404 || res.status === 429 || res.status === 503) && i < candidates.length - 1) {
+              continue;
+            }
+            throw lastErr;
           }
 
           if (!res.ok) {
             var errMsg = (json && json.error && json.error.message) || ('HTTP ' + res.status);
             lastErr = new Error(modelName + ': ' + errMsg);
-            var isTransient = res.status === 429 || res.status === 503 || /high demand|overloaded|quota|unavailable/i.test(errMsg);
-            if (isTransient && i < candidates.length - 1) {
+            var shouldFallback = res.status === 404 || res.status === 429 || res.status === 503 ||
+              /not found|high demand|overloaded|quota|unavailable/i.test(errMsg);
+            if (shouldFallback && i < candidates.length - 1) {
               continue;
             }
             throw lastErr;
@@ -724,6 +793,7 @@
             lastErr = new Error('Model ' + modelName + ' tidak mengembalikan teks.');
             continue;
           }
+          state.lastUsedModel = modelName;
           return rawText;
         }
 
@@ -738,9 +808,13 @@
         var prompt = [
           'Susun materi dakwah Islam berdasarkan Al-Quran, Hadist dan Kitab untuk topik: "' + params.topic + '".',
           'Audiens: ' + params.audience + ' | Gaya: ' + params.tone + ' | Durasi: ' + params.duration + ' | ' + kitabNote,
-          'Sertakan Naskah Ceramah (poin berjenjang + dalil), Naskah Konten (alur 00:00 - 03:00), Komik Dakwah (4 panel), dan Infografis (4 kartu).',
+          'Sertakan:',
+          '1) Naskah Ceramah (poin berjenjang + dalil)',
+          '2) Naskah Konten (alur 00:00 - 03:00)',
+          '3) Komik Dakwah (4 panel)',
+          '4) Infografis informatif, penuh warna & elegan: "themeBadge" (label tema singkat), "cards" (4 kartu poin inti bernomor 01-04 dengan "badge", "heading", "point", "accent": "emerald" | "amber" | "teal" | "indigo"), dan "actionSteps" (3 langkah amalan praktis singkat).',
           'Kembalikan HANYA JSON objek murni:',
-          '{"title":"","hook":"","quran":{"ref":"","arabic":"","translation":""},"hadith":{"ref":"","text":""},"kitabRefs":[{"kitab":"","location":"","insight":""}],"naskahCeramah":{"segments":[{"time":"","heading":"","dalil":"","subPoints":[{"title":"","dalil":"","subSubPoints":[{"title":"","dalil":""}]}]}]},"naskahKonten":{"timeline":[{"startSec":0,"endSec":30,"timeRange":"00:00 - 00:30","focusPoint":"","spokenText":""}]},"komikDakwah":{"panels":[{"panel":1,"sceneTitle":"","speaker":"","dialogue":"","narration":""}]},"infografis":{"cards":[{"badge":"01","heading":"","point":""}]},"khilafiyahNote":""}'
+          '{"title":"","hook":"","quran":{"ref":"","arabic":"","translation":""},"hadith":{"ref":"","text":""},"kitabRefs":[{"kitab":"","location":"","insight":""}],"naskahCeramah":{"segments":[{"time":"","heading":"","dalil":"","subPoints":[{"title":"","dalil":"","subSubPoints":[{"title":"","dalil":""}]}]}]},"naskahKonten":{"timeline":[{"startSec":0,"endSec":30,"timeRange":"00:00 - 00:30","focusPoint":"","spokenText":""}]},"komikDakwah":{"panels":[{"panel":1,"sceneTitle":"","speaker":"","dialogue":"","narration":""}]},"infografis":{"themeBadge":"","cards":[{"badge":"01","heading":"","point":"","accent":"emerald"}],"actionSteps":["","",""]},"khilafiyahNote":""}'
         ].join('\n');
 
         var rawText = await callGeminiText(prompt);
@@ -806,21 +880,54 @@
 
         var desc = (data.title || meta.topic) + ' for ' + meta.audience;
 
-        var igUrl = await callGeminiImage('Modern Islamic dakwah infographic illustration about ' + desc + ', warm emerald and amber tones, NO text.');
+        var igUrl = await callGeminiImage('Elegant vibrant Islamic dakwah infographic header illustration about ' + desc + ', emerald green, amber gold, and teal palette, NO text.');
         if (seq === state.imageRequestSeq && igUrl) {
           igImg.onload = function () { if (seq === state.imageRequestSeq) igBanner.classList.remove('hidden'); };
           igImg.src = igUrl;
         }
 
-        var kmUrl = await callGeminiImage('Friendly comic strip scene for Islamic dakwah about ' + desc + ', warm emerald and cream palette, NO text.');
+        var kmUrl = await callGeminiImage('Friendly colorful comic strip scene for Islamic dakwah about ' + desc + ', warm emerald and cream palette, NO text.');
         if (seq === state.imageRequestSeq && kmUrl) {
           kmImg.onload = function () { if (seq === state.imageRequestSeq) kmBanner.classList.remove('hidden'); };
           kmImg.src = kmUrl;
         }
       }
 
+      function getInfographicCardStyle(accent, idx) {
+        var styles = [
+          {
+            card: 'bg-gradient-to-br from-emerald-50/90 to-white border-emerald-200/90',
+            badge: 'bg-emerald-700 text-amber-300',
+            topBar: 'bg-emerald-600'
+          },
+          {
+            card: 'bg-gradient-to-br from-amber-50/90 to-white border-amber-200/90',
+            badge: 'bg-amber-500 text-slate-950',
+            topBar: 'bg-amber-500'
+          },
+          {
+            card: 'bg-gradient-to-br from-teal-50/90 to-white border-teal-200/90',
+            badge: 'bg-teal-700 text-white',
+            topBar: 'bg-teal-600'
+          },
+          {
+            card: 'bg-gradient-to-br from-indigo-50/80 to-white border-indigo-200/90',
+            badge: 'bg-indigo-700 text-amber-200',
+            topBar: 'bg-indigo-600'
+          }
+        ];
+
+        var key = String(accent || '').toLowerCase();
+        if (key === 'amber') return styles[1];
+        if (key === 'teal') return styles[2];
+        if (key === 'indigo') return styles[3];
+        if (key === 'emerald') return styles[0];
+        return styles[idx % styles.length];
+      }
+
       function renderResult(data, meta) {
         document.getElementById('res-title').textContent = data.title || meta.topic;
+        document.getElementById('res-model-badge').textContent = 'Model: ' + state.lastUsedModel;
         document.getElementById('res-badge-aud').textContent = 'Audiens: ' + meta.audience;
         document.getElementById('res-badge-dur').textContent = meta.duration;
         document.getElementById('res-speaker-meta').textContent = [meta.speaker && ('Pemateri: ' + meta.speaker), meta.org && ('Instansi: ' + meta.org)].filter(Boolean).join(' • ');
@@ -916,25 +1023,49 @@
           '</div>';
         }).join('');
 
+        // Render Infografis Informatif, Penuh Warna & Elegan
+        var ig = data.infografis || {};
         document.getElementById('ig-aud-tag').textContent = 'Audiens: ' + meta.audience;
+        document.getElementById('ig-theme-tag').textContent = ig.themeBadge || 'Infografis Dakwah';
         document.getElementById('ig-dur-tag').textContent = meta.duration.split('(')[0].trim();
         document.getElementById('ig-title').textContent = data.title || meta.topic;
-        document.getElementById('ig-hook').textContent = data.hook || '';
-        document.getElementById('ig-dalil-ref').textContent = q.ref || 'Dalil Utama';
+        document.getElementById('ig-hook').textContent = data.hook || 'Panduan ringkas & bermakna untuk kehidupan sehari-hari.';
+        document.getElementById('ig-dalil-ref').textContent = q.ref || h.ref || 'Dalil Utama';
         document.getElementById('ig-dalil-text').textContent = '"' + (q.translation || h.text || '') + '"';
         document.getElementById('ig-kitab-ref').textContent = kitabSummary || '-';
         document.getElementById('ig-speaker-footer').textContent = [meta.speaker, meta.org].filter(Boolean).join(' • ') || 'Dakwah AI';
 
-        var cards = (data.infografis && data.infografis.cards) || [];
+        var cards = Array.isArray(ig.cards) ? ig.cards : [];
         document.getElementById('ig-summary-grid').innerHTML = cards.map(function (c, idx) {
-          return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-1">' +
-            '<div class="flex items-center gap-2">' +
-              '<span class="px-2 py-0.5 rounded bg-emerald-800 text-amber-300 text-[10px] font-extrabold">' + escapeHtml(c.badge || ('0' + (idx + 1))) + '</span>' +
-              '<h4 class="text-xs font-extrabold text-slate-900">' + escapeHtml(c.heading || '') + '</h4>' +
+          var st = getInfographicCardStyle(c.accent, idx);
+          return '<div class="rounded-2xl border overflow-hidden shadow-sm ' + st.card + '">' +
+            '<div class="h-1.5 w-full ' + st.topBar + '"></div>' +
+            '<div class="p-4 space-y-2">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold shadow-sm ' + st.badge + '">' +
+                  escapeHtml(c.badge || ('0' + (idx + 1))) +
+                '</span>' +
+                '<h4 contenteditable="true" class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">' + escapeHtml(c.heading || '') + '</h4>' +
+              '</div>' +
+              '<p contenteditable="true" class="text-xs text-slate-700 leading-relaxed">' + escapeHtml(c.point || '') + '</p>' +
             '</div>' +
-            '<p class="text-xs text-slate-700">' + escapeHtml(c.point || '') + '</p>' +
           '</div>';
         }).join('');
+
+        var steps = Array.isArray(ig.actionSteps) ? ig.actionSteps.filter(Boolean) : [];
+        var actionBox = document.getElementById('ig-action-box');
+        var actionList = document.getElementById('ig-action-list');
+        if (steps.length > 0) {
+          actionBox.classList.remove('hidden');
+          actionList.innerHTML = steps.map(function (step, sIdx) {
+            return '<li class="flex items-start gap-2.5 bg-white/80 rounded-xl px-3 py-2 border border-amber-200/60">' +
+              '<span class="w-5 h-5 rounded-full bg-emerald-700 text-amber-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">' + (sIdx + 1) + '</span>' +
+              '<span contenteditable="true" class="leading-relaxed">' + escapeHtml(step) + '</span>' +
+            '</li>';
+          }).join('');
+        } else {
+          actionBox.classList.add('hidden');
+        }
       }
 
       async function generateDakwah() {
@@ -1021,9 +1152,16 @@
 
       function init() {
         document.getElementById('admin-gemini-key').value = state.geminiKey;
-        document.getElementById('admin-llm-model').value = state.model;
+        syncModelSelectUI();
+        if (isCustomSaved) {
+          document.getElementById('admin-custom-model').value = state.model;
+        }
         updateKeyStatusBadge();
         renderKitabUI();
+
+        document.getElementById('admin-llm-model').addEventListener('change', function () {
+          document.getElementById('custom-model-wrap').classList.toggle('hidden', this.value !== 'custom');
+        });
 
         document.getElementById('btn-mode-studio').addEventListener('click', function () { switchMode('studio'); });
         document.getElementById('btn-mode-admin').addEventListener('click', function () { switchMode('admin'); });
