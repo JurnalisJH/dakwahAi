@@ -1,4 +1,4 @@
-function resolveOpenAiApi(body) {
+function resolveGeminiApi(body) {
   const { apiType, target } = body || {};
   const normalized = String(apiType || target || '')
     .trim()
@@ -15,15 +15,15 @@ function resolveOpenAiApi(body) {
   if (isImage) {
     return {
       id: 'API Image',
-      envKey: 'OPENAI_API_KEY_IMAGE',
-      apiKey: (process.env.OPENAI_API_KEY_IMAGE || process.env.OPENAI_API_KEY || '').trim()
+      envKey: 'GEMINI_API_KEY_IMAGE',
+      apiKey: (process.env.GEMINI_API_KEY_IMAGE || process.env.GEMINI_API_KEY || '').trim()
     };
   }
 
   return {
     id: 'API Teks',
-    envKey: 'OPENAI_API_KEY_TEKS',
-    apiKey: (process.env.OPENAI_API_KEY_TEKS || process.env.OPENAI_API_KEY || '').trim()
+    envKey: 'GEMINI_API_KEY_TEKS',
+    apiKey: (process.env.GEMINI_API_KEY_TEKS || process.env.GEMINI_API_KEY || '').trim()
   };
 }
 
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
 
   const body = req.body || {};
   const { action, model, prompt, imagePrompt } = body;
-  const api = resolveOpenAiApi(body);
+  const api = resolveGeminiApi(body);
 
   if (!api.apiKey) {
     return res.status(500).json({
@@ -45,22 +45,25 @@ export default async function handler(req, res) {
   }
 
   try {
-    // 1) Generate Gambar untuk Komik Dakwah & Infografis via OpenAI API Image
+    // 1) Generate gambar untuk Komik Dakwah & Infografis via Gemini API Image
     if (action === 'visual_image' || action === 'infographic_image' || action === 'comic_image') {
       const imgPrompt =
         imagePrompt ||
         'Friendly modern flat cartoon vector scene for an Islamic dakwah comic and infographic, warm emerald green and amber gold tones, NO text, NO letters.';
 
-      const imgRes = await fetch('https://api.openai.com/v1/images/generations', {
+      const imagenUrl =
+        'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' +
+        encodeURIComponent(api.apiKey);
+
+      const imgRes = await fetch(imagenUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + api.apiKey
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'gpt-image-1',
-          prompt: imgPrompt,
-          size: '1536x1024'
+          instances: [{ prompt: imgPrompt }],
+          parameters: {
+            sampleCount: 1,
+            aspectRatio: '16:9'
+          }
         })
       });
 
@@ -76,12 +79,13 @@ export default async function handler(req, res) {
         });
       }
 
-      const firstItem = (imgJson && imgJson.data && imgJson.data[0]) || {};
-      const imageDataUrl = firstItem.b64_json
-        ? 'data:image/png;base64,' + firstItem.b64_json
-        : (firstItem.url || '');
+      const b64 =
+        imgJson &&
+        imgJson.predictions &&
+        imgJson.predictions[0] &&
+        imgJson.predictions[0].bytesBase64Encoded;
 
-      if (!imageDataUrl) {
+      if (!b64) {
         return res.status(500).json({
           apiName: api.id,
           apiEnvKey: api.envKey,
@@ -92,57 +96,66 @@ export default async function handler(req, res) {
       return res.status(200).json({
         apiName: api.id,
         apiEnvKey: api.envKey,
-        imageDataUrl: imageDataUrl
+        imageDataUrl: 'data:image/png;base64,' + b64
       });
     }
 
-    // 2) Generate JSON terstruktur untuk API Teks atau API Image via OpenAI Chat Completions
+    // 2) Generate JSON terstruktur via Gemini API Teks atau API Image
     const chosenModel =
       typeof model === 'string' && model.trim().length > 0
         ? model.trim()
-        : 'gpt-4o-mini';
+        : 'gemini-2.5-flash';
 
-    const chatRes = await fetch('https://api.openai.com/v1/chat/completions', {
+    const geminiUrl =
+      'https://generativelanguage.googleapis.com/v1beta/models/' +
+      encodeURIComponent(chosenModel) +
+      ':generateContent?key=' +
+      encodeURIComponent(api.apiKey);
+
+    const gemRes = await fetch(geminiUrl, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + api.apiKey
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: chosenModel,
-        temperature: 0.7,
-        max_tokens: 4096,
-        response_format: { type: 'json_object' },
-        messages: [
+        contents: [
           {
             role: 'user',
-            content: prompt || ''
+            parts: [{ text: prompt || '' }]
           }
-        ]
+        ],
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 8192,
+          responseMimeType: 'application/json'
+        }
       })
     });
 
-    const chatJson = await chatRes.json();
-    if (!chatRes.ok) {
+    const gemJson = await gemRes.json();
+    if (!gemRes.ok) {
       const errDetail =
-        (chatJson && chatJson.error && chatJson.error.message) ||
-        (`${api.id} HTTP ` + chatRes.status);
-      return res.status(chatRes.status).json({
+        (gemJson && gemJson.error && gemJson.error.message) ||
+        (`${api.id} HTTP ` + gemRes.status);
+      return res.status(gemRes.status).json({
         apiName: api.id,
         apiEnvKey: api.envKey,
         error: errDetail
       });
     }
 
-    const rawText =
-      (chatJson &&
-        chatJson.choices &&
-        chatJson.choices[0] &&
-        chatJson.choices[0].message &&
-        typeof chatJson.choices[0].message.content === 'string'
-        ? chatJson.choices[0].message.content
-        : ''
-      ).trim();
+    const parts =
+      (gemJson &&
+        gemJson.candidates &&
+        gemJson.candidates[0] &&
+        gemJson.candidates[0].content &&
+        gemJson.candidates[0].content.parts) ||
+      [];
+
+    const rawText = parts
+      .map(function (p) {
+        return p && typeof p.text === 'string' ? p.text : '';
+      })
+      .join('')
+      .trim();
 
     if (!rawText) {
       return res.status(500).json({
@@ -152,12 +165,31 @@ export default async function handler(req, res) {
       });
     }
 
+    const chunks =
+      (gemJson &&
+        gemJson.candidates &&
+        gemJson.candidates[0] &&
+        gemJson.candidates[0].groundingMetadata &&
+        gemJson.candidates[0].groundingMetadata.groundingChunks) ||
+      [];
+
+    const webSources = chunks
+      .filter(function (c) {
+        return c && c.web && c.web.uri;
+      })
+      .map(function (c) {
+        return {
+          title: (c.web && c.web.title) || c.web.uri,
+          uri: c.web.uri
+        };
+      });
+
     return res.status(200).json({
       apiName: api.id,
       apiEnvKey: api.envKey,
-      usedModel: (chatJson && chatJson.model) || chosenModel,
+      usedModel: chosenModel,
       rawText: rawText,
-      webSources: []
+      webSources: webSources
     });
   } catch (err) {
     return res.status(500).json({
