@@ -1014,24 +1014,25 @@
         kmBanner.classList.add('hidden');
         igBanner.classList.add('hidden');
 
-        var panelsDesc = ((data && data.comicPanels) || [])
-          .slice(0, 8)
-          .map(function (p) { return (p.speaker || 'Tokoh') + ' in ' + (p.sceneTitle || 'scene'); })
+        var topTopic = (data && data.title) || meta.topic || 'Dakwah Islam';
+        var topScenes = ((data && data.comicPanels) || [])
+          .slice(0, 4)
+          .map(function (p) { return p.sceneTitle || p.speaker || 'scene'; })
           .join(', ');
 
         var comicPrompt =
-          'Illustrated cartoon comic strip with expressive human characters (muslim youth and community members in modest clothing) about "' +
-          (data.title || meta.topic) +
+          'Cartoon comic strip of muslim characters in modest attire about "' +
+          topTopic +
           '" for ' +
-          (meta.audience || 'general audience') +
+          (meta.audience || 'general') +
           '. Scenes: ' +
-          (panelsDesc || meta.topic) +
-          '. Vibrant emerald green, warm amber gold, and cream palette, NO text, NO letters, NO speech bubbles.';
+          (topScenes || topTopic) +
+          '. Emerald, amber, cream tones, NO text, NO letters, NO speech bubbles.';
 
         var infoPrompt =
-          'Clean modern editorial infographic illustration about Islamic teachings on "' +
-          (data.title || meta.topic) +
-          '" with symbolic icons, warm emerald, teal, and gold accents on a soft cream-white background, NO text, NO letters, NO numbers.';
+          'Clean editorial infographic illustration about "' +
+          topTopic +
+          '" with simple icons, emerald, teal, and gold accents on cream background, NO text, NO letters, NO numbers.';
 
         requestVisualImage('comic_image', kmImg, kmBanner, comicPrompt, seq);
         requestVisualImage('infographic_image', igImg, igBanner, infoPrompt, seq);
@@ -1076,66 +1077,46 @@
       }
 
       async function callGeminiWithSearch(params) {
-        var kitabInstruction = params.selectedKitabs.length > 0
-          ? 'Gunakan kitab berikut sebagai rujukan utama: ' +
-            params.selectedKitabs.map(function (k) { return k.name + ' karya ' + k.author + ' (' + k.year + ')'; }).join('; ') + '.'
-          : "Cari rujukan kitab mu'tabar yang relevan dengan topik ini.";
+        var kitabNote = params.selectedKitabs.length > 0
+          ? 'Kitab utama: ' +
+            params.selectedKitabs.map(function (k) { return k.name + ' (' + k.author + ')'; }).join(', ') + '.'
+          : "Pilih kitab mu'tabar yang paling sesuai.";
 
         var prompt = [
-          'Anda adalah asisten riset dakwah Islam berdasarkan Al-Quran, Hadist dan Kitab.',
-          'Susun 4 bagian berikut secara selaras untuk topik "' + params.topic + '":',
-          '1) "naskahPoints": daftar poin ceramah saja (TANPA narasi/teks ceramah panjang). Tiap poin punya:',
-          '   - "point": poin utama ceramah',
-          '   - "subPoints": array string sub-poin',
-          '   - "quranRef": nama surat & nomor ayat',
-          '   - "quranArabic": teks Arab ayat Al-Quran',
-          '   - "quranTranslation": arti terjemahan ayat Al-Quran',
-          '   - "hadithRef": perawi & nomor/kitab hadis',
-          '   - "hadithArabic": teks Arab matan hadis (jika ada)',
-          '   - "hadithTranslation": arti terjemahan hadis',
-          '   - "kitabRef": nama kitab, pengarang & bab/pasal',
-          '   - "kitabQuote": nukilan teks dari kitab tersebut',
-          '2) "contentBlocks2Min": array tepat 4 blok naskah video pendek berdurasi total 2 menit, masing-masing 30 detik ("0:00 - 0:30", "0:30 - 1:00", "1:00 - 1:30", "1:30 - 2:00"). Tiap blok punya "slot", "label", dan "script" (sekitar 60-75 kata per 30 detik siap baca dengan gaya ' + params.tone + ' untuk ' + params.audience + ').',
-          '3) "contentCaption": 1 blok caption media sosial siap pakai yang ringkas dan relevan.',
-          '4) "comicPanels": array tepat 8 panel komik dakwah percakapan antar tokoh kartun ("panel": 1..8, "sceneTitle", "speaker", "dialogue", "ref").',
-          '5) "infographic": objek dengan "hook" dan "cards" (4 kartu visual penjelasan poin & dalil utama dengan "badge", "heading", "point", "dalil", "accent": "emerald" | "amber" | "teal" | "indigo").',
-          '',
-          'TARGET AUDIENS: ' + params.audience,
-          'GAYA PENYAMPAIAN: ' + params.tone,
-          'DURASI CERAMAH: ' + params.duration,
-          'RUJUKAN KITAB: ' + kitabInstruction,
-          '',
-          'Kembalikan HANYA objek JSON murni (tanpa blok markdown ```json) dengan struktur berikut:',
+          'Asisten dakwah Islam (Al-Quran, Hadis, Kitab). Buat JSON ringkas & selaras untuk topik "' + params.topic + '".',
+          'Audiens: ' + params.audience + ' | Gaya: ' + params.tone + ' | Durasi: ' + params.duration + ' | ' + kitabNote,
+          'Aturan panjang: tiap blok 30 detik = 45-55 kata; tiap dialog 8 panel komik = 8-12 kata; tiap bagian padat & tidak bertele-tele.',
+          'Kembalikan HANYA JSON murni tanpa markdown:',
           '{',
-          '  "title": "Judul dakwah singkat & jelas",',
+          '  "title": "Judul singkat",',
           '  "naskahPoints": [',
           '    {',
-          '      "point": "Poin utama ceramah",',
+          '      "point": "Poin utama ringkas",',
           '      "subPoints": ["Sub-poin 1", "Sub-poin 2"],',
-          '      "quranRef": "QS. ... ayat ...",',
-          '      "quranArabic": "النص العربي للآية",',
-          '      "quranTranslation": "Artinya: ...",',
+          '      "quranRef": "QS. ...:...",',
+          '      "quranArabic": "النص العربي",',
+          '      "quranTranslation": "Artinya singkat...",',
           '      "hadithRef": "HR. ... no. ...",',
           '      "hadithArabic": "النص العربي للحديث",',
-          '      "hadithTranslation": "Artinya: ...",',
-          '      "kitabRef": "Nama Kitab — Pengarang (Bab/Pasal)",',
-          '      "kitabQuote": "Nukilan isi kitab terkait topik..."',
+          '      "hadithTranslation": "Artinya singkat...",',
+          '      "kitabRef": "Kitab — Pengarang",',
+          '      "kitabQuote": "Nukilan singkat..."',
           '    }',
           '  ],',
           '  "contentBlocks2Min": [',
-          '    { "slot": "0:00 - 0:30", "label": "Pembuka & Hook", "script": "Teks siap baca 30 detik pertama..." },',
-          '    { "slot": "0:30 - 1:00", "label": "Dalil & Makna Inti", "script": "Teks siap baca 30 detik kedua..." },',
-          '    { "slot": "1:00 - 1:30", "label": "Penerapan Nyata", "script": "Teks siap baca 30 detik ketiga..." },',
-          '    { "slot": "1:30 - 2:00", "label": "Ajakan & Penutup", "script": "Teks siap baca 30 detik keempat..." }',
+          '    { "slot": "0:00 - 0:30", "label": "Pembuka", "script": "45-55 kata..." },',
+          '    { "slot": "0:30 - 1:00", "label": "Dalil Inti", "script": "45-55 kata..." },',
+          '    { "slot": "1:00 - 1:30", "label": "Penerapan", "script": "45-55 kata..." },',
+          '    { "slot": "1:30 - 2:00", "label": "Penutup", "script": "45-55 kata..." }',
           '  ],',
-          '  "contentCaption": "1 blok caption siap pakai...",',
+          '  "contentCaption": "Caption media sosial singkat + tagar relevan.",',
           '  "comicPanels": [',
-          '    { "panel": 1, "sceneTitle": "Adegan 1", "speaker": "Tokoh 1", "dialogue": "Dialog singkat", "ref": "Dalil/Kitab singkat" }',
+          '    { "panel": 1, "sceneTitle": "Adegan singkat", "speaker": "Tokoh", "dialogue": "8-12 kata", "ref": "Rujukan singkat" }',
           '  ],',
           '  "infographic": {',
-          '    "hook": "Kalimat pembuka infografis",',
+          '    "hook": "Kalimat pembuka singkat",',
           '    "cards": [',
-          '      { "badge": "01", "heading": "Judul poin", "point": "Penjelasan ringkas", "dalil": "Rujukan singkat", "accent": "emerald" }',
+          '      { "badge": "01", "heading": "Judul", "point": "Ringkasan", "dalil": "Rujukan", "accent": "emerald" }',
           '    ]',
           '  }',
           '}'
