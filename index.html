@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Dakwah AI — Studio Konten & Kurasi Rujukan</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+    @import url('[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap)');
     html {
       -webkit-text-size-adjust: 100%;
     }
@@ -43,7 +43,7 @@
         <!-- Logo Pemerintah Kota Banda Aceh -->
         <div class="w-10 h-11 sm:w-11 sm:h-12 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow shrink-0 overflow-hidden">
           <img
-            src="https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1"
+            src="[https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1](https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1)"
             alt="Logo Pemerintah Kota Banda Aceh"
             crossorigin="anonymous"
             class="w-full h-full object-contain"
@@ -450,11 +450,10 @@
         </div>
 
         <div>
-          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Gemini</label>
+          <label for="admin-llm-model" class="block text-xs font-semibold text-slate-600 mb-1">Model Gemini (Interactions API)</label>
           <select id="admin-llm-model" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
-            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
-            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-3.8-pro">Gemini 3.8 Pro</option>
           </select>
         </div>
 
@@ -537,7 +536,7 @@
       <!-- Logo Kota Banda Aceh -->
       <div class="flex flex-col items-center gap-1.5">
         <img
-          src="https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1"
+          src="[https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1](https://ts3.mm.bing.net/th?id=OIP.NKWGRuQInywidkPWviP89QHaJy&pid=15.1)"
           alt="Logo Kota Banda Aceh"
           crossorigin="anonymous"
           class="w-14 h-16 sm:w-16 sm:h-20 object-contain drop-shadow-sm"
@@ -588,9 +587,9 @@
         initialKitabs = [];
       }
 
-      var savedModel = safeGetItem('dakwah_ai_model', 'gemini-2.5-flash');
-      if (!savedModel || !/^gemini-/.test(savedModel)) {
-        savedModel = 'gemini-2.5-flash';
+      var savedModel = safeGetItem('dakwah_ai_model', 'gemini-3.8-flash');
+      if (!savedModel || savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.5-flash-lite') {
+        savedModel = 'gemini-3.8-flash';
         safeSetItem('dakwah_ai_model', savedModel);
       }
 
